@@ -6,12 +6,12 @@
       "platform": "android-tv",
       "name": "New Cedar app for Android TV",
       "version": "1.0.0",
-      "build": "87",
-      "date": "2026-11-25",
+      "build": "88",
+      "date": "2026-12-02",
       "status": "preview",
-      "summary": "Quick Actions filtering, Playlist Cleaner, more list links, Branch design overlays, Restore to Continue Watching, Merge Duplicate Files and a Box Score team switcher.",
-      "notesURL": "https://cedartv.github.io/cedar-tv-updates/releases/android-tv/#version-1-0-0-build-87",
-      "downloadURL": "https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-87/Cedar-TV-1.0.0-build-87.apk"
+      "summary": "Listen hub for Music, Audiobooks and Radio, cloud drives and network shares, Dark Filmstrip icon, Default Subtitles, My Taste Builder, five new languages and FFmpeg 9.0.3.",
+      "notesURL": "https://cedartv.github.io/cedar-tv-updates/releases/android-tv/#version-1-0-0-build-88",
+      "downloadURL": "https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-88/Cedar-TV-1.0.0-build-88.apk"
     }
   ],
   "platforms": [
@@ -30,40 +30,40 @@
       "id": "iphone",
       "name": "Cedar for iPhone",
       "version": "1.0.0",
-      "build": "87",
-      "date": "2026-11-25",
+      "build": "88",
+      "date": "2026-12-02",
       "status": "testflight",
-      "summary": "External TestFlight. Quick Actions filtering, Playlist Cleaner, more list links, redesigned Radio Now Playing, Live TV in CarPlay and Merge Duplicate Files.",
+      "summary": "External TestFlight. Listen hub for Music, Audiobooks and Radio, Books with Read-Along, cloud drives and network shares, Siri playback, Dark Filmstrip icon, Default Subtitles and AetherEngine 7.78.0.",
       "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/iphone/"
     },
     {
       "id": "ipad",
       "name": "Cedar for iPad",
       "version": "1.0.0",
-      "build": "87",
-      "date": "2026-11-25",
+      "build": "88",
+      "date": "2026-12-02",
       "status": "testflight",
-      "summary": "External TestFlight. Quick Actions filtering, Playlist Cleaner, more list links, redesigned Radio Now Playing, Live TV in CarPlay and Merge Duplicate Files.",
+      "summary": "External TestFlight. Listen hub for Music, Audiobooks and Radio, Books with Read-Along, cloud drives and network shares, Dark Filmstrip icon, Default Subtitles and AetherEngine 7.78.0.",
       "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/ipad/"
     },
     {
       "id": "apple-tv",
       "name": "Cedar for Apple TV",
       "version": "1.0.0",
-      "build": "87",
-      "date": "2026-11-25",
+      "build": "88",
+      "date": "2026-12-02",
       "status": "testflight",
-      "summary": "External TestFlight. Quick Actions filtering, Playlist Cleaner, more list links, Merge Duplicate Files and Restore to Continue Watching.",
+      "summary": "External TestFlight. Listen hub for Music, Audiobooks and Radio, cloud drives and network shares, Dark Filmstrip icon, Default Subtitles, My Taste Builder and AetherEngine 7.78.0.",
       "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/apple-tv/"
     },
     {
       "id": "mac",
       "name": "Cedar for Mac",
       "version": "1.0.0",
-      "build": "87",
-      "date": "2026-11-25",
+      "build": "88",
+      "date": "2026-12-02",
       "status": "testflight",
-      "summary": "External TestFlight. Quick Actions filtering, Playlist Cleaner, more list links, redesigned Radio Now Playing, Player Size and Merge Duplicate Files.",
+      "summary": "External TestFlight. Listen hub for Music, Audiobooks and Radio, Books with Read-Along, cloud drives and network shares, Dark Filmstrip icon, Default Subtitles and AetherEngine 7.78.0.",
       "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/mac/"
     }
   ]

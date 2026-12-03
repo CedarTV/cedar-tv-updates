@@ -1,12 +1,59 @@
 # Cedar changelog archive — all recorded builds
 
-Compiled November 25, 2026. Historical entries preserve release scope and availability notes; build 24 availability is recorded separately for each platform. Universal iOS is listed for both iPhone and iPad. Unused platform/build combinations are not invented. Skipped build numbers are not separate releases.
+Compiled December 2, 2026. Historical entries preserve release scope and availability notes; build 24 availability is recorded separately for each platform. Universal iOS is listed for both iPhone and iPad. Unused platform/build combinations are not invented. Skipped build numbers are not separate releases.
 
 ## September 23, 2026 roundup
 
 [Cross-platform roundup](https://cedartv.github.io/cedar-tv-updates/releases/roundup-2026-09-23.html) covers Apple build 43, internal build 42 and Android parity work in progress.
 
 ## iPhone
+
+### 1.0.0 · build 88 · 2026-12-02
+
+December 2, 2026 · Released to External TestFlight for iPhone.
+
+#### Highlights
+
+- Listen hub for Music, Audiobooks and Radio — browse Music, Audiobooks and Radio from one Listen home with a shared mini player that follows whichever audio played last.
+- Music libraries and Ask Cedar — stream from Subsonic/Navidrome, Jellyfin, Emby or Plex with synced lyrics, EQ, ReplayGain, gapless playback, LAN Jam, Last.fm scrobbling and Ask Cedar.
+- Audiobooks — listen from Audiobookshelf, Jellyfin, Emby or Plex with chapter discovery, per-book speed, sleep timer fade, smart rewind, bookmarks and progress sync.
+- Books and Read-Along — read EPUB, PDF and CBZ files with highlights, sticky notes and Markdown export, or pair an EPUB with its audiobook for Follow Narration.
+- Cloud drives and network shares — connect Google Drive, Dropbox, OneDrive, Box, FTP, NFS and NNTP sources alongside SMB and WebDAV.
+
+#### Listen and Books
+
+- Syllable-timed karaoke lyrics — follow word-by-word synced lyrics in Music and Radio Now Playing from OpenSubsonic, Jellyfin and AMLL.
+- Ask Siri to Play — start radio stations, music albums, playlists, audiobooks or Live TV channels hands-free with Siri on iPhone and CarPlay.
+- Offline audiobook downloads — download audiobooks for offline listening and remove local copies from the audiobook detail page.
+- Reading journal and stats — review saved highlights and notes in one journal, track reading stats and sync ebook progress with Audiobookshelf.
+
+#### Home, discovery and appearance
+
+- My Taste Builder — quickly rate titles in a guided taste deck to tune For You recommendations and build Taste Branches.
+- Viewing Activity Timeline — browse a day-by-day history of what you watched in Viewing Stats, filtered by All, Movies or Episodes.
+- Dark Filmstrip app icon — choose the new Dark Filmstrip alternate icon in Appearance settings.
+
+#### Playback, subtitles and engine
+
+- Default Subtitles mode — choose Off, Only for Foreign Audio or Always On from one setting in Audio & Subtitles and the player menu.
+- OpenSubtitles file-hash matching — match online subtitles by media file hash for tighter sync with your exact release.
+- Offline subtitle downloads — save external subtitles alongside downloaded movies and episodes for offline playback.
+- Fill Picture Area and Binaural Object Audio — AetherEngine 7.78.0 adds automatic letterbox and pillarbox detection, binaural object audio shaping, chroma siting accuracy and FFmpeg 9.0.3.
+
+#### Sharing and support
+
+- Share Setup for Discord — preview a visual card of your Home layout and Branches and export a share-safe bundle for Discord.
+- Send Logs to Cedar Staff — upload redacted diagnostics privately from Privacy & Diagnostics and receive a Discord reference code.
+
+#### Fixes
+
+- Sparse subtitles stay anchored accurately after seeking.
+- HLS streams with timeline gaps or stale live edges recover more reliably.
+- Native subtitle selection state stays in sync when switching tracks.
+- Audio & Subtitles settings reflect the unified Default Subtitles mode cleanly across pages.
+
+[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-88/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2) · [Cedar Server setup](https://cedartv.github.io/cedar-tv-updates/server/)
+[Matching library source and platform relinking kits](https://github.com/CedarTV/cedar-tv-updates/releases/tag/apple-source-1.0.0-build-88)
 
 ### 1.0.0 · build 87 · 2026-11-25
 
@@ -1625,6 +1672,52 @@ Processed successfully. External TestFlight availability is not confirmed for th
 This is the version 1.0.0 build 1 release candidate. It is not yet an App Store release.
 
 ## iPad
+
+### 1.0.0 · build 88 · 2026-12-02
+
+December 2, 2026 · Released to External TestFlight for iPad.
+
+#### Highlights
+
+- Listen hub for Music, Audiobooks and Radio — browse Music, Audiobooks and Radio from one Listen home with a shared mini player that follows whichever audio played last.
+- Music libraries and Ask Cedar — stream from Subsonic/Navidrome, Jellyfin, Emby or Plex with synced lyrics, EQ, ReplayGain, gapless playback, LAN Jam, Last.fm scrobbling and Ask Cedar.
+- Audiobooks — listen from Audiobookshelf, Jellyfin, Emby or Plex with chapter discovery, per-book speed, sleep timer fade, smart rewind, bookmarks and progress sync.
+- Books and Read-Along — read EPUB, PDF and CBZ files with highlights, sticky notes and Markdown export, or pair an EPUB with its audiobook for Follow Narration.
+- Cloud drives and network shares — connect Google Drive, Dropbox, OneDrive, Box, FTP, NFS and NNTP sources alongside SMB and WebDAV.
+
+#### Listen and Books
+
+- Syllable-timed karaoke lyrics — follow word-by-word synced lyrics in Music and Radio Now Playing from OpenSubsonic, Jellyfin and AMLL.
+- Offline audiobook downloads — download audiobooks for offline listening and remove local copies from the audiobook detail page.
+- Reading journal and stats — review saved highlights and notes in one journal, track reading stats and sync ebook progress with Audiobookshelf.
+
+#### Home, discovery and appearance
+
+- My Taste Builder — quickly rate titles in a guided taste deck to tune For You recommendations and build Taste Branches.
+- Viewing Activity Timeline — browse a day-by-day history of what you watched in Viewing Stats, filtered by All, Movies or Episodes.
+- Dark Filmstrip app icon — choose the new Dark Filmstrip alternate icon in Appearance settings.
+
+#### Playback, subtitles and engine
+
+- Default Subtitles mode — choose Off, Only for Foreign Audio or Always On from one setting in Audio & Subtitles and the player menu.
+- OpenSubtitles file-hash matching — match online subtitles by media file hash for tighter sync with your exact release.
+- Offline subtitle downloads — save external subtitles alongside downloaded movies and episodes for offline playback.
+- Fill Picture Area and Binaural Object Audio — AetherEngine 7.78.0 adds automatic letterbox and pillarbox detection, binaural object audio shaping, chroma siting accuracy and FFmpeg 9.0.3.
+
+#### Sharing and support
+
+- Share Setup for Discord — preview a visual card of your Home layout and Branches and export a share-safe bundle for Discord.
+- Send Logs to Cedar Staff — upload redacted diagnostics privately from Privacy & Diagnostics and receive a Discord reference code.
+
+#### Fixes
+
+- Sparse subtitles stay anchored accurately after seeking.
+- HLS streams with timeline gaps or stale live edges recover more reliably.
+- Native subtitle selection state stays in sync when switching tracks.
+- Audio & Subtitles settings reflect the unified Default Subtitles mode cleanly across pages.
+
+[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-88/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2) · [Cedar Server setup](https://cedartv.github.io/cedar-tv-updates/server/)
+[Matching library source and platform relinking kits](https://github.com/CedarTV/cedar-tv-updates/releases/tag/apple-source-1.0.0-build-88)
 
 ### 1.0.0 · build 87 · 2026-11-25
 
@@ -3248,6 +3341,52 @@ This is the version 1.0.0 build 1 release candidate. It is not yet an App Store 
 
 ## Apple TV
 
+### 1.0.0 · build 88 · 2026-12-02
+
+December 2, 2026 · Released to External TestFlight for Apple TV.
+
+#### Highlights
+
+- Listen hub for Music, Audiobooks and Radio — browse Music, Audiobooks and Radio from one Listen home with a shared mini player that follows whichever audio played last.
+- Music libraries and Ask Cedar — stream from Subsonic/Navidrome, Jellyfin, Emby or Plex with synced lyrics, EQ, ReplayGain, gapless playback, LAN Jam, Last.fm scrobbling and Ask Cedar.
+- Audiobooks — listen from Audiobookshelf, Jellyfin, Emby or Plex with chapter discovery, per-book speed, sleep timer fade, smart rewind, bookmarks and progress sync.
+- Cloud drives and network shares — connect Google Drive, Dropbox, OneDrive, Box, FTP, NFS and NNTP sources alongside SMB and WebDAV.
+
+#### Listen and Books
+
+- Syllable-timed karaoke lyrics — follow word-by-word synced lyrics in Music and Radio Now Playing from OpenSubsonic, Jellyfin and AMLL.
+
+#### Home, discovery and appearance
+
+- My Taste Builder — quickly rate titles in a guided taste deck to tune For You recommendations and build Taste Branches.
+- Viewing Activity Timeline — browse a day-by-day history of what you watched in Viewing Stats, filtered by All, Movies or Episodes.
+- Dark Filmstrip app icon — choose the new Dark Filmstrip alternate icon in Appearance settings.
+
+#### Playback, subtitles and engine
+
+- Default Subtitles mode — choose Off, Only for Foreign Audio or Always On from one setting in Audio & Subtitles and the player menu.
+- OpenSubtitles file-hash matching — match online subtitles by media file hash for tighter sync with your exact release.
+- Fill Picture Area and Binaural Object Audio — AetherEngine 7.78.0 adds automatic letterbox and pillarbox detection, binaural object audio shaping, chroma siting accuracy and FFmpeg 9.0.3.
+
+#### Sharing and support
+
+- Share Setup for Discord — preview a visual card of your Home layout and Branches and export a share-safe bundle for Discord.
+- Send Logs to Cedar Staff — upload redacted diagnostics privately from Privacy & Diagnostics and receive a Discord reference code.
+
+#### Fixes
+
+- Sparse subtitles stay anchored accurately after seeking.
+- HLS streams with timeline gaps or stale live edges recover more reliably.
+- Native subtitle selection state stays in sync when switching tracks.
+- Audio & Subtitles settings reflect the unified Default Subtitles mode cleanly across pages.
+
+#### Known issues
+
+- Subtitle translation on Apple TV and Android TV needs your own Gemini key, and never runs on Kids profiles.
+
+[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-88/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2) · [Cedar Server setup](https://cedartv.github.io/cedar-tv-updates/server/)
+[Matching library source and platform relinking kits](https://github.com/CedarTV/cedar-tv-updates/releases/tag/apple-source-1.0.0-build-88)
+
 ### 1.0.0 · build 87 · 2026-11-25
 
 November 25, 2026 · Released to External TestFlight for Apple TV.
@@ -4768,6 +4907,52 @@ Apple rejected this build 1 upload during processing because required Top Shelf 
 
 ## Mac
 
+### 1.0.0 · build 88 · 2026-12-02
+
+December 2, 2026 · Released to External TestFlight for native Apple silicon Mac.
+
+#### Highlights
+
+- Listen hub for Music, Audiobooks and Radio — browse Music, Audiobooks and Radio from one Listen home with a shared mini player that follows whichever audio played last.
+- Music libraries and Ask Cedar — stream from Subsonic/Navidrome, Jellyfin, Emby or Plex with synced lyrics, EQ, ReplayGain, gapless playback, LAN Jam, Last.fm scrobbling and Ask Cedar.
+- Audiobooks — listen from Audiobookshelf, Jellyfin, Emby or Plex with chapter discovery, per-book speed, sleep timer fade, smart rewind, bookmarks and progress sync.
+- Books and Read-Along — read EPUB, PDF and CBZ files with highlights, sticky notes and Markdown export, or pair an EPUB with its audiobook for Follow Narration.
+- Cloud drives and network shares — connect Google Drive, Dropbox, OneDrive, Box, FTP, NFS and NNTP sources alongside SMB and WebDAV.
+
+#### Listen and Books
+
+- Syllable-timed karaoke lyrics — follow word-by-word synced lyrics in Music and Radio Now Playing from OpenSubsonic, Jellyfin and AMLL.
+- Offline audiobook downloads — download audiobooks for offline listening and remove local copies from the audiobook detail page.
+- Reading journal and stats — review saved highlights and notes in one journal, track reading stats and sync ebook progress with Audiobookshelf.
+
+#### Home, discovery and appearance
+
+- My Taste Builder — quickly rate titles in a guided taste deck to tune For You recommendations and build Taste Branches.
+- Viewing Activity Timeline — browse a day-by-day history of what you watched in Viewing Stats, filtered by All, Movies or Episodes.
+- Dark Filmstrip app icon — choose the new Dark Filmstrip alternate icon in Appearance settings.
+
+#### Playback, subtitles and engine
+
+- Default Subtitles mode — choose Off, Only for Foreign Audio or Always On from one setting in Audio & Subtitles and the player menu.
+- OpenSubtitles file-hash matching — match online subtitles by media file hash for tighter sync with your exact release.
+- Offline subtitle downloads — save external subtitles alongside downloaded movies and episodes for offline playback.
+- Fill Picture Area and Binaural Object Audio — AetherEngine 7.78.0 adds automatic letterbox and pillarbox detection, binaural object audio shaping, chroma siting accuracy and FFmpeg 9.0.3.
+
+#### Sharing and support
+
+- Share Setup for Discord — preview a visual card of your Home layout and Branches and export a share-safe bundle for Discord.
+- Send Logs to Cedar Staff — upload redacted diagnostics privately from Privacy & Diagnostics and receive a Discord reference code.
+
+#### Fixes
+
+- Sparse subtitles stay anchored accurately after seeking.
+- HLS streams with timeline gaps or stale live edges recover more reliably.
+- Native subtitle selection state stays in sync when switching tracks.
+- Audio & Subtitles settings reflect the unified Default Subtitles mode cleanly across pages.
+
+[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-88/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2) · [Cedar Server setup](https://cedartv.github.io/cedar-tv-updates/server/)
+[Matching library source and platform relinking kits](https://github.com/CedarTV/cedar-tv-updates/releases/tag/apple-source-1.0.0-build-88)
+
 ### 1.0.0 · build 87 · 2026-11-25
 
 November 25, 2026 · Released to External TestFlight for native Apple silicon Mac.
@@ -6277,6 +6462,51 @@ Processed successfully. External TestFlight availability is not confirmed for th
 This is the version 1.0.0 build 1 release candidate. It is not yet an App Store release.
 
 ## Android TV, Google TV and Fire TV
+
+### 1.0.0 · build 88 · 2026-12-02 · preview
+
+December 2, 2026 · Early beta for Android TV and Google TV.
+
+#### Highlights
+
+- Listen hub for Music, Audiobooks and Radio — browse Music, Audiobooks and Radio from one Listen home with a shared mini player that follows whichever audio played last.
+- Music libraries and Ask Cedar — stream from Subsonic/Navidrome, Jellyfin, Emby or Plex with synced lyrics, EQ, ReplayGain, gapless playback, LAN Jam, Last.fm scrobbling and Ask Cedar.
+- Audiobooks — listen from Audiobookshelf, Jellyfin, Emby or Plex with chapter discovery, per-book speed, sleep timer fade, smart rewind, bookmarks and progress sync.
+- Cloud drives and network shares — connect Google Drive, Dropbox, OneDrive, Box, FTP, NFS and NNTP sources alongside SMB and WebDAV.
+
+#### Listen and Books
+
+- Syllable-timed karaoke lyrics — follow word-by-word synced lyrics in Music and Radio Now Playing from OpenSubsonic, Jellyfin and AMLL.
+
+#### Home, discovery and appearance
+
+- My Taste Builder — quickly rate titles in a guided taste deck to tune For You recommendations and build Taste Branches.
+- Viewing Activity Timeline — browse a day-by-day history of what you watched in Viewing Stats, filtered by All, Movies or Episodes.
+- Dark Filmstrip app icon — choose the new Dark Filmstrip alternate icon in Appearance settings.
+- Five new interface languages — use Cedar in Italian, Japanese, Polish, Russian and Turkish.
+
+#### Playback, subtitles and engine
+
+- Default Subtitles mode — choose Off, Only for Foreign Audio or Always On from one setting in Audio & Subtitles and the player menu.
+- OpenSubtitles file-hash matching — match online subtitles by media file hash for tighter sync with your exact release.
+- FFmpeg 9.0.3 audio decoder — updates the bundled software audio decoder to FFmpeg 9.0.3 across all four Android ABIs.
+
+#### Sharing and support
+
+- Share Setup for Discord — preview a visual card of your Home layout and Branches and export a share-safe bundle for Discord.
+- Send Logs to Cedar Staff — upload redacted diagnostics privately from Privacy & Diagnostics and receive a Discord reference code.
+
+#### Fixes
+
+- Audio & Subtitles settings reflect the unified Default Subtitles mode cleanly across pages.
+
+#### Known issues
+
+- DTS:X and DTS Express aren’t decoded yet, and TrueHD Atmos plays as 7.1.
+- A new app icon appears after you leave Cedar.
+- Subtitle translation on Apple TV and Android TV needs your own Gemini key, and never runs on Kids profiles.
+
+[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-88/) · [Cedar Server setup](https://cedartv.github.io/cedar-tv-updates/server/)
 
 ### 1.0.0 · build 87 · 2026-11-25 · preview
 
