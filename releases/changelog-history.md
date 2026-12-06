@@ -1,12 +1,47 @@
 # Cedar changelog archive — all recorded builds
 
-Compiled December 2, 2026. Historical entries preserve release scope and availability notes; build 24 availability is recorded separately for each platform. Universal iOS is listed for both iPhone and iPad. Unused platform/build combinations are not invented. Skipped build numbers are not separate releases.
+Compiled December 5, 2026. Historical entries preserve release scope and availability notes; build 24 availability is recorded separately for each platform. Universal iOS is listed for both iPhone and iPad. Unused platform/build combinations are not invented. Skipped build numbers are not separate releases.
 
 ## September 23, 2026 roundup
 
 [Cross-platform roundup](https://cedartv.github.io/cedar-tv-updates/releases/roundup-2026-09-23.html) covers Apple build 43, internal build 42 and Android parity work in progress.
 
 ## iPhone
+
+### 1.0.0 · build 89 · 2026-12-05
+
+December 5, 2026 · Released to External TestFlight for iPhone.
+
+#### Highlights
+
+- Cedar Profiles — connect Discord from My Profile to get a public profile, share Branches, follow people, save copies of their lists, try their look, opt in to stats and achievements, and see a feed of what they share.
+- People search — start a search with “@” to find people on Cedar.
+- Music charts and playlists — play Top Songs and Top Albums from Music Home, and open Apple Music playlists instantly while songs are matched in the background.
+- Richer notifications — a redesigned Notifications page with a status card and Send Test, grouped episode alerts with artwork and logos, and Watch Now, Snooze 10 Minutes and Retry buttons.
+- Built-in trailers — many more movies and shows now have trailer previews.
+
+#### Listen
+
+- Hold menus everywhere — press and hold, or right-click on Mac, any Listen tile, song or album for its actions.
+- Album pages — Apple-style shelves with popular songs.
+- Music videos and spoken word — play music videos from music sources, and podcast and audiobook sources appear in Audiobooks.
+- Downloads from music sources — save songs from your music sources for offline listening.
+
+#### Home and discovery
+
+- Where to Watch opens the app — selecting a streaming service opens its app straight to the title.
+- My Profile — profile, Discord and public profile settings now live on one simpler page.
+
+#### Fixes
+
+- Siri music requests no longer fail with “Cedar isn’t responding”.
+- Songs that play from a backup source keep their title, artist and cover art.
+- Dolby Atmos and other M4A songs from music sources play reliably.
+- Detail pages no longer stay blurred after switching profiles, and open with fewer repeated downloads.
+- CarPlay recents are ordered by when you last played them.
+
+[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-89/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2) · [Cedar Server setup](https://cedartv.github.io/cedar-tv-updates/server/)
+[Matching library source and platform relinking kits](https://github.com/CedarTV/cedar-tv-updates/releases/tag/apple-source-1.0.0-build-89)
 
 ### 1.0.0 · build 88 · 2026-12-02
 
@@ -1672,6 +1707,39 @@ Processed successfully. External TestFlight availability is not confirmed for th
 This is the version 1.0.0 build 1 release candidate. It is not yet an App Store release.
 
 ## iPad
+
+### 1.0.0 · build 89 · 2026-12-05
+
+December 5, 2026 · Released to External TestFlight for iPad.
+
+#### Highlights
+
+- Cedar Profiles — connect Discord from My Profile to get a public profile, share Branches, follow people, save copies of their lists, try their look, opt in to stats and achievements, and see a feed of what they share.
+- People search — start a search with “@” to find people on Cedar.
+- Music charts and playlists — play Top Songs and Top Albums from Music Home, and open Apple Music playlists instantly while songs are matched in the background.
+- Richer notifications — a redesigned Notifications page with a status card and Send Test, grouped episode alerts with artwork and logos, and Watch Now, Snooze 10 Minutes and Retry buttons.
+- Built-in trailers — many more movies and shows now have trailer previews.
+
+#### Listen
+
+- Hold menus everywhere — press and hold, or right-click on Mac, any Listen tile, song or album for its actions.
+- Album pages — Apple-style shelves with popular songs.
+- Music videos and spoken word — play music videos from music sources, and podcast and audiobook sources appear in Audiobooks.
+- Downloads from music sources — save songs from your music sources for offline listening.
+
+#### Home and discovery
+
+- Where to Watch opens the app — selecting a streaming service opens its app straight to the title.
+- My Profile — profile, Discord and public profile settings now live on one simpler page.
+
+#### Fixes
+
+- Songs that play from a backup source keep their title, artist and cover art.
+- Dolby Atmos and other M4A songs from music sources play reliably.
+- Detail pages no longer stay blurred after switching profiles, and open with fewer repeated downloads.
+
+[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-89/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2) · [Cedar Server setup](https://cedartv.github.io/cedar-tv-updates/server/)
+[Matching library source and platform relinking kits](https://github.com/CedarTV/cedar-tv-updates/releases/tag/apple-source-1.0.0-build-89)
 
 ### 1.0.0 · build 88 · 2026-12-02
 
@@ -3341,6 +3409,41 @@ This is the version 1.0.0 build 1 release candidate. It is not yet an App Store 
 
 ## Apple TV
 
+### 1.0.0 · build 89 · 2026-12-05
+
+December 5, 2026 · Released to External TestFlight for Apple TV.
+
+#### Highlights
+
+- Cedar Profiles — connect Discord from My Profile to get a public profile, share Branches, follow people, save copies of their lists, try their look, opt in to stats and achievements, and see a feed of what they share.
+- People search — start a search with “@” to find people on Cedar.
+- Music charts and playlists — play Top Songs and Top Albums from Music Home, and open Apple Music playlists instantly while songs are matched in the background.
+- Built-in trailers — many more movies and shows now have trailer previews.
+
+#### Listen
+
+- Hold menus everywhere — press and hold, or right-click on Mac, any Listen tile, song or album for its actions.
+- Album pages — Apple-style shelves with popular songs.
+- Music videos and spoken word — play music videos from music sources, and podcast and audiobook sources appear in Audiobooks.
+
+#### Home and discovery
+
+- Where to Watch opens the app — selecting a streaming service opens its app straight to the title.
+- My Profile — profile, Discord and public profile settings now live on one simpler page.
+
+#### Fixes
+
+- Songs that play from a backup source keep their title, artist and cover art.
+- Dolby Atmos and other M4A songs from music sources play reliably.
+- Detail pages no longer stay blurred after switching profiles, and open with fewer repeated downloads.
+
+#### Known issues
+
+- Subtitle translation on Apple TV and Android TV needs your own Gemini key, and never runs on Kids profiles.
+
+[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-89/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2) · [Cedar Server setup](https://cedartv.github.io/cedar-tv-updates/server/)
+[Matching library source and platform relinking kits](https://github.com/CedarTV/cedar-tv-updates/releases/tag/apple-source-1.0.0-build-89)
+
 ### 1.0.0 · build 88 · 2026-12-02
 
 December 2, 2026 · Released to External TestFlight for Apple TV.
@@ -4907,6 +5010,40 @@ Apple rejected this build 1 upload during processing because required Top Shelf 
 
 ## Mac
 
+### 1.0.0 · build 89 · 2026-12-05
+
+December 5, 2026 · Released to External TestFlight for native Apple silicon Mac.
+
+#### Highlights
+
+- Cedar Profiles — connect Discord from My Profile to get a public profile, share Branches, follow people, save copies of their lists, try their look, opt in to stats and achievements, and see a feed of what they share.
+- People search — start a search with “@” to find people on Cedar.
+- Music charts and playlists — play Top Songs and Top Albums from Music Home, and open Apple Music playlists instantly while songs are matched in the background.
+- Richer notifications — a redesigned Notifications page with a status card and Send Test, grouped episode alerts with artwork and logos, and Watch Now, Snooze 10 Minutes and Retry buttons.
+- Built-in trailers — many more movies and shows now have trailer previews.
+
+#### Listen
+
+- Hold menus everywhere — press and hold, or right-click on Mac, any Listen tile, song or album for its actions.
+- Album pages — Apple-style shelves with popular songs.
+- Music videos and spoken word — play music videos from music sources, and podcast and audiobook sources appear in Audiobooks.
+- Downloads from music sources — save songs from your music sources for offline listening.
+- Listen in the Mac sidebar — Listen pages and Library sit in the Mac sidebar with large titles, and artist pages get a wide motion hero with Latest Release beside Top Songs.
+
+#### Home and discovery
+
+- Where to Watch opens the app — selecting a streaming service opens its app straight to the title.
+- My Profile — profile, Discord and public profile settings now live on one simpler page.
+
+#### Fixes
+
+- Songs that play from a backup source keep their title, artist and cover art.
+- Dolby Atmos and other M4A songs from music sources play reliably.
+- Detail pages no longer stay blurred after switching profiles, and open with fewer repeated downloads.
+
+[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-89/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2) · [Cedar Server setup](https://cedartv.github.io/cedar-tv-updates/server/)
+[Matching library source and platform relinking kits](https://github.com/CedarTV/cedar-tv-updates/releases/tag/apple-source-1.0.0-build-89)
+
 ### 1.0.0 · build 88 · 2026-12-02
 
 December 2, 2026 · Released to External TestFlight for native Apple silicon Mac.
@@ -6462,6 +6599,43 @@ Processed successfully. External TestFlight availability is not confirmed for th
 This is the version 1.0.0 build 1 release candidate. It is not yet an App Store release.
 
 ## Android TV, Google TV and Fire TV
+
+### 1.0.0 · build 89 · 2026-12-05 · preview
+
+December 5, 2026 · Early beta for Android TV and Google TV.
+
+#### Highlights
+
+- Cedar Profiles — connect Discord from My Profile to get a public profile, share Branches, follow people, save copies of their lists, try their look, opt in to stats and achievements, and see a feed of what they share.
+- People search — start a search with “@” to find people on Cedar.
+- Music charts and playlists — play Top Songs and Top Albums from Music Home, and open Apple Music playlists instantly while songs are matched in the background.
+- Built-in trailers — many more movies and shows now have trailer previews.
+
+#### Listen
+
+- Hold menus everywhere — press and hold, or right-click on Mac, any Listen tile, song or album for its actions.
+- Album pages — Apple-style shelves with popular songs.
+- Music videos and spoken word — play music videos from music sources, and podcast and audiobook sources appear in Audiobooks.
+
+#### Home and discovery
+
+- Where to Watch opens the app — selecting a streaming service opens its app straight to the title.
+- My Profile — profile, Discord and public profile settings now live on one simpler page.
+- Programme reminders — tapping a reminder plays its channel on the profile that set it, and reminders say when and where the programme starts.
+
+#### Fixes
+
+- Songs that play from a backup source keep their title, artist and cover art.
+- Large IPTV playlists and guides no longer refresh over and over after launch, so Cedar stays responsive while a source updates.
+- Faster networking with pooled HTTP/2 connections, and fewer repeated TMDB downloads when opening and leaving detail pages.
+
+#### Known issues
+
+- DTS:X and DTS Express aren’t decoded yet, and TrueHD Atmos plays as 7.1.
+- A new app icon appears after you leave Cedar.
+- Subtitle translation on Apple TV and Android TV needs your own Gemini key, and never runs on Kids profiles.
+
+[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-89/) · [Cedar Server setup](https://cedartv.github.io/cedar-tv-updates/server/)
 
 ### 1.0.0 · build 88 · 2026-12-02 · preview
 
