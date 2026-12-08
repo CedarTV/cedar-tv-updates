@@ -26,6 +26,50 @@
     {
       "platform": "iphone",
       "version": "1.0.0",
+      "build": "90",
+      "date": "2026-12-07",
+      "status": "testflight",
+      "summary": "External TestFlight. Redesigned in-app Changelog reader, Tobacco Tie EPG channel mapping, matching shelf previews, top-aligned iPhone portrait heroes, and faster launch, navigation and playback.",
+      "notesMarkdown": "# Cedar iPhone 1.0.0 · build 90\n\nDecember 7, 2026 · Released to External TestFlight for iPhone.\n\n## Highlights\n\n- Redesigned release notes reader — Settings › About and Software Update now present changelogs with clearer metadata, formatted sections and shareable QR codes.\n- Tobacco Tie EPG mapping — Tobacco Ties that provide an EPG now link their live channels directly to guide programmes.\n- Faster launch and navigation — smoother Home and detail scrolling, faster tab switching, and shared stream probing across playback, Multiview, downloads and previews.\n- Shelf style previews — Settings previews now render through Home cards so wide artwork, ratings and titles match what you see on Home.\n\n## Live TV and playback\n\n- Replay without reloading — replaying or seeking after a video ends now seeks directly instead of reloading the player.\n- Shared stream probe cache — playback, Multiview, downloads and previews share one probe cache to avoid duplicate network checks.\n\n## Home and discovery\n\n- Top-aligned portrait heroes — hero artwork on iPhone aligns to the top so portrait subjects are not cropped.\n- Fewer repeated refreshes — coalesced artwork and metadata lookups, batched library enrichment saves, and skipped redundant tracking-list pulls.\n\n## Fixes\n\n- iPhone hero artwork no longer crops the top of portrait subjects.\n\n[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-90/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2) · [Cedar Server setup](https://cedartv.github.io/cedar-tv-updates/server/)\n",
+      "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/iphone/#version-1-0-0-build-90",
+      "visualNotesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-90/"
+    },
+    {
+      "platform": "ipad",
+      "version": "1.0.0",
+      "build": "90",
+      "date": "2026-12-07",
+      "status": "testflight",
+      "summary": "External TestFlight. Redesigned in-app Changelog reader, Tobacco Tie EPG channel mapping, matching shelf previews, top-aligned iPhone portrait heroes, and faster launch, navigation and playback.",
+      "notesMarkdown": "# Cedar iPad 1.0.0 · build 90\n\nDecember 7, 2026 · Released to External TestFlight for iPad.\n\n## Highlights\n\n- Redesigned release notes reader — Settings › About and Software Update now present changelogs with clearer metadata, formatted sections and shareable QR codes.\n- Tobacco Tie EPG mapping — Tobacco Ties that provide an EPG now link their live channels directly to guide programmes.\n- Faster launch and navigation — smoother Home and detail scrolling, faster tab switching, and shared stream probing across playback, Multiview, downloads and previews.\n- Shelf style previews — Settings previews now render through Home cards so wide artwork, ratings and titles match what you see on Home.\n\n## Live TV and playback\n\n- Replay without reloading — replaying or seeking after a video ends now seeks directly instead of reloading the player.\n- Shared stream probe cache — playback, Multiview, downloads and previews share one probe cache to avoid duplicate network checks.\n\n## Home and discovery\n\n- Fewer repeated refreshes — coalesced artwork and metadata lookups, batched library enrichment saves, and skipped redundant tracking-list pulls.\n\n[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-90/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2) · [Cedar Server setup](https://cedartv.github.io/cedar-tv-updates/server/)\n",
+      "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/ipad/#version-1-0-0-build-90",
+      "visualNotesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-90/"
+    },
+    {
+      "platform": "apple-tv",
+      "version": "1.0.0",
+      "build": "90",
+      "date": "2026-12-07",
+      "status": "testflight",
+      "summary": "External TestFlight. Redesigned in-app Changelog reader, Tobacco Tie EPG channel mapping, matching shelf previews, top-aligned iPhone portrait heroes, and faster launch, navigation and playback.",
+      "notesMarkdown": "# Cedar Apple TV 1.0.0 · build 90\n\nDecember 7, 2026 · Released to External TestFlight for Apple TV.\n\n## Highlights\n\n- Redesigned release notes reader — Settings › About and Software Update now present changelogs with clearer metadata, formatted sections and shareable QR codes.\n- Tobacco Tie EPG mapping — Tobacco Ties that provide an EPG now link their live channels directly to guide programmes.\n- Faster launch and navigation — smoother Home and detail scrolling, faster tab switching, and shared stream probing across playback, Multiview, downloads and previews.\n- Shelf style previews — Settings previews now render through Home cards so wide artwork, ratings and titles match what you see on Home.\n\n## Live TV and playback\n\n- Replay without reloading — replaying or seeking after a video ends now seeks directly instead of reloading the player.\n- Shared stream probe cache — playback, Multiview, downloads and previews share one probe cache to avoid duplicate network checks.\n\n## Home and discovery\n\n- Fewer repeated refreshes — coalesced artwork and metadata lookups, batched library enrichment saves, and skipped redundant tracking-list pulls.\n\n## Fixes\n\n- Fixed tvOS episode browser and source picker compilation regressions.\n\n## Known issues\n\n- Subtitle translation on Apple TV and Android TV needs your own Gemini key, and never runs on Kids profiles.\n\n[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-90/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2) · [Cedar Server setup](https://cedartv.github.io/cedar-tv-updates/server/)\n",
+      "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/apple-tv/#version-1-0-0-build-90",
+      "visualNotesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-90/"
+    },
+    {
+      "platform": "mac",
+      "version": "1.0.0",
+      "build": "90",
+      "date": "2026-12-07",
+      "status": "testflight",
+      "summary": "External TestFlight. Redesigned in-app Changelog reader, Tobacco Tie EPG channel mapping, matching shelf previews, top-aligned iPhone portrait heroes, and faster launch, navigation and playback.",
+      "notesMarkdown": "# Cedar Mac 1.0.0 · build 90\n\nDecember 7, 2026 · Released to External TestFlight for native Apple silicon Mac.\n\n## Highlights\n\n- Redesigned release notes reader — Settings › About and Software Update now present changelogs with clearer metadata, formatted sections and shareable QR codes.\n- Tobacco Tie EPG mapping — Tobacco Ties that provide an EPG now link their live channels directly to guide programmes.\n- Faster launch and navigation — smoother Home and detail scrolling, faster tab switching, and shared stream probing across playback, Multiview, downloads and previews.\n- Shelf style previews — Settings previews now render through Home cards so wide artwork, ratings and titles match what you see on Home.\n\n## Live TV and playback\n\n- Replay without reloading — replaying or seeking after a video ends now seeks directly instead of reloading the player.\n- Shared stream probe cache — playback, Multiview, downloads and previews share one probe cache to avoid duplicate network checks.\n\n## Home and discovery\n\n- Fewer repeated refreshes — coalesced artwork and metadata lookups, batched library enrichment saves, and skipped redundant tracking-list pulls.\n\n## Fixes\n\n- Removed macOS tab-switch polling and isolated per-tab observation for smoother sidebar navigation.\n\n[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-90/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2) · [Cedar Server setup](https://cedartv.github.io/cedar-tv-updates/server/)\n",
+      "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/mac/#version-1-0-0-build-90",
+      "visualNotesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-90/"
+    },
+    {
+      "platform": "iphone",
+      "version": "1.0.0",
       "build": "89",
       "date": "2026-12-05",
       "status": "testflight",

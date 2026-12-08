@@ -1,12 +1,37 @@
 # Cedar changelog archive — all recorded builds
 
-Compiled December 5, 2026. Historical entries preserve release scope and availability notes; build 24 availability is recorded separately for each platform. Universal iOS is listed for both iPhone and iPad. Unused platform/build combinations are not invented. Skipped build numbers are not separate releases.
+Compiled December 7, 2026. Historical entries preserve release scope and availability notes; build 24 availability is recorded separately for each platform. Universal iOS is listed for both iPhone and iPad. Unused platform/build combinations are not invented. Skipped build numbers are not separate releases.
 
 ## September 23, 2026 roundup
 
 [Cross-platform roundup](https://cedartv.github.io/cedar-tv-updates/releases/roundup-2026-09-23.html) covers Apple build 43, internal build 42 and Android parity work in progress.
 
 ## iPhone
+
+### 1.0.0 · build 90 · 2026-12-07
+
+December 7, 2026 · Released to External TestFlight for iPhone.
+
+#### Highlights
+
+- Redesigned release notes reader — Settings › About and Software Update now present changelogs with clearer metadata, formatted sections and shareable QR codes.
+- Tobacco Tie EPG mapping — Tobacco Ties that provide an EPG now link their live channels directly to guide programmes.
+- Faster launch and navigation — smoother Home and detail scrolling, faster tab switching, and shared stream probing across playback, Multiview, downloads and previews.
+- Shelf style previews — Settings previews now render through Home cards so wide artwork, ratings and titles match what you see on Home.
+
+#### Live TV and playback
+
+- Replay without reloading — replaying or seeking after a video ends now seeks directly instead of reloading the player.
+- Shared stream probe cache — playback, Multiview, downloads and previews share one probe cache to avoid duplicate network checks.
+
+#### Home and discovery
+
+- Top-aligned portrait heroes — hero artwork on iPhone aligns to the top so portrait subjects are not cropped.
+- Fewer repeated refreshes — coalesced artwork and metadata lookups, batched library enrichment saves, and skipped redundant tracking-list pulls.
+
+#### Fixes
+
+- iPhone hero artwork no longer crops the top of portrait subjects.
 
 ### 1.0.0 · build 89 · 2026-12-05
 
@@ -1707,6 +1732,26 @@ Processed successfully. External TestFlight availability is not confirmed for th
 This is the version 1.0.0 build 1 release candidate. It is not yet an App Store release.
 
 ## iPad
+
+### 1.0.0 · build 90 · 2026-12-07
+
+December 7, 2026 · Released to External TestFlight for iPad.
+
+#### Highlights
+
+- Redesigned release notes reader — Settings › About and Software Update now present changelogs with clearer metadata, formatted sections and shareable QR codes.
+- Tobacco Tie EPG mapping — Tobacco Ties that provide an EPG now link their live channels directly to guide programmes.
+- Faster launch and navigation — smoother Home and detail scrolling, faster tab switching, and shared stream probing across playback, Multiview, downloads and previews.
+- Shelf style previews — Settings previews now render through Home cards so wide artwork, ratings and titles match what you see on Home.
+
+#### Live TV and playback
+
+- Replay without reloading — replaying or seeking after a video ends now seeks directly instead of reloading the player.
+- Shared stream probe cache — playback, Multiview, downloads and previews share one probe cache to avoid duplicate network checks.
+
+#### Home and discovery
+
+- Fewer repeated refreshes — coalesced artwork and metadata lookups, batched library enrichment saves, and skipped redundant tracking-list pulls.
 
 ### 1.0.0 · build 89 · 2026-12-05
 
@@ -3409,6 +3454,34 @@ This is the version 1.0.0 build 1 release candidate. It is not yet an App Store 
 
 ## Apple TV
 
+### 1.0.0 · build 90 · 2026-12-07
+
+December 7, 2026 · Released to External TestFlight for Apple TV.
+
+#### Highlights
+
+- Redesigned release notes reader — Settings › About and Software Update now present changelogs with clearer metadata, formatted sections and shareable QR codes.
+- Tobacco Tie EPG mapping — Tobacco Ties that provide an EPG now link their live channels directly to guide programmes.
+- Faster launch and navigation — smoother Home and detail scrolling, faster tab switching, and shared stream probing across playback, Multiview, downloads and previews.
+- Shelf style previews — Settings previews now render through Home cards so wide artwork, ratings and titles match what you see on Home.
+
+#### Live TV and playback
+
+- Replay without reloading — replaying or seeking after a video ends now seeks directly instead of reloading the player.
+- Shared stream probe cache — playback, Multiview, downloads and previews share one probe cache to avoid duplicate network checks.
+
+#### Home and discovery
+
+- Fewer repeated refreshes — coalesced artwork and metadata lookups, batched library enrichment saves, and skipped redundant tracking-list pulls.
+
+#### Fixes
+
+- Fixed tvOS episode browser and source picker compilation regressions.
+
+#### Known issues
+
+- Subtitle translation on Apple TV and Android TV needs your own Gemini key, and never runs on Kids profiles.
+
 ### 1.0.0 · build 89 · 2026-12-05
 
 December 5, 2026 · Released to External TestFlight for Apple TV.
@@ -5010,6 +5083,30 @@ Apple rejected this build 1 upload during processing because required Top Shelf 
 
 ## Mac
 
+### 1.0.0 · build 90 · 2026-12-07
+
+December 7, 2026 · Released to External TestFlight for native Apple silicon Mac.
+
+#### Highlights
+
+- Redesigned release notes reader — Settings › About and Software Update now present changelogs with clearer metadata, formatted sections and shareable QR codes.
+- Tobacco Tie EPG mapping — Tobacco Ties that provide an EPG now link their live channels directly to guide programmes.
+- Faster launch and navigation — smoother Home and detail scrolling, faster tab switching, and shared stream probing across playback, Multiview, downloads and previews.
+- Shelf style previews — Settings previews now render through Home cards so wide artwork, ratings and titles match what you see on Home.
+
+#### Live TV and playback
+
+- Replay without reloading — replaying or seeking after a video ends now seeks directly instead of reloading the player.
+- Shared stream probe cache — playback, Multiview, downloads and previews share one probe cache to avoid duplicate network checks.
+
+#### Home and discovery
+
+- Fewer repeated refreshes — coalesced artwork and metadata lookups, batched library enrichment saves, and skipped redundant tracking-list pulls.
+
+#### Fixes
+
+- Removed macOS tab-switch polling and isolated per-tab observation for smoother sidebar navigation.
+
 ### 1.0.0 · build 89 · 2026-12-05
 
 December 5, 2026 · Released to External TestFlight for native Apple silicon Mac.
@@ -6599,6 +6696,29 @@ Processed successfully. External TestFlight availability is not confirmed for th
 This is the version 1.0.0 build 1 release candidate. It is not yet an App Store release.
 
 ## Android TV, Google TV and Fire TV
+
+### 1.0.0 · build 90 · 2026-12-07 · preview
+
+December 7, 2026 · Early beta for Android TV and Google TV.
+
+#### Highlights
+
+- Redesigned release notes reader — Settings › About and Software Update now present changelogs with clearer metadata, formatted sections and shareable QR codes.
+- Tobacco Tie EPG mapping — Tobacco Ties that provide an EPG now link their live channels directly to guide programmes.
+
+#### Live TV and playback
+
+- Media server reachability — improved reachability checks when connecting to personal media servers.
+
+#### Home and discovery
+
+- Home branches and music matching — improved Home branch layout and shelf artwork handling, plus better song matching in music source libraries.
+
+#### Known issues
+
+- DTS:X and DTS Express aren’t decoded yet, and TrueHD Atmos plays as 7.1.
+- A new app icon appears after you leave Cedar.
+- Subtitle translation on Apple TV and Android TV needs your own Gemini key, and never runs on Kids profiles.
 
 ### 1.0.0 · build 89 · 2026-12-05 · preview
 
