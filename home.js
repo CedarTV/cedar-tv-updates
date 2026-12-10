@@ -2,16 +2,11 @@
 (() => {
   const root = document.documentElement;
   const header = document.querySelector(".cedar-header");
-  const hero = document.querySelector(".home-hero");
-
-  // The hero sits under the sticky header; the header turns solid once the hero scrolls away.
-  if (header && hero) {
+  // Keep the hero positioned below the sticky header when the menu changes height.
+  if (header) {
     const measure = () => root.style.setProperty("--header-h", `${header.offsetHeight}px`);
-    const update = () => header.classList.toggle("is-scrolled", window.scrollY > hero.offsetHeight - header.offsetHeight);
     measure();
-    update();
     window.addEventListener("resize", measure);
-    window.addEventListener("scroll", update, { passive: true });
   }
 
   // Hero gallery: one device and one screen at a time.
