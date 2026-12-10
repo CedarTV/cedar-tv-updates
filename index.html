@@ -93,102 +93,103 @@
 
     <main id="main">
       <section class="home-hero" aria-labelledby="hero-title">
-        <img class="home-hero-art" src="assets/aster-vale-hero.webp" alt="" width="1672" height="941" fetchpriority="high">
         <div class="home-hero-inner">
           <p class="eyebrow">Cedar across every screen</p>
-          <div class="hero-title-row">
-            <img class="hero-icon" src="assets/cedar-app-icon.png" alt="" width="96" height="96">
-            <h1 id="hero-title"><img class="hero-wordmark" src="assets/cedar-wordmark.png" alt="Cedar" width="858" height="301"></h1>
-          </div>
-          <p class="hero-meta">
-            <span>Movies, series &amp; live TV</span>
-            <span class="hero-badges"><span>Free</span><span>No ads</span><span>No account</span></span>
-          </p>
-          <p class="hero-lede">One focused media experience for the television, phone, tablet, and computer you already use. Bring your authorized sources, and Cedar keeps movies, series, live TV, profiles, and playback thoughtfully connected.</p>
-          <p class="compatibility">Android TV · Google TV · Fire TV · iPhone · iPad · Apple TV · Mac</p>
+          <h1 id="hero-title">Your media, made cinematic.</h1>
+          <p class="hero-lede">Play movies, shows, and live TV from sources you’re authorized to use.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#download" data-get-cedar>Get Cedar</a>
-            <a class="button button-glass" href="#whats-on"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>What’s on</a>
-            <a class="button button-glass" href="#in-the-app"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM9 20h6"/></svg>In the app</a>
           </div>
-        </div>
-        <p class="hero-credit">Aster Vale · from Cedar’s demo catalogue</p>
-      </section>
-
-      <section class="band" id="in-the-app" aria-labelledby="in-the-app-title">
-        <div class="row-head">
-          <h2 class="row-title" id="in-the-app-title">In the app</h2>
-          <p class="row-sub">Screens from Cedar itself, on each device it’s made for. On Apple devices the titles, artwork and channels are Cedar’s own made-up demo catalogue.</p>
+          <p class="hero-meta"><span>Free</span><span>No ads</span><span>No account required for playback</span></p>
         </div>
 
-        <div class="device-tabs" role="tablist" aria-label="Device" data-device-tabs hidden>
-          <button type="button" role="tab" id="tab-apple-tv" aria-controls="device-apple-tv" aria-selected="true" data-device="apple-tv">Apple TV</button>
-          <button type="button" role="tab" id="tab-mac" aria-controls="device-mac" aria-selected="false" data-device="mac">Mac</button>
-          <button type="button" role="tab" id="tab-ipad" aria-controls="device-ipad" aria-selected="false" data-device="ipad">iPad</button>
-          <button type="button" role="tab" id="tab-iphone" aria-controls="device-iphone" aria-selected="false" data-device="iphone">iPhone</button>
-          <button type="button" role="tab" id="tab-android-tv" aria-controls="device-android-tv" aria-selected="false" data-device="android-tv">Android TV</button>
-        </div>
-
-        <div class="device-panel" id="device-apple-tv" role="tabpanel" aria-labelledby="tab-apple-tv" data-device-panel="apple-tv">
-          <h3 class="device-name">Apple TV</h3>
-          <div class="device-stage frame-tv">
-            <figure data-shot="home"><img src="assets/screens/apple-tv-home.webp" srcset="assets/screens/apple-tv-home-960.webp 960w, assets/screens/apple-tv-home.webp 1920w" sizes="(max-width: 1040px) 88vw, 920px" alt="Cedar Home on Apple TV, with a hero title and a row of posters" width="1920" height="1080" loading="lazy"><figcaption>Home: the hero on top, and your branches under it.</figcaption></figure>
-            <figure data-shot="detail"><img src="assets/screens/apple-tv-detail.webp" srcset="assets/screens/apple-tv-detail-960.webp 960w, assets/screens/apple-tv-detail.webp 1920w" sizes="(max-width: 1040px) 88vw, 920px" alt="A series page in Cedar on Apple TV" width="1920" height="1080" loading="lazy"><figcaption>A title’s page: artwork, details, seasons and episodes.</figcaption></figure>
-            <figure data-shot="guide"><img src="assets/screens/apple-tv-guide.webp" srcset="assets/screens/apple-tv-guide-960.webp 960w, assets/screens/apple-tv-guide.webp 1920w" sizes="(max-width: 1040px) 88vw, 920px" alt="The Cedar live TV guide on Apple TV" width="1920" height="1080" loading="lazy"><figcaption>The guide: every channel, with what’s on now and next.</figcaption></figure>
-            <figure data-shot="search"><img src="assets/screens/apple-tv-search.webp" srcset="assets/screens/apple-tv-search-960.webp 960w, assets/screens/apple-tv-search.webp 1920w" sizes="(max-width: 1040px) 88vw, 920px" alt="Cedar Search on Apple TV" width="1920" height="1080" loading="lazy"><figcaption>Search: trending movies and series, before you type a thing.</figcaption></figure>
-            <figure data-shot="branches"><img src="assets/screens/apple-tv-branches.webp" srcset="assets/screens/apple-tv-branches-960.webp 960w, assets/screens/apple-tv-branches.webp 1920w" sizes="(max-width: 1040px) 88vw, 920px" alt="Editing a Home branch in Cedar on Apple TV" width="1920" height="1080" loading="lazy"><figcaption>Branches: choose what a Home row shows and how it looks.</figcaption></figure>
+        <div class="hero-gallery" id="in-the-app" role="region" aria-labelledby="in-the-app-title">
+          <div class="gallery-header">
+            <h2 class="gallery-heading" id="in-the-app-title">In the app</h2>
+            <label class="device-picker" data-device-picker hidden>
+              <span id="hero-device-label">Device</span>
+              <select aria-labelledby="hero-device-label">
+                <option value="apple-tv">Apple TV</option>
+                <option value="mac">Mac</option>
+                <option value="ipad">iPad</option>
+                <option value="iphone">iPhone</option>
+                <option value="android-tv">Android TV</option>
+              </select>
+            </label>
           </div>
-        </div>
+          <div class="gallery-view">
+            <div class="device-panel" id="device-apple-tv" role="tabpanel" aria-labelledby="tab-apple-tv" data-device-panel="apple-tv">
+              <h3 class="device-name">Apple TV</h3>
+              <div class="device-stage frame-tv">
+                <figure data-shot="home"><img src="assets/screens/apple-tv-home.webp" srcset="assets/screens/apple-tv-home-960.webp 960w, assets/screens/apple-tv-home.webp 1920w" sizes="(max-width: 820px) calc(100vw - 32px), (max-width: 1260px) 56vw, 712px" alt="Cedar Home on Apple TV, with a hero title and a row of posters" width="1920" height="1080" decoding="async" loading="lazy"><figcaption>Home: the hero on top, and your branches under it.</figcaption></figure>
+                <figure data-shot="detail"><img src="assets/screens/apple-tv-detail.webp" srcset="assets/screens/apple-tv-detail-960.webp 960w, assets/screens/apple-tv-detail.webp 1920w" sizes="(max-width: 820px) calc(100vw - 32px), (max-width: 1260px) 56vw, 712px" alt="A series page in Cedar on Apple TV" width="1920" height="1080" loading="lazy"><figcaption>A title’s page: artwork, details, seasons and episodes.</figcaption></figure>
+                <figure data-shot="guide"><img src="assets/screens/apple-tv-guide.webp" srcset="assets/screens/apple-tv-guide-960.webp 960w, assets/screens/apple-tv-guide.webp 1920w" sizes="(max-width: 820px) calc(100vw - 32px), (max-width: 1260px) 56vw, 712px" alt="The Cedar live TV guide on Apple TV" width="1920" height="1080" loading="lazy"><figcaption>The guide: every channel, with what’s on now and next.</figcaption></figure>
+                <figure data-shot="search"><img src="assets/screens/apple-tv-search.webp" srcset="assets/screens/apple-tv-search-960.webp 960w, assets/screens/apple-tv-search.webp 1920w" sizes="(max-width: 820px) calc(100vw - 32px), (max-width: 1260px) 56vw, 712px" alt="Cedar Search on Apple TV" width="1920" height="1080" loading="lazy"><figcaption>Search: trending movies and series, before you type a thing.</figcaption></figure>
+                <figure data-shot="branches"><img src="assets/screens/apple-tv-branches.webp" srcset="assets/screens/apple-tv-branches-960.webp 960w, assets/screens/apple-tv-branches.webp 1920w" sizes="(max-width: 820px) calc(100vw - 32px), (max-width: 1260px) 56vw, 712px" alt="Editing a Home branch in Cedar on Apple TV" width="1920" height="1080" loading="lazy"><figcaption>Branches: choose what a Home row shows and how it looks.</figcaption></figure>
+              </div>
+            </div>
 
-        <div class="device-panel" id="device-mac" role="tabpanel" aria-labelledby="tab-mac" data-device-panel="mac">
-          <h3 class="device-name">Mac</h3>
-          <div class="device-stage frame-mac">
-            <figure data-shot="home"><img src="assets/screens/mac-home.webp" srcset="assets/screens/mac-home-800.webp 800w, assets/screens/mac-home.webp 1280w" sizes="(max-width: 1040px) 88vw, 900px" alt="Cedar Home in a Mac window" width="1280" height="820" loading="lazy"><figcaption>Home: the hero on top, and your branches under it.</figcaption></figure>
-            <figure data-shot="detail"><img src="assets/screens/mac-detail.webp" srcset="assets/screens/mac-detail-800.webp 800w, assets/screens/mac-detail.webp 1280w" sizes="(max-width: 1040px) 88vw, 900px" alt="A series page in Cedar on Mac, with its episode rail" width="1280" height="820" loading="lazy"><figcaption>A title’s page: artwork, details, seasons and episodes.</figcaption></figure>
-            <figure data-shot="guide"><img src="assets/screens/mac-guide.webp" srcset="assets/screens/mac-guide-800.webp 800w, assets/screens/mac-guide.webp 1280w" sizes="(max-width: 1040px) 88vw, 900px" alt="The Cedar live TV guide on Mac" width="1280" height="820" loading="lazy"><figcaption>The guide: every channel, with what’s on now and next.</figcaption></figure>
-            <figure data-shot="search"><img src="assets/screens/mac-search.webp" srcset="assets/screens/mac-search-800.webp 800w, assets/screens/mac-search.webp 1280w" sizes="(max-width: 1040px) 88vw, 900px" alt="Cedar Search on Mac" width="1280" height="820" loading="lazy"><figcaption>Search: trending movies and series, before you type a thing.</figcaption></figure>
-            <figure data-shot="branches"><img src="assets/screens/mac-branches.webp" srcset="assets/screens/mac-branches-800.webp 800w, assets/screens/mac-branches.webp 1280w" sizes="(max-width: 1040px) 88vw, 900px" alt="Editing a Home branch in Cedar on Mac" width="1280" height="820" loading="lazy"><figcaption>Branches: choose what a Home row shows and how it looks.</figcaption></figure>
+            <div class="device-panel" id="device-mac" role="tabpanel" aria-labelledby="tab-mac" data-device-panel="mac">
+              <h3 class="device-name">Mac</h3>
+              <div class="device-stage frame-mac">
+                <figure data-shot="home"><img src="assets/screens/mac-home.webp" srcset="assets/screens/mac-home-800.webp 800w, assets/screens/mac-home.webp 1280w" sizes="(max-width: 820px) calc(100vw - 32px), 650px" alt="Cedar Home in a Mac window" width="1280" height="820" loading="lazy"><figcaption>Home: the hero on top, and your branches under it.</figcaption></figure>
+                <figure data-shot="detail"><img src="assets/screens/mac-detail.webp" srcset="assets/screens/mac-detail-800.webp 800w, assets/screens/mac-detail.webp 1280w" sizes="(max-width: 820px) calc(100vw - 32px), 650px" alt="A series page in Cedar on Mac, with its episode rail" width="1280" height="820" loading="lazy"><figcaption>A title’s page: artwork, details, seasons and episodes.</figcaption></figure>
+                <figure data-shot="guide"><img src="assets/screens/mac-guide.webp" srcset="assets/screens/mac-guide-800.webp 800w, assets/screens/mac-guide.webp 1280w" sizes="(max-width: 820px) calc(100vw - 32px), 650px" alt="The Cedar live TV guide on Mac" width="1280" height="820" loading="lazy"><figcaption>The guide: every channel, with what’s on now and next.</figcaption></figure>
+                <figure data-shot="search"><img src="assets/screens/mac-search.webp" srcset="assets/screens/mac-search-800.webp 800w, assets/screens/mac-search.webp 1280w" sizes="(max-width: 820px) calc(100vw - 32px), 650px" alt="Cedar Search on Mac" width="1280" height="820" loading="lazy"><figcaption>Search: trending movies and series, before you type a thing.</figcaption></figure>
+                <figure data-shot="branches"><img src="assets/screens/mac-branches.webp" srcset="assets/screens/mac-branches-800.webp 800w, assets/screens/mac-branches.webp 1280w" sizes="(max-width: 820px) calc(100vw - 32px), 650px" alt="Editing a Home branch in Cedar on Mac" width="1280" height="820" loading="lazy"><figcaption>Branches: choose what a Home row shows and how it looks.</figcaption></figure>
+              </div>
+            </div>
+
+            <div class="device-panel" id="device-ipad" role="tabpanel" aria-labelledby="tab-ipad" data-device-panel="ipad">
+              <h3 class="device-name">iPad</h3>
+              <div class="device-stage frame-tablet">
+                <figure data-shot="home"><img src="assets/screens/ipad-home.webp" srcset="assets/screens/ipad-home-760.webp 760w, assets/screens/ipad-home.webp 1032w" sizes="(max-width: 500px) 88vw, 440px" alt="Cedar Home on iPad" width="1032" height="1376" loading="lazy"><figcaption>Home: the hero on top, and your branches under it.</figcaption></figure>
+                <figure data-shot="detail"><img src="assets/screens/ipad-detail.webp" srcset="assets/screens/ipad-detail-760.webp 760w, assets/screens/ipad-detail.webp 1032w" sizes="(max-width: 500px) 88vw, 440px" alt="A series page in Cedar on iPad" width="1032" height="1376" loading="lazy"><figcaption>A title’s page: artwork, details, seasons and episodes.</figcaption></figure>
+                <figure data-shot="guide"><img src="assets/screens/ipad-guide.webp" srcset="assets/screens/ipad-guide-760.webp 760w, assets/screens/ipad-guide.webp 1032w" sizes="(max-width: 500px) 88vw, 440px" alt="The Cedar live TV guide on iPad" width="1032" height="1376" loading="lazy"><figcaption>The guide: every channel, with what’s on now and next.</figcaption></figure>
+                <figure data-shot="search" class="is-landscape"><img src="assets/screens/ipad-search.webp" srcset="assets/screens/ipad-search-800.webp 800w, assets/screens/ipad-search.webp 1376w" sizes="(max-width: 730px) 88vw, 640px" alt="Cedar Search on iPad in landscape" width="1376" height="1032" loading="lazy"><figcaption>Search: trending movies and series, before you type a thing.</figcaption></figure>
+                <figure data-shot="branches"><img src="assets/screens/ipad-branches.webp" srcset="assets/screens/ipad-branches-760.webp 760w, assets/screens/ipad-branches.webp 1032w" sizes="(max-width: 500px) 88vw, 440px" alt="Editing a Home branch in Cedar on iPad" width="1032" height="1376" loading="lazy"><figcaption>Branches: choose what a Home row shows and how it looks.</figcaption></figure>
+              </div>
+            </div>
+
+            <div class="device-panel" id="device-iphone" role="tabpanel" aria-labelledby="tab-iphone" data-device-panel="iphone">
+              <h3 class="device-name">iPhone</h3>
+              <div class="device-stage frame-phone">
+                <figure data-shot="home"><img src="assets/screens/iphone-home.webp" alt="Cedar Home on iPhone" width="660" height="1434" loading="lazy"><figcaption>Home: the hero on top, and your branches under it.</figcaption></figure>
+                <figure data-shot="detail"><img src="assets/screens/iphone-detail.webp" alt="A series page in Cedar on iPhone, with Resume and episodes" width="660" height="1434" loading="lazy"><figcaption>A title’s page: artwork, details, seasons and episodes.</figcaption></figure>
+                <figure data-shot="guide"><img src="assets/screens/iphone-guide.webp" alt="The Cedar live TV guide on iPhone" width="660" height="1434" loading="lazy"><figcaption>The guide: every channel, with what’s on now and next.</figcaption></figure>
+                <figure data-shot="search"><img src="assets/screens/iphone-search.webp" alt="Cedar Search on iPhone" width="660" height="1434" loading="lazy"><figcaption>Search: trending movies and series, before you type a thing.</figcaption></figure>
+                <figure data-shot="branches"><img src="assets/screens/iphone-branches.webp" alt="Editing a Home branch in Cedar on iPhone" width="660" height="1434" loading="lazy"><figcaption>Branches: choose what a Home row shows and how it looks.</figcaption></figure>
+              </div>
+            </div>
+
+            <div class="device-panel" id="device-android-tv" role="tabpanel" aria-labelledby="tab-android-tv" data-device-panel="android-tv">
+              <h3 class="device-name">Android TV</h3>
+              <div class="device-stage frame-tv">
+                <figure data-shot="home"><img src="assets/cedar-home.webp" srcset="assets/cedar-home-960.webp 960w, assets/cedar-home.webp 1920w" sizes="(max-width: 820px) calc(100vw - 32px), (max-width: 1260px) 56vw, 712px" alt="Cedar's cinematic home screen showing rich metadata and media artwork" width="1920" height="1080" loading="lazy"><figcaption>Home on Android TV: artwork-led rows with ratings and details.</figcaption></figure>
+                <figure data-shot="detail"><img src="assets/cedar-detail.webp" srcset="assets/cedar-detail-960.webp 960w, assets/cedar-detail.webp 1920w" sizes="(max-width: 820px) calc(100vw - 32px), (max-width: 1260px) 56vw, 712px" alt="Cedar movie details with rich artwork, metadata, and playback actions" width="1920" height="1080" loading="lazy"><figcaption>Every title gets the full treatment: artwork, ratings, cast, seasons and sources.</figcaption></figure>
+              </div>
+            </div>
           </div>
-        </div>
-
-        <div class="device-panel" id="device-ipad" role="tabpanel" aria-labelledby="tab-ipad" data-device-panel="ipad">
-          <h3 class="device-name">iPad</h3>
-          <div class="device-stage frame-tablet">
-            <figure data-shot="home"><img src="assets/screens/ipad-home.webp" srcset="assets/screens/ipad-home-760.webp 760w, assets/screens/ipad-home.webp 1032w" sizes="(max-width: 500px) 88vw, 440px" alt="Cedar Home on iPad" width="1032" height="1376" loading="lazy"><figcaption>Home: the hero on top, and your branches under it.</figcaption></figure>
-            <figure data-shot="detail"><img src="assets/screens/ipad-detail.webp" srcset="assets/screens/ipad-detail-760.webp 760w, assets/screens/ipad-detail.webp 1032w" sizes="(max-width: 500px) 88vw, 440px" alt="A series page in Cedar on iPad" width="1032" height="1376" loading="lazy"><figcaption>A title’s page: artwork, details, seasons and episodes.</figcaption></figure>
-            <figure data-shot="guide"><img src="assets/screens/ipad-guide.webp" srcset="assets/screens/ipad-guide-760.webp 760w, assets/screens/ipad-guide.webp 1032w" sizes="(max-width: 500px) 88vw, 440px" alt="The Cedar live TV guide on iPad" width="1032" height="1376" loading="lazy"><figcaption>The guide: every channel, with what’s on now and next.</figcaption></figure>
-            <figure data-shot="search" class="is-landscape"><img src="assets/screens/ipad-search.webp" srcset="assets/screens/ipad-search-800.webp 800w, assets/screens/ipad-search.webp 1376w" sizes="(max-width: 730px) 88vw, 640px" alt="Cedar Search on iPad in landscape" width="1376" height="1032" loading="lazy"><figcaption>Search: trending movies and series, before you type a thing.</figcaption></figure>
-            <figure data-shot="branches"><img src="assets/screens/ipad-branches.webp" srcset="assets/screens/ipad-branches-760.webp 760w, assets/screens/ipad-branches.webp 1032w" sizes="(max-width: 500px) 88vw, 440px" alt="Editing a Home branch in Cedar on iPad" width="1032" height="1376" loading="lazy"><figcaption>Branches: choose what a Home row shows and how it looks.</figcaption></figure>
+          <div class="gallery-controls">
+            <div class="device-tabs" role="tablist" aria-label="Device" data-device-tabs hidden>
+              <button type="button" role="tab" id="tab-apple-tv" aria-controls="device-apple-tv" aria-selected="true" data-device="apple-tv">Apple TV</button>
+              <button type="button" role="tab" id="tab-mac" aria-controls="device-mac" aria-selected="false" data-device="mac">Mac</button>
+              <button type="button" role="tab" id="tab-ipad" aria-controls="device-ipad" aria-selected="false" data-device="ipad">iPad</button>
+              <button type="button" role="tab" id="tab-iphone" aria-controls="device-iphone" aria-selected="false" data-device="iphone">iPhone</button>
+              <button type="button" role="tab" id="tab-android-tv" aria-controls="device-android-tv" aria-selected="false" data-device="android-tv">Android TV</button>
+            </div>
+            <div class="shot-tabs" role="group" aria-label="Screen" data-shot-tabs hidden>
+              <button type="button" aria-pressed="true" data-shot="home">Home</button>
+              <button type="button" aria-pressed="false" data-shot="detail">Title details</button>
+              <button type="button" aria-pressed="false" data-shot="guide">Live guide</button>
+              <button type="button" aria-pressed="false" data-shot="search">Search</button>
+              <button type="button" aria-pressed="false" data-shot="branches">Branches</button>
+            </div>
           </div>
+          <p class="shot-caption" aria-live="polite" data-shot-caption></p>
         </div>
 
-        <div class="device-panel" id="device-iphone" role="tabpanel" aria-labelledby="tab-iphone" data-device-panel="iphone">
-          <h3 class="device-name">iPhone</h3>
-          <div class="device-stage frame-phone">
-            <figure data-shot="home"><img src="assets/screens/iphone-home.webp" alt="Cedar Home on iPhone" width="660" height="1434" loading="lazy"><figcaption>Home: the hero on top, and your branches under it.</figcaption></figure>
-            <figure data-shot="detail"><img src="assets/screens/iphone-detail.webp" alt="A series page in Cedar on iPhone, with Resume and episodes" width="660" height="1434" loading="lazy"><figcaption>A title’s page: artwork, details, seasons and episodes.</figcaption></figure>
-            <figure data-shot="guide"><img src="assets/screens/iphone-guide.webp" alt="The Cedar live TV guide on iPhone" width="660" height="1434" loading="lazy"><figcaption>The guide: every channel, with what’s on now and next.</figcaption></figure>
-            <figure data-shot="search"><img src="assets/screens/iphone-search.webp" alt="Cedar Search on iPhone" width="660" height="1434" loading="lazy"><figcaption>Search: trending movies and series, before you type a thing.</figcaption></figure>
-            <figure data-shot="branches"><img src="assets/screens/iphone-branches.webp" alt="Editing a Home branch in Cedar on iPhone" width="660" height="1434" loading="lazy"><figcaption>Branches: choose what a Home row shows and how it looks.</figcaption></figure>
-          </div>
-        </div>
-
-        <div class="device-panel" id="device-android-tv" role="tabpanel" aria-labelledby="tab-android-tv" data-device-panel="android-tv">
-          <h3 class="device-name">Android TV</h3>
-          <div class="device-stage frame-tv">
-            <figure data-shot="home"><img src="assets/cedar-home.webp" srcset="assets/cedar-home-960.webp 960w, assets/cedar-home.webp 1920w" sizes="(max-width: 1040px) 88vw, 920px" alt="Cedar's cinematic home screen showing rich metadata and media artwork" width="1920" height="1080" loading="lazy"><figcaption>Home on Android TV: artwork-led rows with ratings and details.</figcaption></figure>
-            <figure data-shot="detail"><img src="assets/cedar-detail.webp" srcset="assets/cedar-detail-960.webp 960w, assets/cedar-detail.webp 1920w" sizes="(max-width: 1040px) 88vw, 920px" alt="Cedar movie details with rich artwork, metadata, and playback actions" width="1920" height="1080" loading="lazy"><figcaption>Every title gets the full treatment: artwork, ratings, cast, seasons and sources.</figcaption></figure>
-          </div>
-        </div>
-
-        <div class="shot-tabs" role="tablist" aria-label="Screen" data-shot-tabs hidden>
-          <button type="button" role="tab" aria-selected="true" data-shot="home">Home</button>
-          <button type="button" role="tab" aria-selected="false" data-shot="detail">A title’s page</button>
-          <button type="button" role="tab" aria-selected="false" data-shot="guide">The guide</button>
-          <button type="button" role="tab" aria-selected="false" data-shot="search">Search</button>
-          <button type="button" role="tab" aria-selected="false" data-shot="branches">Branches</button>
-        </div>
-        <p class="shot-caption" aria-live="polite" data-shot-caption></p>
+        <p class="compatibility">Android TV · Google TV · Fire TV · iPhone · iPad · Apple TV · Mac</p>
       </section>
 
       <section class="band" id="whats-on" aria-labelledby="whats-on-title">

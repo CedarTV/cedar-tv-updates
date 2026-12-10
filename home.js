@@ -14,14 +14,16 @@
     window.addEventListener("scroll", update, { passive: true });
   }
 
-  // In the app: one device and one screen at a time.
+  // Hero gallery: one device and one screen at a time.
   const gallery = document.querySelector("#in-the-app");
   if (gallery) {
     const deviceTabs = [...gallery.querySelectorAll("[data-device]")];
     const panels = [...gallery.querySelectorAll("[data-device-panel]")];
     const shotTabs = [...gallery.querySelectorAll("[data-shot-tabs] [data-shot]")];
     const caption = gallery.querySelector("[data-shot-caption]");
-    let device = deviceTabs[0]?.dataset.device;
+    const devicePicker = gallery.querySelector("[data-device-picker]");
+    const deviceSelect = devicePicker.querySelector("select");
+    let device = window.matchMedia("(max-width: 560px)").matches ? "iphone" : "apple-tv";
     let shot = "home";
 
     const render = () => {
@@ -30,6 +32,7 @@
         tab.setAttribute("aria-selected", String(selected));
         tab.tabIndex = selected ? 0 : -1;
       });
+      deviceSelect.value = device;
       const panel = panels.find((candidate) => candidate.dataset.devicePanel === device);
       panels.forEach((candidate) => { candidate.hidden = candidate !== panel; });
       const figures = [...panel.querySelectorAll("figure[data-shot]")];
@@ -38,7 +41,7 @@
       figures.forEach((figure) => { figure.hidden = figure.dataset.shot !== shot; });
       shotTabs.forEach((tab) => {
         tab.hidden = !available.has(tab.dataset.shot);
-        tab.setAttribute("aria-selected", String(tab.dataset.shot === shot));
+        tab.setAttribute("aria-pressed", String(tab.dataset.shot === shot));
       });
       const figure = figures.find((candidate) => candidate.dataset.shot === shot);
       caption.textContent = figure.querySelector("figcaption")?.textContent ?? "";
@@ -51,12 +54,21 @@
       render();
     });
     gallery.querySelector("[data-device-tabs]").addEventListener("keydown", (event) => {
-      if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
       const index = deviceTabs.findIndex((tab) => tab.dataset.device === device);
-      const next = deviceTabs[(index + (event.key === "ArrowRight" ? 1 : -1) + deviceTabs.length) % deviceTabs.length];
+      const direction = root.dir === "rtl" ? -1 : 1;
+      const step = event.key === "ArrowRight" ? direction : -direction;
+      const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? deviceTabs.length - 1
+        : (index + step + deviceTabs.length) % deviceTabs.length;
+      const next = deviceTabs[nextIndex];
       device = next.dataset.device;
       render();
       next.focus();
+    });
+    deviceSelect.addEventListener("change", () => {
+      device = deviceSelect.value;
+      render();
     });
     gallery.querySelector("[data-shot-tabs]").addEventListener("click", (event) => {
       const tab = event.target.closest("[data-shot]");
@@ -65,7 +77,7 @@
       render();
     });
 
-    gallery.querySelectorAll("[data-device-tabs], [data-shot-tabs]").forEach((tabs) => { tabs.hidden = false; });
+    gallery.querySelectorAll("[data-device-tabs], [data-shot-tabs], [data-device-picker]").forEach((tabs) => { tabs.hidden = false; });
     gallery.classList.add("is-enhanced");
     render();
   }
