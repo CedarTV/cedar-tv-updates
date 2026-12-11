@@ -10,6 +10,14 @@ const password = document.querySelector('#tie-password');
 const server = document.querySelector('#tie-server');
 const openCedar = document.querySelector('#open-cedar');
 const status = document.querySelector('#copy-status');
+const empty = document.querySelector('#tie-empty');
+const ready = document.querySelector('#tie-ready');
+const legacy = document.querySelector('#tie-legacy');
+function showResult(hasResult) {
+  empty.hidden = hasResult;
+  ready.hidden = legacy.hidden = !hasResult;
+  if (!hasResult) legacy.open = false;
+}
 const outputs = [
   { field: server, button: document.querySelector('#copy-server'), label: 'Copy server URL', copied: 'Server URL copied.' },
   { field: username, button: document.querySelector('#copy-username'), label: 'Copy username', copied: 'Username copied.' },
@@ -50,6 +58,7 @@ function resetResult() {
   error.textContent = '';
   for (const input of inputs()) input.removeAttribute('aria-invalid');
   renumber();
+  showResult(false);
   code.value = '';
   username.value = '';
   password.value = '';
@@ -58,7 +67,7 @@ function resetResult() {
   status.textContent = '';
   for (const output of outputs) {
     output.button.disabled = !output.field.value;
-    output.button.textContent = output.label;
+    output.button.textContent = output.field === code ? output.label : 'Copy';
   }
 }
 list.addEventListener('input', resetResult);
@@ -114,6 +123,7 @@ form.addEventListener('submit', async event => {
     password.value = result.password;
     openCedar.href = result.link;
     openCedar.hidden = false;
+    showResult(true);
     for (const output of outputs) output.button.disabled = false;
     status.textContent = result.count > 1
       ? `Your username and password are ready. They install all ${result.count} URLs together.`
@@ -121,7 +131,7 @@ form.addEventListener('submit', async event => {
     if (result.insecureHosts.length) {
       status.textContent += ` ${result.insecureHosts.join(', ')} uses unencrypted HTTP, so its address and anything it sends can be read on the network. Cedar will ask before installing it, and needs the latest app version.`;
     }
-    username.focus({ preventScroll: true });
+    username.focus();
   } catch (issue) {
     if (current !== revision) return;
     error.textContent = issue instanceof Error ? issue.message : 'We couldn’t create this tie. Please try again.';

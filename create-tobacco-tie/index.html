@@ -4,15 +4,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0c0e0d">
-    <meta name="description" content="Turn your Cedar Library URL into a Tobacco Tie with Cedar. Create a username and password to import into Cedar.">
+    <meta name="description" content="Connect a compatible home media library to Cedar using a Tobacco Tie created privately in your browser.">
     <meta name="robots" content="noindex,nofollow">
     <meta name="referrer" content="no-referrer">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
     <title>Cedar Library — Cedar</title>
     <link rel="icon" type="image/png" href="../assets/cedar-app-icon.png">
-    <link rel="stylesheet" href="tie.css?v=5">
+    <link rel="stylesheet" href="tie.css?v=6">
     <link rel="stylesheet" href="/cedar-tv-updates/footer.css">
-    <script type="module" src="tie.mjs?v=6"></script>
+    <script type="module" src="tie.mjs?v=7"></script>
     <script src="/cedar-tv-updates/theme.js"></script>
     <link rel="stylesheet" href="/cedar-tv-updates/site-shell.css">
   </head>
@@ -65,14 +65,32 @@
         </div>
       </header>
       <main id="main">
-        <div class="page-heading">
-          <div><p class="eyebrow">CEDAR / TOOLS</p><h1>Cedar <em>Library.</em></h1><p class="intro">Your Cedar Library URL, tied into a username and password.</p></div>
-          <span class="preview-badge"><span aria-hidden="true"></span>Created privately</span>
-        </div>
+        <section class="library-hero" aria-labelledby="library-title">
+          <div class="library-story">
+            <p class="eyebrow">CEDAR LIBRARY</p>
+            <h1 id="library-title">Your server.<br><em>Your cinema.</em></h1>
+            <p class="intro">Give the collection you’ve built a place on the big screen. Bring a compatible Cedar Library address from your home media server, then open it in Cedar.</p>
+            <a class="hero-action" href="#library-setup">Set up your library <span aria-hidden="true">↓</span></a>
+            <p class="library-trust">Your server hosts the media. Cedar is the player.</p>
+          </div>
+          <div class="library-visual" aria-hidden="true">
+            <div class="visual-status"><span><i></i> HOME MEDIA SERVER</span><span>EXAMPLE COLLECTION</span></div>
+            <div class="visual-shelf">
+              <div class="visual-cover visual-cover--film"><span>1</span><strong>Movies</strong></div>
+              <div class="visual-cover visual-cover--series"><span>2</span><strong>Series</strong></div>
+              <div class="visual-cover visual-cover--home"><span>3</span><strong>Home<br>videos</strong></div>
+            </div>
+            <div class="visual-route"><span>Your server</span><span class="visual-wire"></span><span>Cedar</span></div>
+          </div>
+        </section>
+        <header class="setup-heading" id="library-setup">
+          <div><p class="eyebrow">CONNECT A LIBRARY</p><h2>Create a Tobacco Tie</h2></div>
+          <p>A Tobacco Tie turns a compatible Cedar Library URL into values you can enter in the app. It does not upload your media or create a Cedar account.</p>
+        </header>
         <div class="creator">
           <section class="input-panel" aria-labelledby="input-title">
-            <div class="section-label"><h2 id="input-title">Start with an address</h2></div>
-            <p class="section-description">Paste your Cedar Library URL. Add more boxes to install several at once.</p>
+            <div class="section-label"><span class="setup-step" aria-hidden="true">1</span><h2 id="input-title">Add your library address</h2></div>
+            <p class="section-description">Paste the Cedar Library URL from your server. You can add more than one.</p>
             <form id="tie-form" novalidate>
               <fieldset class="address-group" aria-describedby="address-hint bundle-note">
                 <legend>Cedar Library URLs</legend>
@@ -81,28 +99,39 @@
                 </ol>
                 <button class="text-button add-address" id="add-address" type="button"><span aria-hidden="true">+</span> Add another URL</button>
               </fieldset>
-              <div class="field-meta"><p id="address-hint">Use complete HTTPS addresses, or HTTP for a self-hosted server. Put one URL in each box — up to 20 per tie.</p></div>
+              <div class="field-meta"><p id="address-hint">Use a compatible Cedar Library URL, not your server’s sign-in page. Use HTTPS where possible. HTTP is supported for self-hosted servers. Put one URL in each box — up to 20 per tie.</p></div>
               <p class="bundle-note" id="bundle-note">A tie made from several URLs needs the latest Cedar app. Older versions install one URL per tie. Multiple-URL ties suggested by MrT on Discord.</p>
               <p id="address-error" class="field-error" role="alert" hidden></p>
               <button class="create-button" id="create-tie" type="submit"><span>Create Tobacco Tie</span><span aria-hidden="true">→</span></button>
             </form>
-            <div class="local-note"><span class="local-dot" aria-hidden="true"></span><p>Made right here in your browser.<br><span>Your address is not uploaded or stored.</span></p></div>
+            <div class="local-note"><span class="local-dot" aria-hidden="true"></span><p>Created in your browser.<br><span>This tool doesn’t send your URL to Cedar or save it.</span></p></div>
           </section>
           <section class="output-panel" aria-labelledby="output-title">
-            <div class="section-label"><h2 id="output-title">Your Tobacco Tie</h2></div>
-            <p class="section-description">Enter these three values in Cedar Library, in your Cedar app.</p>
-            <label class="code-label" for="tie-server">Server URL</label>
-            <textarea class="credential-output" id="tie-server" readonly rows="2" spellcheck="false" autocomplete="off" aria-describedby="prototype-note"></textarea>
-            <button class="copy-button" id="copy-server" type="button" disabled>Copy server URL</button>
-            <label class="code-label credential-label" for="tie-username">Username</label>
-            <textarea class="credential-output" id="tie-username" readonly rows="4" placeholder="Your username will appear here." spellcheck="false" autocomplete="off" aria-describedby="prototype-note"></textarea>
-            <button class="copy-button" id="copy-username" type="button" disabled>Copy username</button>
-            <label class="code-label credential-label" for="tie-password">Password</label>
-            <textarea class="credential-output" id="tie-password" readonly rows="2" placeholder="Your password will appear here." spellcheck="false" autocomplete="off" aria-describedby="prototype-note"></textarea>
-            <button class="copy-button" id="copy-password" type="button" disabled>Copy password</button>
+            <div class="section-label"><span class="setup-step" aria-hidden="true">2</span><h2 id="output-title">Open it in Cedar</h2></div>
+            <p class="section-description">Use the three generated values to add your library in the Cedar app.</p>
+            <div class="tie-empty" id="tie-empty">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 13.5l4-4m-6.5 2.3-2 2a3.5 3.5 0 0 0 5 5l2-2m-1-9.6 2-2a3.5 3.5 0 1 1 5 5l-2 2" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></svg>
+              <strong>Your tie will appear here</strong>
+              <p>Add a library URL and select <b>Create Tobacco Tie</b>.</p>
+            </div>
             <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
-            <p class="prototype-note" id="prototype-note">In Cedar, open Settings → Connections &amp; Services → Media Servers → Add Connection → Cedar Library, then choose + Add a Tobacco Tie. Enter the server URL, username and password from this tie, and select Install.</p>
-            <details class="legacy-output">
+            <div id="tie-ready" hidden>
+              <div class="credential-list" aria-describedby="keep-private">
+                <div class="credential-row"><div><label class="code-label" for="tie-server">Server URL</label><input class="credential-output" id="tie-server" readonly spellcheck="false" autocomplete="off"></div><button class="copy-button" id="copy-server" type="button" aria-label="Copy server URL" disabled>Copy</button></div>
+                <div class="credential-row"><div><label class="code-label" for="tie-username">Username</label><input class="credential-output" id="tie-username" readonly spellcheck="false" autocomplete="off"></div><button class="copy-button" id="copy-username" type="button" aria-label="Copy username" disabled>Copy</button></div>
+                <div class="credential-row"><div><label class="code-label" for="tie-password">Password</label><input class="credential-output" id="tie-password" readonly spellcheck="false" autocomplete="off"></div><button class="copy-button" id="copy-password" type="button" aria-label="Copy password" disabled>Copy</button></div>
+              </div>
+              <p id="keep-private" class="private-result">Keep these values private if they grant access to your server.</p>
+            </div>
+            <div class="install-steps">
+              <h3>Where to enter it</h3>
+              <ol>
+                <li>Open <strong>Settings → Connections &amp; Services → Media Servers</strong>.</li>
+                <li>Choose <strong>Add Connection → Cedar Library → Add a Tobacco Tie</strong>.</li>
+                <li>Enter the three values and select <strong>Install</strong>.</li>
+              </ol>
+            </div>
+            <details class="legacy-output" id="tie-legacy" hidden>
               <summary>Using an older Cedar app?</summary>
               <p class="prototype-note">Use the complete code or open it in Cedar. In the Add a Tobacco Tie form, current apps accept it with “Use a code or link”.</p>
               <label class="code-label credential-label" for="tie-code">Code</label>
@@ -113,7 +142,7 @@
           </section>
         </div>
         <section class="how-it-works" aria-label="How it works">
-          <div><span>PASTE</span><p>Bring your Cedar Library URL.</p></div><div><span>CREATE</span><p>Generate a username and password.</p></div><div><span>COPY</span><p>Enter all three values in Cedar.</p></div>
+          <div><span>1 · BRING YOUR LIBRARY</span><p>Use your own compatible server or a source you have permission to access.</p></div><div><span>2 · CREATE A TIE</span><p>The browser prepares your import values without contacting the server.</p></div><div><span>3 · OPEN IN CEDAR</span><p>Add the connection in the app. Cedar doesn’t provide or host the media.</p></div>
         </section>
         <details class="about-ties"><summary>What is a Tobacco Tie? <span aria-hidden="true">+</span></summary><div><p>A Tobacco Tie turns your Cedar Library URL into a portable username and password. These are generated import values, so you do not need a Cedar account. Anyone with both can install the tie. Keep them private when they contain account access.</p><p>Cedar creates both values locally without connecting to your Cedar Library. In the app, the server URL is used for a connection check; your username and password stay on your device while Cedar decodes the tie. Creating a tie does not check that your Cedar Library URL works or is compatible with Cedar. Only use sources you are authorized to access.</p></div></details>
       </main>
