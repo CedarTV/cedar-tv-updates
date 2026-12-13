@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; media-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Cedar Web · Pairing Test</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./screen.css?v=1">
+  <script type="module" src="./screen.mjs?v=1"></script>
+</head>
+<body>
+  <main>
+    <header><span class="wordmark"><svg aria-hidden="true" viewBox="0 0 38 38"><path d="M19 2 8 16h5L5 25h7l-6 6h26l-6-6h7l-8-9h5L19 2ZM17 30h4v6h-4z"/></svg>Cedar</span><span class="pill">Unlisted test</span></header>
+    <div class="intro">
+      <p class="eyebrow">Cedar Web</p>
+      <h1>Browser Playback Review</h1>
+      <p>Try approving a browser, playing a test title, and taking access away.</p>
+    </div>
+    <aside>This demo simulates the Cedar device on this page. It plays generated footage and doesn’t connect to Cedar Home, Jellyfin, Silo, or any account.</aside>
+    <ol class="steps" aria-label="Pairing steps">
+      <li data-step="1" aria-current="step"><span>1</span>Test device</li>
+      <li data-step="2"><span>2</span>Pair browser</li>
+      <li data-step="3"><span>3</span>Play</li>
+    </ol>
+    <section aria-labelledby="panel-title" id="panel">
+      <div class="panel-heading"><h2 id="panel-title" tabindex="-1">Set up the test device</h2><span id="status" class="pill" role="status">Not paired</span></div>
+      <p id="description">Start by reviewing what the test device will be allowed to share.</p>
+      <dl id="scope" hidden><div><dt>Profile</dt><dd>Test viewer</dd></div><div><dt>Title</dt><dd>Cedar test film</dd></div><div><dt>Permission</dt><dd>Playback only</dd></div></dl>
+      <div id="code-wrap" hidden><p>Browser code</p><code id="pair-code"></code></div>
+      <label id="code-label" hidden>Enter the displayed browser code <input id="code-input" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off"></label>
+      <time id="time" hidden></time>
+      <p id="error" role="alert" hidden></p>
+      <video id="video" width="640" height="360" controls playsinline preload="none" hidden aria-label="Generated Cedar test footage"></video>
+      <div class="actions">
+        <button type="button" id="primary">Review Test Device</button>
+        <button type="button" id="secondary" class="secondary" hidden>Back</button>
+      </div>
+    </section>
+    <footer><button type="button" id="reset" class="text">Reset test</button><span>Nothing is saved after you leave this page.</span></footer>
+    <noscript>This test needs JavaScript enabled.</noscript>
+  </main>
+</body>
+</html>
