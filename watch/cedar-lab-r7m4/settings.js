@@ -173,7 +173,7 @@ export const settingsCatalog = [
       ['On This Device', [['profile', 'Edit Profile', 'Guest on this browser. No Cedar Home is connected.']]]
     ]],
     ['settingsSync', 'Household & Sync', [
-      ['Cedar Home', [['pair', 'Device Pairing', 'Preview pairing without signing in or sharing your profile. This browser is not connected to Cedar Home.']]]
+      ['Cedar Home', [['pair', 'Device Pairing', 'Test device approval, browser playback, and revocation with generated media. This browser is not connected to Cedar Home.']]]
     ]]
   ]],
   ['App', [
@@ -546,7 +546,7 @@ export function mountSettings(root, { onChange, onReset, onPair, onClose, storag
         change(field, value);
       });
       controls.set(field, input);
-    } else if (field === 'pair' && onPair) row.append(button('Try demo pairing', onPair));
+    } else if (field === 'pair' && onPair) row.append(button('Test Device Pairing', onPair));
     else if (field === 'source') {
       const local = doc.getElementById('open-local-video');
       if (local) row.append(button('Choose Video', () => local.click()));

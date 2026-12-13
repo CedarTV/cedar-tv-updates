@@ -1,6 +1,7 @@
 // Same public Big Buck Bunny stream used in the Cedar review playlist.
 // This preview never accepts private sources, credentials or query parameters.
 export const DEMO_URL = 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8';
+export const FIXTURE_URL = new URL('../pairing-test-k4m8/cedar-test-film.mp4?v=1', import.meta.url).href;
 
 let hlsLibrary;
 function loadHls() {
@@ -21,7 +22,7 @@ function loadHls() {
   return hlsLibrary;
 }
 
-export function createPlayer(video, status) {
+export function createPlayer(video, status, {isFixtureApproved=()=>false}={}) {
   video.controls = true;
   video.playsInline = true;
   video.preload = 'none';
@@ -47,7 +48,8 @@ export function createPlayer(video, status) {
   async function play(url = DEMO_URL, { startAt = 0 } = {}) {
     if (destroyed) return false;
     stop();
-    if (url !== DEMO_URL) {
+    const approvedFixture = url === FIXTURE_URL && isFixtureApproved();
+    if (url !== DEMO_URL && !approvedFixture) {
       status.textContent = 'Only the Cedar demo stream is available in this preview.';
       return false;
     }
@@ -77,7 +79,9 @@ export function createPlayer(video, status) {
       // Safari uses AVFoundation. Prefer MSE on Chromium, which can claim
       // native HLS support even when the platform decoder cannot render it.
       const native = video.canPlayType('application/vnd.apple.mpegurl');
-      if (native && (!window.MediaSource || navigator.vendor === 'Apple Computer, Inc.')) {
+      if (approvedFixture) {
+        video.src = url;
+      } else if (native && (!window.MediaSource || navigator.vendor === 'Apple Computer, Inc.')) {
         if (start > 0) {
           listen('loadedmetadata', () => {
             if (Number.isFinite(video.duration) && start < video.duration) video.currentTime = start;

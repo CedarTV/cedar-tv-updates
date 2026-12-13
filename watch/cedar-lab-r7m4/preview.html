@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="./controls.css?v=2">
   <link rel="stylesheet" href="./library-ui.css">
   <link rel="stylesheet" href="./apple-theme.css?v=5">
+  <link rel="stylesheet" href="./pairing.css?v=6">
   <title>Cedar · Web Preview</title>
 </head>
 <body>
@@ -74,6 +75,12 @@
       <section class="view" id="view-live" hidden aria-labelledby="live-title"></section>
       <section class="view" id="view-library" hidden aria-labelledby="library-title">
         <div class="empty-state page-intro"><p class="eyebrow">Guest profile</p><h1 id="library-title">Library</h1><p>Save the demo to My List or play a video from this device. This preview doesn’t read a household’s sources or history.</p></div>
+        <section class="shelf" id="paired-demo-shelf" aria-labelledby="paired-demo-title" hidden>
+          <h2 id="paired-demo-title">Shared With This Browser</h2>
+          <div class="rail" data-cards="paired-demo"></div>
+          <div class="resume-options"><button type="button" class="secondary" data-pair>Manage Test Access</button></div>
+        </section>
+        <p id="paired-demo-status" role="status" aria-live="polite" class="visually-hidden"></p>
         <section class="shelf" id="my-list" aria-labelledby="my-list-title">
           <h2 id="my-list-title">My List</h2>
           <p class="library-empty" id="my-list-empty">Save a title to see it here.</p>
@@ -125,6 +132,9 @@
         </label>
       </div>
       <p id="player-status" class="status" role="status" aria-live="polite"></p>
+      <div id="paired-player-actions" class="resume-options" hidden>
+        <button type="button" class="secondary" id="revoke-test-playback">Revoke Test Access</button>
+      </div>
       <details id="chapters-disclosure">
         <summary>Chapters</summary>
         <div id="player-chapters" role="group" aria-label="Jump to chapter"></div>
@@ -139,10 +149,17 @@
     <div id="home-setup-panel"></div>
   </dialog>
   <dialog class="dialog info-dialog pair-dialog" id="pair-dialog" aria-labelledby="pair-title">
-    <div class="dialog-top"><div><p class="eyebrow">Local demo</p><h2 id="pair-title">Pair this browser</h2></div><button type="button" class="icon-button close-button" data-close aria-label="Close pairing">✕</button></div>
+    <div class="dialog-top"><div><p class="eyebrow">Cedar Home · Test only</p><h2 id="pair-title">Browser Playback Review</h2></div><button type="button" class="icon-button close-button" data-close aria-label="Close pairing">✕</button></div>
     <div id="pair-content"></div>
   </dialog>
+  <dialog class="dialog info-dialog pair-dialog" id="paired-title-dialog" aria-labelledby="shared-title">
+    <div class="dialog-top"><div><p class="eyebrow">Approved test title</p><h2 id="shared-title">Cedar Test Film</h2></div><button type="button" class="icon-button close-button" data-close aria-label="Close details">✕</button></div>
+    <img src="./art/paired-fixture.webp?v=6" class="pair-art" alt="" width="480" height="270" loading="lazy">
+    <p class="pair-copy">Generated footage · 12 seconds</p>
+    <p class="pair-notice">This title is available only in the preview's test Library while test access is active.</p>
+    <div class="pair-actions"><button type="button" class="primary" id="play-paired-title">Play</button><button type="button" class="secondary" id="manage-paired-title">Manage Test Access</button></div>
+  </dialog>
   <noscript><p class="noscript">Turn on JavaScript to try Cedar Web playback.</p></noscript>
-  <script type="module" src="./app.js?v=5"></script>
+  <script type="module" src="./app.js?v=6"></script>
 </body>
 </html>

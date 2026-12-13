@@ -1,9 +1,9 @@
-import { createPlayer, DEMO_URL } from './player.js';
-import { mountDemoPairing } from './pairing.js';
+import { createPlayer, DEMO_URL, FIXTURE_URL } from './player.js?v=6';
+import { mountDemoPairing } from './pairing.js?v=6';
 import { createDemoProgress } from './progress.js';
 import { createLibraryState } from './library-state.js';
 import { createLocalFilePlayer, LOCAL_VIDEO_ACCEPT } from './local-file.js';
-import { mountSettings } from './settings.js?v=5';
+import { mountSettings } from './settings.js?v=6';
 import { mountHomeSetup } from './home-setup.js';
 import { mountTitleDetails } from './title-details.js?v=5';
 import { mountLiveGuide } from './live-guide.js?v=5';
@@ -21,7 +21,9 @@ const clips = [
 const stage = $('#watch-dialog');
 const video = $('#video');
 const playbackStatus = $('#player-status');
-const player = createPlayer(video, playbackStatus);
+let pairing = null;
+const player = createPlayer(video, playbackStatus, {isFixtureApproved:()=>pairing?.state().playable === true});
+const sharedClip = {title:'Cedar Test Film', art:'paired-fixture', note:'Approved test title · 12s', fixture:true};
 const localPlayer = createLocalFilePlayer(video, playbackStatus);
 const library = createLibraryState(['big-buck-bunny']);
 const localInput = $('#local-video');
@@ -97,7 +99,8 @@ function makeTile(clip) {
   const item = document.createElement('button');
   item.type = 'button';
   item.className = 'tile';
-  if (clip.at === 0) item.dataset.about = '';
+  if (clip.fixture) item.dataset.pairedAbout = '';
+  else if (clip.at === 0) item.dataset.about = '';
   else item.dataset.play = String(clip.at);
   const frame = document.createElement('span');
   frame.className = 'thumb';
@@ -136,7 +139,8 @@ function renderMyList(announce = '') {
 renderMyList();
 function filter() {
   const query = $('#query').value.trim().toLowerCase();
-  const matches = clips.filter(({ title, note }) => (title + ' ' + note).toLowerCase().includes(query));
+  const catalog = pairing?.state().playable ? [...clips, sharedClip] : clips;
+  const matches = catalog.filter(({ title, note }) => (title + ' ' + note).toLowerCase().includes(query));
   paint($('[data-cards=search]'), matches);
   $('#search-results-title').textContent = query ? 'Search results' : 'Browse the demo';
   $('#search-summary').textContent = query ? (matches.length ? `${matches.length} result${matches.length === 1 ? '' : 's'}` : 'No matches in this preview.') : '';
@@ -175,9 +179,12 @@ function openPlayback(mode) {
   sourceMode = mode;
   chapterDisclosure.open = false;
   chapterDisclosure.hidden = mode !== 'demo';
-  $('#watch-title').textContent = mode === 'demo' ? 'Big Buck Bunny' : 'Local video';
-  video.setAttribute('aria-label', mode === 'demo' ? 'Big Buck Bunny video player' : 'Local video player');
+  const title = mode === 'demo' ? 'Big Buck Bunny' : mode === 'fixture' ? sharedClip.title : 'Local video';
+  $('#watch-title').textContent = title;
+  video.setAttribute('aria-label', title + ' video player');
+  $('#paired-player-actions').hidden = mode !== 'fixture';
   if (mode === 'demo') video.setAttribute('poster', './art/hero.webp');
+  else if (mode === 'fixture') video.setAttribute('poster','./art/paired-fixture.webp?v=6');
   else video.removeAttribute('poster');
   stage.showModal();
   setTimeline();
@@ -220,13 +227,17 @@ video.addEventListener('ended', () => {
 speed.addEventListener('change', () => { video.playbackRate = Number(speed.value); });
 stage.addEventListener('close', () => {
   if (stage.open) return;
+  const mode = sourceMode;
   saveCheckpoint(true);
   sourceMode = null;
   player.stop();
   localPlayer.stop();
   hasPlayed = false;
   setTimeline();
-  if (!leavingPage) details?.returnFromPlayer?.();
+  if (mode === 'fixture') {
+    pairing?.stop();
+    if (!leavingPage && pairing?.state().playable) $('[data-cards=paired-demo] button')?.focus({preventScroll:true});
+  } else if (!leavingPage) details?.returnFromPlayer?.();
 });
 $('#resume-card').addEventListener('click', () => play(resume));
 $('#clear-progress').addEventListener('click', () => {
@@ -248,8 +259,32 @@ details = mountTitleDetails($('#info-dialog'), {
   },
   onPlay: play,
 });
-const pairCleanup = mountDemoPairing($('#pair-content'));
-function openPairing() { $('#pair-dialog').showModal(); }
+const pairDialog = $('#pair-dialog');
+const pairedTitleDialog = $('#paired-title-dialog');
+pairing = mountDemoPairing($('#pair-content'), {
+  onLibrary: () => { pairDialog.close(); show('library', true); $('[data-cards=paired-demo] button')?.focus(); },
+  onChange: ({stage: state, playable}) => {
+    const shelf = $('#paired-demo-shelf');
+    if (shelf.hidden === playable) {
+      shelf.hidden = !playable;
+      paint($('[data-cards=paired-demo]'), playable ? [sharedClip] : []);
+      filter();
+    }
+    if (!playable && ['revoked','ended'].includes(state)) {
+      if (pairedTitleDialog.open) pairedTitleDialog.close();
+      if (sourceMode === 'fixture') { player.stop(); stage.close(); }
+      $('#paired-demo-status').textContent = state === 'revoked' ? 'Test access revoked. Playback stopped.' : 'Test access expired.';
+    }
+  },
+});
+function openPairing() { pairing.refresh(); if (!pairDialog.open) pairDialog.showModal(); }
+$('#play-paired-title').addEventListener('click', () => {
+  if (!pairing.play()) return;
+  openPlayback('fixture');
+  player.play(FIXTURE_URL).catch(() => {});
+});
+$('#manage-paired-title').addEventListener('click', () => { pairedTitleDialog.close(); openPairing(); });
+$('#revoke-test-playback').addEventListener('click', () => { pairing.revoke(); show('library'); openPairing(); });
 
 function applyPreferences(next, key) {
   prefs = next;
@@ -272,6 +307,7 @@ const settings = mountSettings($('#settings-panel'), {
   onClose: () => show(settingsReturn),
   onReset: () => {
     library.clear();
+    pairing.reset();
     resume = progress.clear();
     renderMyList();
     renderResume();
@@ -301,19 +337,22 @@ document.addEventListener('click', (event) => {
     renderMyList(saved ? 'Saved to My List.' : 'Removed from My List.');
   }
   if ('about' in action.dataset) details.open();
+  if ('pairedAbout' in action.dataset && pairing.state().playable && !pairedTitleDialog.open) pairedTitleDialog.showModal();
   if ('homeSetup' in action.dataset) { homeSetup.open(); homeDialog.showModal(); }
   if ('pair' in action.dataset) openPairing();
   if ('close' in action.dataset) action.closest('dialog')?.close();
 });
 document.addEventListener('visibilitychange', () => {
+  pairing.refresh();
   if (document.visibilityState === 'hidden' && stage.open) saveCheckpoint(true);
 });
 window.addEventListener('pageshow', () => { leavingPage = false; });
 window.addEventListener('pagehide', (e) => {
   leavingPage = true;
   if (stage.open) saveCheckpoint(true);
+  pairing.reset();
   if (e.persisted) { if (stage.open) stage.close(); player.stop(); localPlayer.stop(); return; }
-  if (typeof pairCleanup === 'function') pairCleanup();
+  pairing.destroy();
   guide?.destroy();
   player.destroy();
   localPlayer.destroy();
