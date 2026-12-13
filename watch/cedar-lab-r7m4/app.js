@@ -1,6 +1,8 @@
 import { createPlayer, DEMO_URL } from './player.js';
 import { mountDemoPairing } from './pairing.js';
 import { createDemoProgress } from './progress.js';
+import { createLibraryState } from './library-state.js';
+import { createLocalFilePlayer, LOCAL_VIDEO_ACCEPT } from './local-file.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -14,7 +16,14 @@ const clips = [
 ];
 const stage = $('#watch-dialog');
 const video = $('#video');
-const player = createPlayer(video, $('#player-status'));
+const playbackStatus = $('#player-status');
+const player = createPlayer(video, playbackStatus);
+const localPlayer = createLocalFilePlayer(video, playbackStatus);
+const library = createLibraryState(['big-buck-bunny']);
+const localInput = $('#local-video');
+localInput.accept = LOCAL_VIDEO_ACCEPT;
+const chapterDisclosure = $('#chapters-disclosure');
+let sourceMode = null;
 const progress = createDemoProgress();
 const speed = $('#playback-speed');
 const chapterList = $('#player-chapters');
@@ -52,7 +61,7 @@ function setTimeline() {
     timelineButtons.forEach(button => { button.disabled = !ready; });
     lastTimelineReady = ready;
   }
-  const current = ready ? clips.reduce((at, clip) => clip.at <= video.currentTime + 0.15 ? clip.at : at, 0) : null;
+  const current = ready && sourceMode === 'demo' ? clips.reduce((at, clip) => clip.at <= video.currentTime + 0.15 ? clip.at : at, 0) : null;
   if (current === lastChapter) return;
   chapterButtons.forEach(button => {
     if (Number(button.dataset.chapter) === current) button.setAttribute('aria-current', 'true');
@@ -62,7 +71,7 @@ function setTimeline() {
 }
 
 function saveCheckpoint(force = false) {
-  if (!hasPlayed || finished || !Number.isFinite(video.duration) || video.currentTime < 1) return;
+  if (sourceMode !== 'demo' || !hasPlayed || finished || !Number.isFinite(video.duration) || video.currentTime < 1) return;
   if (!force && Date.now() - lastSave < 4800) return;
   resume = progress.save(video.currentTime, video.duration);
   lastSave = Date.now();
@@ -101,6 +110,19 @@ function makeTile(clip) {
 function paint(parent, items) { parent.replaceChildren(...items.map(makeTile)); }
 paint($('[data-cards=chapters]'), clips.slice(1));
 paint($('[data-cards=library]'), clips.slice(0, 1));
+function renderMyList(announce = '') {
+  const saved = library.has('big-buck-bunny');
+  paint($('[data-cards=my-list]'), saved ? clips.slice(0, 1) : []);
+  $('#my-list-empty').hidden = saved;
+  const note = library.isPersistent() ? 'My List stays in this browser.' : 'Changes last until you reload this page.';
+  $('#my-list-note').textContent = [announce, saved || announce ? note : ''].filter(Boolean).join(' ');
+  $$('[data-library-toggle]').forEach(button => {
+    button.setAttribute('aria-pressed', String(saved));
+    button.setAttribute('aria-label', 'My List: Big Buck Bunny');
+    button.textContent = saved ? '✓ In My List' : '+ My List';
+  });
+}
+renderMyList();
 function filter() {
   const query = $('#query').value.trim().toLowerCase();
   const matches = clips.filter(({ title, note }) => (title + ' ' + note).toLowerCase().includes(query));
@@ -122,17 +144,37 @@ function show(name, focus = false) {
   window.scrollTo({ top: 0, behavior: 'instant' });
   if (focus && name === 'search') $('#query').focus({ preventScroll: true });
 }
-function closeDialogs() { $$('dialog[open]').forEach((dialog) => dialog.close()); }
-function play(at) {
-  closeDialogs();
+function openPlayback(mode) {
+  if (stage.open) stage.close();
+  $$('dialog[open]').forEach(dialog => dialog.close());
+  sourceMode = null;
+  player.stop();
+  localPlayer.stop();
   hasPlayed = false;
   finished = false;
   lastSave = 0;
-  chapterList.closest('details')?.removeAttribute('open');
+  sourceMode = mode;
+  chapterDisclosure.open = false;
+  chapterDisclosure.hidden = mode !== 'demo';
+  $('#watch-title').textContent = mode === 'demo' ? 'Big Buck Bunny' : 'Local video';
+  video.setAttribute('aria-label', mode === 'demo' ? 'Big Buck Bunny video player' : 'Local video player');
+  if (mode === 'demo') video.setAttribute('poster', './art/hero.webp');
+  else video.removeAttribute('poster');
   stage.showModal();
   setTimeline();
+}
+function play(at) {
+  openPlayback('demo');
   player.play(DEMO_URL, { startAt: at, type: 'hls' }).catch(() => {});
 }
+$('#open-local-video').addEventListener('click', () => localInput.click());
+localInput.addEventListener('change', () => {
+  const file = localInput.files?.[0];
+  localInput.value = '';
+  if (!file) return;
+  openPlayback('local');
+  localPlayer.play(file).catch(() => {});
+});
 video.addEventListener('emptied', setTimeline);
 video.addEventListener('loadedmetadata', () => {
   video.playbackRate = Number(speed.value);
@@ -151,14 +193,18 @@ video.addEventListener('timeupdate', () => {
 video.addEventListener('pause', () => { if (stage.open) saveCheckpoint(true); });
 video.addEventListener('seeked', () => { if (stage.open) { setTimeline(); saveCheckpoint(true); } });
 video.addEventListener('ended', () => {
+  if (sourceMode !== 'demo') return;
   finished = true;
   resume = progress.clear();
   renderResume();
 });
 speed.addEventListener('change', () => { video.playbackRate = Number(speed.value); });
 stage.addEventListener('close', () => {
+  if (stage.open) return;
   saveCheckpoint(true);
+  sourceMode = null;
   player.stop();
+  localPlayer.stop();
   hasPlayed = false;
   setTimeline();
 });
@@ -180,6 +226,10 @@ document.addEventListener('click', (event) => {
   if ('play' in action.dataset) play(Number(action.dataset.play));
   if ('skip' in action.dataset) seek(video.currentTime + Number(action.dataset.skip));
   if ('chapter' in action.dataset) seek(Number(action.dataset.chapter));
+  if ('libraryToggle' in action.dataset) {
+    const saved = library.toggle('big-buck-bunny');
+    renderMyList(saved ? 'Saved to My List.' : 'Removed from My List.');
+  }
   if ('about' in action.dataset) $('#info-dialog').showModal();
   if ('pair' in action.dataset) $('#pair-dialog').showModal();
   if ('close' in action.dataset) action.closest('dialog')?.close();
@@ -189,7 +239,8 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pagehide', (e) => {
   if (stage.open) saveCheckpoint(true);
-  if (e.persisted) { stage.close(); player.stop(); return; }
+  if (e.persisted) { if (stage.open) stage.close(); player.stop(); localPlayer.stop(); return; }
   if (typeof pairCleanup === 'function') pairCleanup();
   player.destroy();
+  localPlayer.destroy();
 });

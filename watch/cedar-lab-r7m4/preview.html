@@ -10,9 +10,10 @@
   <meta name="description" content="An unlisted Cedar web player prototype with licensed sample playback.">
   <link rel="icon" href="./art/icon.webp">
   <link rel="stylesheet" href="./desktop.css">
-  <link rel="stylesheet" href="./detail.css">
+  <link rel="stylesheet" href="./detail.css?v=3">
   <link rel="stylesheet" href="./mobile.css">
   <link rel="stylesheet" href="./controls.css?v=2">
+  <link rel="stylesheet" href="./library-ui.css">
   <title>Cedar · Web Preview</title>
 </head>
 <body>
@@ -70,8 +71,24 @@
         </div>
       </section>
       <section class="view" id="view-library" hidden aria-labelledby="library-title">
-        <div class="empty-state page-intro"><p class="eyebrow">Guest profile</p><h1 id="library-title">Library</h1><p>This preview only shows its licensed demo library. It doesn’t read a household’s sources or history.</p></div>
-        <section class="shelf"><h2>Demo Collection</h2><div class="rail" data-cards="library"></div></section>
+        <div class="empty-state page-intro"><p class="eyebrow">Guest profile</p><h1 id="library-title">Library</h1><p>Save the demo to My List or play a video from this device. This preview doesn’t read a household’s sources or history.</p></div>
+        <section class="shelf" id="my-list" aria-labelledby="my-list-title">
+          <h2 id="my-list-title">My List</h2>
+          <p class="library-empty" id="my-list-empty">Save a title to see it here.</p>
+          <p class="library-note" id="my-list-note" role="status"></p>
+          <div class="rail" data-cards="my-list"></div>
+        </section>
+        <section class="shelf"><h2>Demo Collection</h2><div class="rail" data-cards="library"></div>
+          <div class="resume-options"><button type="button" class="library-toggle" data-library-toggle aria-pressed="false">+ My List</button></div>
+        </section>
+        <section class="shelf local-library" aria-labelledby="local-video-title">
+          <h2 id="local-video-title">On this device</h2>
+          <div class="local-library-card">
+            <div><h3>Open a video file</h3><p id="local-video-note">Choose a browser-compatible MP4, WebM, or MOV. The file never leaves this device.</p></div>
+            <button type="button" class="secondary" id="open-local-video" aria-describedby="local-video-note">Choose Video</button>
+            <input type="file" id="local-video" hidden>
+          </div>
+        </section>
       </section>
       <section class="view" id="view-search" hidden aria-labelledby="search-title">
         <div class="empty-state page-intro"><p class="eyebrow">Browse Cedar</p><h1 id="search-title">Search</h1><label class="search-label" for="query">Search this preview</label><input class="search" id="query" type="search" autocomplete="off" placeholder="Search the demo and its chapters"></div>
@@ -112,13 +129,13 @@
     <div class="dialog-top"><div><p class="eyebrow">About this movie</p><h2 id="about-title">Big Buck Bunny</h2></div><button type="button" class="icon-button close-button" data-close aria-label="Close details">✕</button></div>
     <img class="detail-art" src="./art/hero.webp" alt="" width="1280" height="720">
     <p>Three forest bullies pick the wrong rabbit. The Blender Institute’s animated short is available under Creative Commons Attribution 3.0. This preview streams the licensed demo directly from its media host.</p>
-    <div class="actions"><button type="button" class="primary" data-play="0"><span aria-hidden="true">▶</span> Play</button></div>
+    <div class="actions"><button type="button" class="primary" data-play="0"><span aria-hidden="true">▶</span> Play</button><button type="button" class="library-toggle secondary" data-library-toggle aria-pressed="false">+ My List</button></div>
   </dialog>
   <dialog class="dialog info-dialog pair-dialog" id="pair-dialog" aria-labelledby="pair-title">
     <div class="dialog-top"><div><p class="eyebrow">Local demo</p><h2 id="pair-title">Pair this browser</h2></div><button type="button" class="icon-button close-button" data-close aria-label="Close pairing">✕</button></div>
     <div id="pair-content"></div>
   </dialog>
   <noscript><p class="noscript">Turn on JavaScript to try Cedar Web playback.</p></noscript>
-  <script type="module" src="./app.js?v=2"></script>
+  <script type="module" src="./app.js?v=3"></script>
 </body>
 </html>
