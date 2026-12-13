@@ -3,10 +3,14 @@ import { mountDemoPairing } from './pairing.js';
 import { createDemoProgress } from './progress.js';
 import { createLibraryState } from './library-state.js';
 import { createLocalFilePlayer, LOCAL_VIDEO_ACCEPT } from './local-file.js';
+import { mountSettings } from './settings.js';
+import { mountHomeSetup } from './home-setup.js';
+import { mountTitleDetails } from './title-details.js';
+import { mountLiveGuide } from './live-guide.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
-const pages = new Set(['home', 'live', 'library', 'search']);
+const pages = new Set(['home', 'live', 'library', 'search', 'settings']);
 const clips = [
   { title: 'Big Buck Bunny', art: 'hero', note: 'Full film · HD', at: 0 },
   { title: 'A Morning in the Forest', art: 'forest', note: 'Chapter · 1:40', at: 100 },
@@ -29,6 +33,7 @@ const speed = $('#playback-speed');
 const chapterList = $('#player-chapters');
 let activeView = 'home', resume = progress.get(), hasPlayed = false, finished = false;
 let lastSave = 0;
+let homeSetup = null, guide = null, prefs = null, details = null, leavingPage = false;
 const formatTime = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 
 for (const clip of clips) {
@@ -51,7 +56,9 @@ let lastTimelineReady = null, lastChapter = null;
 
 function renderResume() {
   $('#continue-shelf').hidden = resume < 1;
+  $('#resume-time').hidden = prefs?.showProgress === false;
   $('#resume-time').textContent = resume >= 1 ? `Resume · ${formatTime(resume)}` : 'Resume';
+  homeSetup?.refresh();
 }
 renderResume();
 
@@ -88,7 +95,8 @@ function makeTile(clip) {
   const item = document.createElement('button');
   item.type = 'button';
   item.className = 'tile';
-  item.dataset.play = String(clip.at);
+  if (clip.at === 0) item.dataset.about = '';
+  else item.dataset.play = String(clip.at);
   const frame = document.createElement('span');
   frame.className = 'thumb';
   const image = document.createElement('img');
@@ -121,6 +129,7 @@ function renderMyList(announce = '') {
     button.setAttribute('aria-label', 'My List: Big Buck Bunny');
     button.textContent = saved ? '✓ In My List' : '+ My List';
   });
+  homeSetup?.refresh();
 }
 renderMyList();
 function filter() {
@@ -141,7 +150,10 @@ function show(name, focus = false) {
     else button.removeAttribute('aria-current');
   });
   $('#page-label').textContent = name[0].toUpperCase() + name.slice(1);
+  $('.sidebar-context').hidden = name !== 'home';
   window.scrollTo({ top: 0, behavior: 'instant' });
+  if (name === 'live') guide?.refresh();
+  if (focus && name === 'settings') $('#settings-title').focus({ preventScroll: true });
   if (focus && name === 'search') $('#query').focus({ preventScroll: true });
 }
 function openPlayback(mode) {
@@ -207,6 +219,7 @@ stage.addEventListener('close', () => {
   localPlayer.stop();
   hasPlayed = false;
   setTimeline();
+  if (!leavingPage) details?.returnFromPlayer?.();
 });
 $('#resume-card').addEventListener('click', () => play(resume));
 $('#clear-progress').addEventListener('click', () => {
@@ -214,7 +227,55 @@ $('#clear-progress').addEventListener('click', () => {
   renderResume();
   $('#browse').querySelector('button')?.focus({ preventScroll: true });
 });
+const homeDialog = $('#home-setup-dialog');
+homeSetup = mountHomeSetup($('#home-setup-panel'), { onClose: () => homeDialog.close() });
+details = mountTitleDetails($('#info-dialog'), {
+  clips,
+  getResume: () => resume,
+  showProgress: () => prefs?.showProgress !== false,
+  isSaved: () => library.has('big-buck-bunny'),
+  onToggle: () => {
+    const saved = library.toggle('big-buck-bunny');
+    renderMyList(saved ? 'Saved to My List.' : 'Removed from My List.');
+    return saved;
+  },
+  onPlay: play,
+});
 const pairCleanup = mountDemoPairing($('#pair-content'));
+function openPairing() { $('#pair-dialog').showModal(); }
+
+function applyPreferences(next, key) {
+  prefs = next;
+  const seconds = Number(prefs.skipSeconds) || 10;
+  for (const button of $$('[data-skip]')) {
+    const back = Number(button.dataset.skip) < 0;
+    button.textContent = (back ? '−' : '+') + seconds + 's';
+    button.setAttribute('aria-label', (back ? 'Go back ' : 'Skip forward ') + seconds + ' seconds');
+  }
+  if (key === 'playbackRate' && [...speed.options].some(option => option.value === String(prefs.playbackRate))) {
+    speed.value = String(prefs.playbackRate);
+    video.playbackRate = prefs.playbackRate;
+  }
+  guide?.update({ guideStyle: prefs.guideStyle, timeFormat: prefs.timeFormat });
+  renderResume();
+}
+const settings = mountSettings($('#settings-panel'), {
+  onChange: applyPreferences,
+  onPair: openPairing,
+  onReset: () => {
+    library.clear();
+    resume = progress.clear();
+    renderMyList();
+    renderResume();
+    return undefined;
+  },
+});
+applyPreferences(settings.get(), 'playbackRate');
+guide = mountLiveGuide($('#view-live'), {
+  guideStyle: prefs.guideStyle, timeFormat: prefs.timeFormat, clips,
+  onPlay: startAt => play(Number.isFinite(startAt) ? startAt : 0),
+});
+
 document.addEventListener('click', (event) => {
   const action = event.target.closest('button');
   if (!action) return;
@@ -224,23 +285,27 @@ document.addEventListener('click', (event) => {
     document.getElementById(action.dataset.jump)?.scrollIntoView({ block: 'start' });
   }
   if ('play' in action.dataset) play(Number(action.dataset.play));
-  if ('skip' in action.dataset) seek(video.currentTime + Number(action.dataset.skip));
+  if ('skip' in action.dataset) seek(video.currentTime + Math.sign(Number(action.dataset.skip)) * (Number(prefs?.skipSeconds) || 10));
   if ('chapter' in action.dataset) seek(Number(action.dataset.chapter));
   if ('libraryToggle' in action.dataset) {
     const saved = library.toggle('big-buck-bunny');
     renderMyList(saved ? 'Saved to My List.' : 'Removed from My List.');
   }
-  if ('about' in action.dataset) $('#info-dialog').showModal();
-  if ('pair' in action.dataset) $('#pair-dialog').showModal();
+  if ('about' in action.dataset) details.open();
+  if ('homeSetup' in action.dataset) { homeSetup.open(); homeDialog.showModal(); }
+  if ('pair' in action.dataset) openPairing();
   if ('close' in action.dataset) action.closest('dialog')?.close();
 });
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden' && stage.open) saveCheckpoint(true);
 });
+window.addEventListener('pageshow', () => { leavingPage = false; });
 window.addEventListener('pagehide', (e) => {
+  leavingPage = true;
   if (stage.open) saveCheckpoint(true);
   if (e.persisted) { if (stage.open) stage.close(); player.stop(); localPlayer.stop(); return; }
   if (typeof pairCleanup === 'function') pairCleanup();
+  guide?.destroy();
   player.destroy();
   localPlayer.destroy();
 });

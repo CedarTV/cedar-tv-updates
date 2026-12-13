@@ -31,3 +31,14 @@ svg.nav-icon{width:1.3em;height:1.3em;flex:none}
 .local-library-card p{margin:0;color:var(--muted);font-size:.875rem;line-height:1.5}
 #open-local-video{flex:0 0 auto;min-height:44px}
 @media(max-width:600px){.local-library-card{align-items:stretch;flex-direction:column;gap:12px}}
+
+.settings-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 var(--gutter) 20px}
+.settings-intro h1{margin:.2em 0}
+.settings-intro p{margin:.25em 0;max-width:52ch;color:var(--muted)}
+.settings-intro .secondary{flex:none;min-height:44px}
+.home-setup-dialog{width:min(650px,calc(100vw - 24px));overflow:auto}
+.home-setup-dialog .close-button{width:44px;height:44px}
+@media(max-width:600px){
+  .settings-intro{align-items:flex-start;flex-direction:column;gap:12px}
+  .settings-intro .secondary{min-width:8rem}
+}

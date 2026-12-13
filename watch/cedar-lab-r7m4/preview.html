@@ -10,8 +10,12 @@
   <meta name="description" content="An unlisted Cedar web player prototype with licensed sample playback.">
   <link rel="icon" href="./art/icon.webp">
   <link rel="stylesheet" href="./desktop.css">
-  <link rel="stylesheet" href="./detail.css?v=3">
+  <link rel="stylesheet" href="./detail.css?v=4">
   <link rel="stylesheet" href="./mobile.css">
+  <link rel="stylesheet" href="./settings.css">
+  <link rel="stylesheet" href="./home-setup.css">
+  <link rel="stylesheet" href="./title-details.css">
+  <link rel="stylesheet" href="./live-guide.css">
   <link rel="stylesheet" href="./controls.css?v=2">
   <link rel="stylesheet" href="./library-ui.css">
   <title>Cedar · Web Preview</title>
@@ -32,14 +36,15 @@
         <h3>On this page</h3>
         <button type="button" class="section-link" data-jump="spotlight">Spotlight</button>
         <button type="button" class="section-link" data-jump="browse">Browse chapters</button>
+        <button type="button" class="section-link" data-home-setup>Customize Home</button>
       </section>
-      <div class="sidebar-bottom"><button type="button" class="pair-button" data-pair>Try demo pairing</button><small>Browser playback preview</small></div>
+      <div class="sidebar-bottom"><button type="button" class="pair-button" data-view="settings">Settings</button><small>Browser playback preview</small></div>
     </aside>
     <main id="main" class="main" tabindex="-1">
       <div class="topbar">
         <span class="topbar-title" id="page-label">Home</span>
         <span class="mobile-brand">Cedar <small>Preview</small></span>
-        <div class="topbar-actions"><span class="preview-badge">Web preview</span><button type="button" class="avatar" data-pair aria-label="Guest profile and demo pairing"><img src="./art/icon.webp" alt="" width="32" height="32"></button></div>
+        <div class="topbar-actions"><span class="preview-badge">Web preview</span><button type="button" class="avatar" data-view="settings" aria-label="Settings and profile"><img src="./art/icon.webp" alt="" width="32" height="32"></button></div>
       </div>
       <section class="view" id="view-home" aria-label="Home">
         <div class="hero" id="spotlight">
@@ -65,11 +70,7 @@
           </div>
         </section>
       </section>
-      <section class="view" id="view-live" hidden aria-labelledby="live-title">
-        <div class="empty-state page-intro"><p class="eyebrow">Live TV</p><h1 id="live-title">Live</h1><p>There’s no live lineup in this preview. Try the licensed sample to test the player, or see how device pairing would look.</p>
-          <div class="actions"><button type="button" class="primary" data-play="0">Play demo</button><button type="button" class="secondary" data-pair>Try demo pairing</button></div>
-        </div>
-      </section>
+      <section class="view" id="view-live" hidden aria-labelledby="live-title"></section>
       <section class="view" id="view-library" hidden aria-labelledby="library-title">
         <div class="empty-state page-intro"><p class="eyebrow">Guest profile</p><h1 id="library-title">Library</h1><p>Save the demo to My List or play a video from this device. This preview doesn’t read a household’s sources or history.</p></div>
         <section class="shelf" id="my-list" aria-labelledby="my-list-title">
@@ -93,6 +94,10 @@
       <section class="view" id="view-search" hidden aria-labelledby="search-title">
         <div class="empty-state page-intro"><p class="eyebrow">Browse Cedar</p><h1 id="search-title">Search</h1><label class="search-label" for="query">Search this preview</label><input class="search" id="query" type="search" autocomplete="off" placeholder="Search the demo and its chapters"></div>
         <section class="shelf"><h2 id="search-results-title">Browse the demo</h2><p id="search-summary" role="status" class="search-summary"></p><div class="rail" data-cards="search"></div></section>
+      </section>
+      <section class="view" id="view-settings" hidden aria-labelledby="settings-title">
+        <div class="settings-intro"><div><p class="eyebrow">Cedar Web</p><h1 id="settings-title" tabindex="-1">Settings</h1><p>Customize this browser. Private libraries and devices aren’t connected to this preview.</p></div><button type="button" class="secondary" data-home-setup>Customize Home</button></div>
+        <div id="settings-panel"></div>
       </section>
       <div class="fine-print">Preview link · No sign-in or private sources. <a href="https://peach.blender.org/about/" rel="noreferrer">Big Buck Bunny</a> © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noreferrer">CC BY 3.0</a>. Still frames cropped for Cedar.</div>
     </main>
@@ -126,16 +131,17 @@
     </div>
   </dialog>
   <dialog class="dialog info-dialog" id="info-dialog" aria-labelledby="about-title">
-    <div class="dialog-top"><div><p class="eyebrow">About this movie</p><h2 id="about-title">Big Buck Bunny</h2></div><button type="button" class="icon-button close-button" data-close aria-label="Close details">✕</button></div>
-    <img class="detail-art" src="./art/hero.webp" alt="" width="1280" height="720">
-    <p>Three forest bullies pick the wrong rabbit. The Blender Institute’s animated short is available under Creative Commons Attribution 3.0. This preview streams the licensed demo directly from its media host.</p>
-    <div class="actions"><button type="button" class="primary" data-play="0"><span aria-hidden="true">▶</span> Play</button><button type="button" class="library-toggle secondary" data-library-toggle aria-pressed="false">+ My List</button></div>
+    <h2 id="about-title">Big Buck Bunny</h2>
+  </dialog>
+  <dialog class="dialog home-setup-dialog" id="home-setup-dialog" aria-labelledby="home-setup-title">
+    <div class="dialog-top"><div><p class="eyebrow">Guest profile</p><h2 id="home-setup-title">Customize Home</h2></div><button type="button" class="icon-button close-button" data-close aria-label="Close Home setup">✕</button></div>
+    <div id="home-setup-panel"></div>
   </dialog>
   <dialog class="dialog info-dialog pair-dialog" id="pair-dialog" aria-labelledby="pair-title">
     <div class="dialog-top"><div><p class="eyebrow">Local demo</p><h2 id="pair-title">Pair this browser</h2></div><button type="button" class="icon-button close-button" data-close aria-label="Close pairing">✕</button></div>
     <div id="pair-content"></div>
   </dialog>
   <noscript><p class="noscript">Turn on JavaScript to try Cedar Web playback.</p></noscript>
-  <script type="module" src="./app.js?v=3"></script>
+  <script type="module" src="./app.js?v=4"></script>
 </body>
 </html>
