@@ -14,6 +14,14 @@ export function detailPosition(clips, seconds, showProgress = true) {
   };
 }
 
+// The chapter bar tracks this part of the film, not the entire movie.
+export function chapterPosition(clips, {at, chapter}) {
+  if (!clips[chapter]) return null;
+  const start = clips[chapter].at;
+  const duration = (clips[chapter + 1]?.at ?? runtime) - start;
+  return duration > 0 ? Math.max(0, Math.min(1, (at - start) / duration)) : null;
+}
+
 function element(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -28,10 +36,33 @@ function button(className, label, action) {
   return node;
 }
 
-function symbol(text) {
-  const mark = element('span', 'td-symbol', text);
-  mark.setAttribute('aria-hidden', 'true');
-  return mark;
+const paths = {
+  back: 'M15 4 7 12l8 8',
+  play: 'M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z',
+  bookmark: 'M6 21V4q0-1 1-1h10q1 0 1 1v17l-6-5Z',
+  restart: 'M3 9a9 9 0 1 1 .5 7M3 3v6h6',
+  browse: 'M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h13',
+  info: 'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5m0-9v.5',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
+};
+
+function icon(name) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', paths[name]);
+  svg.append(path);
+  return svg;
+}
+
+function roundAction(name, label, action) {
+  const node = button('icon-button td-round td-' + name, '', action);
+  node.setAttribute('aria-label', label);
+  node.title = label;
+  node.append(icon(name));
+  return node;
 }
 
 function artwork(name) {
@@ -91,15 +122,46 @@ export function mountTitleDetails(dialog, {
   }
 
   dialog.classList.add('title-details');
-  const back = button('icon-button td-back', '', () => dialog.close());
-  back.setAttribute('aria-label', 'Back');
-  back.append(symbol(''));
+  const back = roundAction('back', 'Back', () => dialog.close());
+  const about = credits();
+  about.tabIndex = -1;
+  about.setAttribute('aria-label', 'About ' + film.title);
+  function reveal(node) {
+    node.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    node.focus({ preventScroll: true });
+  }
+  const menu = element('details', 'td-options');
+  const more = element('summary', 'icon-button td-round td-more');
+  more.append(icon('more'));
+  more.setAttribute('aria-label', 'More options');
+  const options = element('div', 'td-options-panel');
+  options.append(button('', 'About this movie', () => reveal(about)),
+    link('Full credits ↗', 'https://peach.blender.org/the-team/'),
+    link('Movie website ↗', 'https://peach.blender.org/about/'),
+    link('License ↗', 'https://creativecommons.org/licenses/by/3.0/'));
+  menu.append(more, options);
+  dialog.addEventListener('click', event => {
+    if (!more.contains(event.target)) menu.open = false;
+  });
+  menu.addEventListener('focusout', event => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+  });
+  dialog.addEventListener('cancel', event => {
+    if (menu.open) {
+      event.preventDefault();
+      menu.open = false;
+      more.focus({ preventScroll: true });
+    }
+  });
   const bar = element('div', 'td-bar');
   const compact = element('div', 'td-compact');
   const quickPlay = button('primary', '', () => launch(position.at, quickPlay));
   compact.append(element('strong', '', film.title), quickPlay);
   compact.hidden = true;
-  bar.append(back, compact);
+  const barTitle = element('strong', 'td-bar-title', film.title);
+  bar.append(back, barTitle, compact, menu);
+  const canvas = element('div', 'td-backdrop');
+  canvas.append(artwork(film.art));
 
   const hero = element('header', 'td-hero');
   const image = artwork(film.art);
@@ -107,7 +169,7 @@ export function mountTitleDetails(dialog, {
   title.id = 'about-title';
   const copy = element('div', 'td-copy');
   const meta = element('div', 'meta');
-  for (const fact of ['2008', 'Animated short', clock(runtime), 'HD']) meta.append(element('span', '', fact));
+  for (const fact of ['2008', clock(runtime), 'Animated short', 'HD']) meta.append(element('span', '', fact));
   const synopsis = element('p', 'td-synopsis',
     'Three forest bullies spoil a gentle rabbit’s morning. This time, he has a plan to get even.');
   copy.append(title, meta, synopsis);
@@ -115,34 +177,37 @@ export function mountTitleDetails(dialog, {
 
   const controls = element('div', 'td-actions');
   const play = button('primary td-play', '', () => launch(position.at, play));
-  const restart = button('secondary td-restart', 'Start Over', () => launch(0, restart));
-  const save = button('secondary td-save', '', () => updateSaved(onToggle()));
-  save.setAttribute('aria-label', 'My List: ' + film.title);
+  const secondary = element('div', 'td-secondary');
+  const restart = roundAction('restart', 'Start Over', () => launch(0, restart));
+  const browse = roundAction('browse', 'Browse chapters', () => reveal(buttons[Math.max(0, position.chapter)]));
+  const info = roundAction('info', 'About this movie', () => reveal(about));
+  const save = roundAction('bookmark', 'My List: ' + film.title, () => updateSaved(onToggle()));
+  save.classList.add('td-save');
   function updateSaved(saved) {
     save.setAttribute('aria-pressed', String(saved));
-    save.replaceChildren(symbol(saved ? '✓' : '+'), saved ? 'In My List' : 'My List');
+    save.title = saved ? 'Remove from My List' : 'Add to My List';
   }
-  controls.append(play, restart, save);
-  const progress = element('div', 'td-progress');
-  const track = element('progress');
-  track.max = runtime;
-  track.setAttribute('aria-label', 'Playback progress');
-  const remaining = element('span');
-  progress.append(track, remaining);
+  secondary.append(restart, browse, info, save);
+  controls.append(play, secondary);
 
   const chapters = element('section', 'td-chapters');
   const heading = element('h3', '', 'Chapters');
   heading.id = 'td-chapters-title';
   chapters.setAttribute('aria-labelledby', heading.id);
   const rail = element('div', 'td-rail');
-  const buttons = clips.map(clip => {
+  const buttons = clips.map((clip, i) => {
     const name = clip.at === 0 ? 'Opening' : clip.title;
     const chapter = button('td-chapter', '', () => launch(clip.at, chapter));
     chapter.dataset.detailsChapter = String(clip.at);
     chapter.setAttribute('aria-label', 'Play ' + name + ' at ' + clock(clip.at));
     const frame = element('span', 'thumb');
-    frame.append(artwork(clip.art), element('span', 'td-stamp', clock(clip.at)));
-    chapter.append(frame, element('span', 'td-name', name));
+    const track = element('progress', 'td-track');
+    track.setAttribute('aria-hidden', 'true');
+    track.hidden = true;
+    frame.append(artwork(clip.art), track);
+    const label = element('span', 'td-name');
+    label.append(element('span', 'td-index', (i + 1) + ' · '), name);
+    chapter.append(frame, label, element('span', 'td-stamp', clock(clip.at)));
     return chapter;
   });
   rail.append(...buttons);
@@ -155,12 +220,14 @@ export function mountTitleDetails(dialog, {
     buttons[next]?.focus();
   });
   chapters.append(heading, rail);
-  dialog.replaceChildren(bar, hero, controls, progress, chapters, credits());
+  dialog.replaceChildren(canvas, bar, hero, controls, chapters, about);
 
   function updateCompactBar() {
     compact.hidden = controls.getBoundingClientRect().bottom > bar.getBoundingClientRect().bottom;
+    barTitle.hidden = !compact.hidden;
   }
   dialog.addEventListener('scroll', updateCompactBar, { passive: true });
+  window.addEventListener('resize', () => { if (dialog.open) updateCompactBar(); });
   dialog.addEventListener('keydown', event => {
     if (event.key === 'Backspace' && !event.defaultPrevented) {
       event.preventDefault();
@@ -178,13 +245,17 @@ export function mountTitleDetails(dialog, {
   function present(savedView) {
     position = detailPosition(clips, getResume(), showProgress());
     updateSaved(isSaved());
-    play.replaceChildren(symbol('▶︎'), position.action);
+    menu.open = false;
+    play.replaceChildren(icon('play'), position.at ? 'Resume' : 'Play');
+    if (position.remaining) play.append(element('span', 'td-time', position.remaining));
+    play.setAttribute('aria-label', position.action);
     quickPlay.textContent = position.at ? 'Resume' : 'Play';
     restart.hidden = !position.at;
-    progress.hidden = !position.remaining;
-    track.value = position.remaining ? position.at : 0;
-    remaining.textContent = position.remaining;
+    const fraction = chapterPosition(clips, position);
     buttons.forEach((chapter, i) => {
+      const track = chapter.querySelector('progress');
+      track.hidden = i !== position.chapter || fraction == null;
+      track.value = track.hidden ? 0 : fraction;
       if (i === position.chapter) chapter.setAttribute('aria-current', 'true');
       else chapter.removeAttribute('aria-current');
     });

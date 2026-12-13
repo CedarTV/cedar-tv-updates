@@ -1,0 +1,47 @@
+/* Apple-system typography by default; alternatives are Cedar's existing OFL families.
+   The browser only requests a face when that option is selected. */
+@font-face{font-family:CedarInter;src:url('./fonts/cedar_inter_regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:CedarInter;src:url('./fonts/cedar_inter_semibold.ttf') format('truetype');font-style:normal;font-weight:500 650;font-display:swap}
+@font-face{font-family:CedarInter;src:url('./fonts/cedar_inter_bold.ttf') format('truetype');font-style:normal;font-weight:651 900;font-display:swap}
+@font-face{font-family:CedarManrope;src:url('./fonts/cedar_manrope_semibold.ttf') format('truetype');font-style:normal;font-weight:400 650;font-display:swap}
+@font-face{font-family:CedarManrope;src:url('./fonts/cedar_manrope_bold.ttf') format('truetype');font-style:normal;font-weight:651 900;font-display:swap}
+@font-face{font-family:CedarSourceSans;src:url('./fonts/cedar_source_sans_regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:CedarSourceSans;src:url('./fonts/cedar_source_sans_semibold.ttf') format('truetype');font-style:normal;font-weight:500 650;font-display:swap}
+@font-face{font-family:CedarSourceSans;src:url('./fonts/cedar_source_sans_bold.ttf') format('truetype');font-style:normal;font-weight:651 900;font-display:swap}
+:root[data-app-font=inter]{font-family:CedarInter,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+:root[data-app-font=source-sans-3]{font-family:CedarSourceSans,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+:root[data-app-font=manrope-headings] :is(h1,h2,h3,h4,h5,[role=heading],.topbar-title,.mobile-brand){font-family:CedarManrope,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+:root[data-color-scheme=system]{color-scheme:light dark}
+:root[data-color-scheme=light]{color-scheme:light}
+:root[data-color-scheme=dark]{color-scheme:dark}
+:root[data-color-scheme]{
+  --background:light-dark(#f2f2f7,#08090b);
+  --surface:light-dark(#fff,#1d1e22);
+  --fg:light-dark(#19191e,#fafafc);
+  --muted:light-dark(#555560,#b7b8c0);
+  --accent:light-dark(#0069d9,#70b8ff);
+  --hairline:light-dark(rgb(0 0 0 / 12%),rgb(255 255 255 / 10%));
+  --glass:light-dark(rgb(0 0 0 / 7%),rgb(255 255 255 / 13%));
+}
+:root[data-color-scheme] .app .sidebar {
+  background:light-dark(rgba(249,249,251,.83),rgba(25,26,29,.91));
+  border-color:var(--hairline);
+}
+:root[data-color-scheme] .search:where(input),:root[data-color-scheme] :where(.dialog) :where(input:not([type=checkbox],[type=radio],[type=range]),select) {
+  background:light-dark(rgba(90,90,120,.09),rgba(255,255,255,.08));
+}
+:root[data-color-scheme] .hero-content { color:#fff; }
+:root[data-cedar-view=settings] .main > .topbar{display:none}
+:root[data-cedar-view=settings] .main > .fine-print{display:none}
+:root[data-cedar-view=settings] #view-settings { padding-top:0 }
+@media(max-width:800px), (max-width:960px) and (max-height:500px) and (pointer:coarse){
+  :root[data-color-scheme] .nav .nav-item{color:var(--fg)}
+  :root[data-color-scheme] .nav .nav-item[aria-current=page]{
+    background:light-dark(rgba(76,76,85,.13),rgba(255,255,255,.17));color:var(--accent)
+  }
+  :root[data-color-scheme] .main:not(:has(.view:not([hidden]) .hero)) .mobile-brand{color:var(--fg)}
+  :root[data-color-scheme] .player-dialog{background:var(--surface)}
+  :root[data-cedar-view=settings] .app > .sidebar{display:none}
+  :root[data-cedar-view=settings] .main{padding-bottom:0}
+}

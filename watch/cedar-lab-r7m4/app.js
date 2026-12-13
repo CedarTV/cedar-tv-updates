@@ -3,10 +3,10 @@ import { mountDemoPairing } from './pairing.js';
 import { createDemoProgress } from './progress.js';
 import { createLibraryState } from './library-state.js';
 import { createLocalFilePlayer, LOCAL_VIDEO_ACCEPT } from './local-file.js';
-import { mountSettings } from './settings.js';
+import { mountSettings } from './settings.js?v=5';
 import { mountHomeSetup } from './home-setup.js';
-import { mountTitleDetails } from './title-details.js';
-import { mountLiveGuide } from './live-guide.js';
+import { mountTitleDetails } from './title-details.js?v=5';
+import { mountLiveGuide } from './live-guide.js?v=5';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -34,6 +34,8 @@ const chapterList = $('#player-chapters');
 let activeView = 'home', resume = progress.get(), hasPlayed = false, finished = false;
 let lastSave = 0;
 let homeSetup = null, guide = null, prefs = null, details = null, leavingPage = false;
+let settingsReturn = 'home';
+document.documentElement.dataset.cedarView = 'home';
 const formatTime = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 
 for (const clip of clips) {
@@ -143,7 +145,9 @@ filter();
 $('#query').addEventListener('input', filter);
 function show(name, focus = false) {
   if (!pages.has(name)) return;
+  if (name === 'settings' && activeView !== 'settings') settingsReturn = activeView;
   activeView = name;
+  document.documentElement.dataset.cedarView = name;
   $$('.view').forEach((view) => { view.hidden = view.id !== 'view-' + name; });
   $$('.nav-item').forEach((button) => {
     if (button.dataset.view === name) button.setAttribute('aria-current', 'page');
@@ -153,7 +157,10 @@ function show(name, focus = false) {
   $('.sidebar-context').hidden = name !== 'home';
   window.scrollTo({ top: 0, behavior: 'instant' });
   if (name === 'live') guide?.refresh();
-  if (focus && name === 'settings') $('#settings-title').focus({ preventScroll: true });
+  if (name === 'settings') {
+    settings.open?.();
+    if (focus) $('#settings-title').focus({ preventScroll: true });
+  }
   if (focus && name === 'search') $('#query').focus({ preventScroll: true });
 }
 function openPlayback(mode) {
@@ -262,6 +269,7 @@ function applyPreferences(next, key) {
 const settings = mountSettings($('#settings-panel'), {
   onChange: applyPreferences,
   onPair: openPairing,
+  onClose: () => show(settingsReturn),
   onReset: () => {
     library.clear();
     resume = progress.clear();
@@ -275,6 +283,7 @@ guide = mountLiveGuide($('#view-live'), {
   guideStyle: prefs.guideStyle, timeFormat: prefs.timeFormat, clips,
   onPlay: startAt => play(Number.isFinite(startAt) ? startAt : 0),
 });
+if (prefs.startPage && prefs.startPage !== 'home') show(prefs.startPage);
 
 document.addEventListener('click', (event) => {
   const action = event.target.closest('button');

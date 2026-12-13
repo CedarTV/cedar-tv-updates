@@ -8,7 +8,7 @@
     --rail-gap:12px;
     --tile-width:calc((100% - var(--rail-gap)) / 2);
     --poster-width:calc((100% - 2 * var(--rail-gap)) / 3);
-    --bar-bottom:max(12px, var(--safe-bottom));
+    --bar-bottom:max(clamp(12px,4.6vw,20px), var(--safe-bottom));
     --bar-space:calc(80px + var(--bar-bottom));
     scroll-padding-bottom:var(--bar-space);
   }
@@ -44,7 +44,7 @@
     display:flex;
     flex:1 1 0;
     min-width:0;
-    min-height:50px;
+    min-height:54px;
     flex-direction:column;
     align-items:center;
     justify-content:center;
@@ -55,7 +55,10 @@
     text-align:center;
   }
   .nav-item:is(.active,[aria-current="page"],[aria-current="true"]) { background:#ffffff2b; color:#fff }
-  .nav .nav-icon { width:24px; height:24px; flex:none }
+  .nav .nav-icon { width:26px; height:26px; flex:none; stroke-width:2.15 }
+  .nav-item[aria-current="page"] .nav-icon { stroke-width:2.6 }
+  .nav-item[data-view="library"] .nav-icon,
+  .nav-item[data-view="live"] .nav-icon path { fill:currentColor }
   .nav-label { max-width:100%; font-size:.66rem; font-weight:600; line-height:1.15; white-space:nowrap; letter-spacing:0 }
 
   .topbar {
@@ -64,15 +67,39 @@
     display:flex;
     align-items:center;
     justify-content:space-between;
-    padding:calc(var(--safe-top) + 12px) calc(var(--gutter) + 6px) 10px;
+    padding:calc(var(--safe-top) + 12px) calc(var(--gutter) + 8px) 10px;
     gap:10px;
   }
   .main:has(.view:not([hidden]) .hero) .topbar { position:absolute; inset:0 0 auto; background:transparent }
   .topbar .topbar-title, .topbar .preview-badge { display:none }
   .topbar .mobile-brand { display:inline-flex; align-items:center; gap:8px; color:#fff; font-size:1.18rem; font-weight:700; letter-spacing:-.03em }
+  :root[data-cedar-view="home"] .main:has(#spotlight[hidden]) .mobile-brand { color:var(--fg) }
   .mobile-brand small { font-size:.65em; opacity:.85; letter-spacing:.01em; font-weight:500 }
   .topbar .avatar { width:44px; height:44px; padding:5px; border:1px solid #ffffff55; background:#10121666; flex:none }
   .avatar img { border-radius:50% }
+
+  /* The page name occupies the center of the phone's toolbar, independently of the avatar. */
+  :root:is([data-cedar-view="search"],[data-cedar-view="library"]) .topbar {
+    display:grid; grid-template-columns:44px 1fr 44px;
+  }
+  :root:is([data-cedar-view="search"],[data-cedar-view="library"]) .mobile-brand { display:none }
+  :root:is([data-cedar-view="search"],[data-cedar-view="library"]) .topbar-title {
+    display:block; grid-column:2; text-align:center; color:var(--fg);
+    font-size:1.0625rem; font-weight:600; letter-spacing:-.018em;
+  }
+  :root:is([data-cedar-view="search"],[data-cedar-view="library"]) .topbar-actions { grid-column:3 }
+  #view-library .page-intro { padding:8px var(--gutter) 24px }
+  #view-search { --gutter:calc(20px + var(--side)) }
+  #view-search .page-intro { padding:0 var(--gutter) 28px }
+  #view-search [data-cards="search"] { grid-template-columns:repeat(2,minmax(0,1fr)); padding-top:6px }
+  #view-search #query { font-size:1.0625rem }
+  #view-search .search-summary:not(:empty) { margin:0 var(--gutter) 8px }
+  #view-library .local-library-card {
+    padding:0; background:none; border:0; border-radius:0;
+  }
+  #view-library .local-library-card p { font-size:.875rem }
+  #view-library .local-library-card h3 { font-size:1rem; font-weight:550 }
+  #view-library .local-library-card button { color:var(--fg) }
 
   /* Cedar's touch hero: centered title at 86% measure, with a gradual artwork dissolve. */
   .hero {
@@ -93,6 +120,7 @@
     inset:0;
     background:linear-gradient(180deg,#0009,transparent 22%,#0001 38%,#08090b8c 62%,#08090bd9 84%,var(--background));
   }
+  #view-home[data-home-hero="fade"] .hero { margin-bottom:8px; padding-bottom:12px }
   .hero-content {
     position:relative;
     width:min(86vw, 520px);
@@ -126,7 +154,7 @@
 
   /* Card geometry mirrors phoneHomeShelfGeometry (12pt edge, 12pt gap). */
   .shelf { padding:0; margin:0; min-width:0 }
-  .shelf + .shelf { margin-top:18px }
+  .shelf + .shelf { margin-top:16px }
   .shelf h2 { margin:0 var(--gutter) 10px; font-size:1.0625rem; font-weight:600; letter-spacing:-.018em; line-height:1.24 }
   .rail {
     display:flex;
@@ -177,11 +205,15 @@
 
   @media (min-width:636px) {
     :root { --poster-width:calc((100% - 3 * var(--rail-gap)) / 4) }
+    #view-search [data-cards="search"] { grid-template-columns:repeat(auto-fill,minmax(230px,1fr)) }
   }
   @media (min-width:678px) {
     :root { --tile-width:calc((100% - 2 * var(--rail-gap)) / 3) }
   }
   @media (max-height:500px) and (orientation:landscape) {
+    :root { --bar-bottom:max(10px, var(--safe-bottom)) }
+    .nav-item { min-height:50px }
+    #view-home[data-home-hero="fade"] .hero { padding-bottom:var(--bar-space) }
     .hero {
       min-height:min(100svh,420px);
       padding-top:calc(64px + var(--safe-top));
@@ -211,6 +243,10 @@
     .page-intro { padding-block:0 14px }
     .page-intro .eyebrow, .page-intro .search-label { position:absolute; clip-path:inset(50%) }
     .page-intro .actions { margin-top:12px }
+  }
+  @media (max-width:360px) {
+    :root[data-text-size="larger"] #view-search [data-cards="search"] { grid-template-columns:1fr }
+    :root[data-text-size="larger"] .nav-label { font-size:.56rem }
   }
   @media (prefers-reduced-transparency:reduce) {
     .sidebar { background:#1c1e22; -webkit-backdrop-filter:none; backdrop-filter:none }

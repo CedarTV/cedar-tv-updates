@@ -75,6 +75,15 @@
 }
 .icon-button { padding: 0; width: 40px; height: 40px; flex: none; }
 
+/* Keep Home on its cinematic surface even when the system chrome is light. */
+.main:has(#view-home:not([hidden]) #spotlight:not([hidden])) {
+  --background: #08090b; --fg: #fafafc; --muted: #b7b8c0; --accent: #80bfff;
+  --glass: rgb(255 255 255 / 13%); --hairline: rgb(255 255 255 / 14%);
+  background: var(--background); color: var(--fg);
+}
+#spotlight .eyebrow { display: none; }
+#spotlight .secondary { background-color: rgb(45 46 50 / 78%); }
+
 /* The image fades into the page, with the strongest shading just behind the copy. */
 .hero {
   position: relative; isolation: isolate; display: flex; align-items: flex-end;
@@ -88,9 +97,8 @@
 .hero-art::after {
   content: ""; position: absolute; inset: 0;
   background:
-    linear-gradient(0deg, var(--background), rgb(8 9 11 / 66%) 15%, transparent 53%),
-    linear-gradient(72deg, rgb(5 6 10 / 78%), rgb(5 6 10 / 46%) 34%, transparent 68%),
-    linear-gradient(to bottom, rgb(0 0 0 / 42%), transparent 23%);
+    linear-gradient(0deg, var(--background), rgb(8 9 11 / 80%) 5%, rgb(8 9 11 / 52%) 14%, rgb(8 9 11 / 24%) 24%, transparent 44%),
+    linear-gradient(62deg, rgb(5 6 10 / 78%), rgb(5 6 10 / 42%) 34%, transparent 70%);
 }
 .hero-content { position: relative; z-index: 1; min-width: 0; overflow-wrap: anywhere; }
 :where(.hero-content) :where(h1, .meta, .description, .eyebrow) { text-shadow: 0 1px 4px rgb(0 0 0 / 82%); }
@@ -173,27 +181,58 @@ body:has(dialog[open]) { overflow: hidden; }
 :where(.player, video):fullscreen { width: 100%; height: 100%; max-height: none; border-radius: 0; }
 :where(.player):fullscreen video { height: 100%; max-height: none; }
 
+/* Native Library and Search use the inline toolbar title, not a second title block.
+   Keep the real headings and search label available to the accessibility tree. */
+:is(#view-library, #view-search) .page-intro {
+  position: relative; max-width: none; margin: 0; padding: 0 var(--gutter) 22px;
+  text-align: start; font-size: .875rem; text-wrap: pretty;
+}
+:is(#view-library, #view-search) .page-intro > .eyebrow { display: none; }
+:is(#view-library, #view-search) .page-intro :is(h1, .search-label) {
+  position: absolute; width: 1px; height: 1px; margin: 0; clip-path: inset(50%); overflow: hidden;
+}
+#view-library .page-intro > p:last-child { max-width: 72ch; margin: 0; }
+#view-search #query {
+  width: 100%; min-width: 0; margin: 0; padding-inline: 40px 14px; border-radius: 999px;
+}
+#view-search .page-intro::before, #view-search .page-intro::after {
+  content: ""; position: absolute; pointer-events: none;
+  left: calc(var(--gutter) + 14px); top: 13px; color: var(--muted);
+  width: 14px; height: 14px; border: 2px solid; border-radius: 50%;
+}
+#view-search .page-intro::after {
+  margin: 13px 0 0 11px; width: 7px; height: 2px;
+  transform: rotate(45deg); border: 0; border-radius: 1px; background: currentColor;
+}
+/* SearchGenreGrid: two phone columns, adaptive 230pt minimum on a wider canvas. */
+#view-search [data-cards="search"] {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 16px; overflow: visible; padding-block-start: 16px;
+}
+#view-search .tile { width: 100%; min-width: 0; }
+#view-search .tile-title { white-space: normal; overflow-wrap: anywhere; }
+#view-search .search-summary:not(:empty) { color: var(--muted); }
+
 /* Keep the Mac page tiles and contextual links independent of content scrolling. */
 @media (min-width: 801px) and ((min-height: 501px) or (min-width: 961px) or (pointer: fine)) {
   .app {
-    display: grid; grid-template-columns: clamp(220px, 19vw, 250px) minmax(0, 1fr);
+    display: grid; grid-template-columns: clamp(220px, 20vw, 250px) minmax(0, 1fr);
     align-items: start; min-height: 100vh;
   }
   .sidebar {
-    position: sticky; top: 8px; display: flex; flex-direction: column;
-    height: calc(100vh - 16px); height: calc(100dvh - 16px); min-width: 0;
-    margin-left: 8px; padding: 14px 10px 10px; border-radius: 18px;
-    background: linear-gradient(165deg, #24252a, #18191d 64%);
-    box-shadow: inset 0 0 0 1px var(--hairline); overflow-y: auto; scrollbar-width: thin;
+    position: sticky; top: 0; display: flex; flex-direction: column;
+    height: 100vh; height: 100dvh; min-width: 0;
+    padding: 8px 10px 0; background: var(--surface);
+    overflow-y: auto; scrollbar-width: thin;
   }
   .sidebar > * { flex: none; }
-  .brand { padding: 2px 8px 14px; font-size: 1.25rem; font-weight: 700; letter-spacing: -.035em; }
+  .brand { padding: 2px 4px 12px; font-size: 1.0625rem; font-weight: 700; letter-spacing: -.035em; }
   .brand :where(img, svg) { width: 34px; height: 34px; border-radius: 9px; }
   .desktop-profile {
-    width: 100%; padding: 6px 6px 14px; text-align: start; border-radius: 10px;
-    font-size: .875rem; font-weight: 600; overflow-wrap: anywhere;
+    width: 100%; padding: 4px 4px 12px; text-align: start; border-radius: 10px;
+    font-size: .8125rem; font-weight: 600; overflow-wrap: anywhere;
   }
-  :where(.brand, .desktop-profile) small { display: block; font-size: .75rem; color: var(--muted); font-weight: 400; letter-spacing: normal; }
+  :where(.brand, .desktop-profile) small { display: block; font-size: .6875rem; color: var(--muted); font-weight: 400; letter-spacing: normal; }
   .profile-initial {
     width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
     color: white; background: linear-gradient(145deg, #386e9d, #27526f); font-weight: 650;
@@ -201,15 +240,18 @@ body:has(dialog[open]) { overflow: hidden; }
   }
   .nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .nav-item, .section-link {
-    width: 100%; grid-column: 1 / -1; min-height: 32px; border-radius: 8px; padding: 6px 9px;
-    text-align: left; font-size: .84375rem; color: #e7e7ec; font-weight: 500;
+    width: 100%; grid-column: 1 / -1; min-height: 28px; border-radius: 7px; padding: 4px 8px;
+    text-align: left; font-size: .8125rem; color: var(--fg); font-weight: 500;
   }
   .nav-item:nth-child(-n+3) {
     grid-column: auto; flex-direction: column; justify-content: center; gap: 4px;
-    min-height: 64px; padding: 6px 1px; font-size: .75rem; border-radius: 12px;
-    background: rgb(255 255 255 / 6%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 5%);
+    min-height: 64px; padding: 6px 2px; font-size: .6875rem; border-radius: 14px;
+    background: var(--glass); box-shadow: inset 0 0 0 1px var(--hairline);
   }
-  .nav-item[aria-current="page"] { background: rgb(10 132 255 / 19%); box-shadow: inset 0 0 0 1px rgb(80 166 255 / 33%); }
+  .sidebar .nav-item .nav-icon { width: 20px; height: 22px; }
+  .sidebar .nav-item:nth-child(n+4) { margin-top: 4px; }
+  .sidebar .nav-item:nth-child(n+4) .nav-icon { height: 16px; }
+  .sidebar .nav-item[aria-current="page"] { color: var(--accent); background: rgb(10 132 255 / 19%); box-shadow: inset 0 0 0 1px rgb(80 166 255 / 33%); }
   .sidebar .panel { margin-top: 10px; padding-block: 14px; border-top: 1px solid var(--hairline); }
   .sidebar :where(h2, h3) { padding: 0 9px 6px; color: var(--muted); font-size: .75rem; font-weight: 600; letter-spacing: 0; }
   .section-link { font-weight: 400; overflow-wrap: anywhere; }
@@ -220,17 +262,40 @@ body:has(dialog[open]) { overflow: hidden; }
     display: block; margin: 8px 0 3px; font-size: .75rem;
     color: var(--muted); text-align: center;
   }
+  .sidebar-bottom {
+    position: sticky; bottom: 0; background: var(--surface); padding-block: 8px;
+    border-top: 1px solid var(--hairline);
+  }
+  .sidebar-bottom .pair-button { color: var(--accent); }
+  :root[data-cedar-view]:not([data-cedar-view="home"]) .sidebar-context :is(h3,[data-jump]) { display: none; }
   .main { position: relative; padding-bottom: 36px; }
-  .topbar { position: absolute; inset: 0 0 auto; z-index: 3; padding: 18px var(--gutter); }
-  .topbar-title { font-size: 1.125rem; font-weight: 650; letter-spacing: -.025em; text-shadow: 0 1px 5px #000b; }
-  .preview-badge {
-    display: inline-flex; align-items: center; border-radius: 999px; padding: 5px 11px;
-    font-size: .75rem; font-weight: 550; color: #f4f5f8; background: rgb(0 0 0 / 50%);
-    box-shadow: inset 0 0 0 1px var(--hairline); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  :root:is([data-cedar-view="home"],[data-cedar-view="library"],[data-cedar-view="search"]) .app {
+    background: var(--surface);
+  }
+  :root:is([data-cedar-view="home"],[data-cedar-view="library"],[data-cedar-view="search"]) .main {
+    margin: 8px 8px 8px 0; min-height: calc(100dvh - 16px); overflow: clip;
+    background: var(--background); border-radius: 18px;
+  }
+  .topbar { position: absolute; inset: 0 0 auto; z-index: 3; padding: 12px var(--gutter); }
+  .topbar-title { font-size: 1.0625rem; font-weight: 620; letter-spacing: -.02em; }
+  .preview-badge, :root[data-cedar-view="home"] .topbar-title { display: none; }
+  :root[data-cedar-view="home"] .topbar { justify-content: flex-end; }
+  :root[data-cedar-view="search"] .topbar { pointer-events: none; }
+  :root[data-cedar-view="search"] .topbar button { pointer-events: auto; }
+  #view-search .page-intro {
+    --gutter: 0px; position: absolute; inset: 6px 76px auto auto; padding: 0;
+    width: min(52%, 360px);
   }
   .view:not(:has(.hero)) { padding-block-start: 88px; }
-  .hero { min-height: clamp(405px, 54vh, 720px); padding: 100px var(--gutter) clamp(32px, 5vh, 64px); }
-  .hero-content { width: min(62%, 600px); }
+  #view-search, #view-library { padding-block-start: 74px; }
+  .hero {
+    min-height: clamp(340px, 60svh, 900px); padding: 84px 52px 16px;
+    margin-bottom: 32px;
+  }
+  .hero-content { width: min(72%, 720px); }
+  .hero-content .meta { font-size: .9375rem; }
+  .hero-content .description { font-size: 1.0625rem; max-width: 54ch; }
+  :is(#view-home,#view-library,#view-search) .shelf h2 { font-size: 1.0625rem; font-weight: 620; }
   .hero-content h1 { font-size: clamp(2.5rem, 4.1vw, 4.25rem); line-height: 1.02; font-weight: 740; letter-spacing: -.045em; }
   .eyebrow + h1 { margin-top: 7px; }
   .shelf + .shelf { margin-top: 12px; }
@@ -239,7 +304,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @media (min-width: 801px) and (max-width: 1179px) {
   :root { --gutter: 20px; --tile-width: 272px; --poster-width: 160px; }
-  .hero-content { width: min(78%, 480px); }
+  .hero-content { width: min(86%, 520px); }
 }
 @media (hover: hover) {
   :where(.nav-item, .section-link, .icon-button, .pair-button, .secondary):not(:disabled):hover { background-color: rgb(255 255 255 / 21%); }
