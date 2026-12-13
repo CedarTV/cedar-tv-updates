@@ -60,10 +60,10 @@
       "id": "mac",
       "name": "Cedar for Mac",
       "version": "1.0.0",
-      "build": "90",
-      "date": "2026-12-07",
+      "build": "93",
+      "date": "2026-12-13",
       "status": "testflight",
-      "summary": "External TestFlight. Redesigned in-app Changelog reader, Tobacco Tie EPG channel mapping, matching shelf previews, top-aligned iPhone portrait heroes, and faster launch, navigation and playback.",
+      "summary": "External TestFlight. Try the Minimal guide, choose an app font and search for teams. Jellyfin wide cards prefer your selected artwork language.",
       "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/mac/"
     }
   ]
