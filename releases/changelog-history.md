@@ -6823,6 +6823,64 @@ This is the version 1.0.0 build 1 release candidate. It is not yet an App Store 
 
 ## Android TV, Google TV and Fire TV
 
+### 1.0.0 · build 93 · 2026-12-13
+
+December 13, 2026 · Early beta for Android TV and Google TV.
+
+#### Highlights
+
+- Minimal Live TV guide — Choose Minimal in Guide Style to hide times and countdowns in each row. The timeline stays visible. Standard remains the default.
+- App Font — Keep your system font, switch to Inter or Source Sans 3, or choose Manrope for headings only.
+- Browse from Search — Explore genres and decades without typing, or search for a sports team even if you don’t follow it.
+- Sports Bar — Scores, plays and player stats now sit directly on the game background, with fewer boxes between sections.
+
+#### Live TV and sports
+
+- Larger TV preview — In Minimal, watch a larger preview above eight rows. Scroll to the next channel without leaving the guide.
+- Late events — Search and Sports Bar still find guide listings that run past midnight. Ended events offer Watch Back when available.
+- Choose a broadcast — Compare feeds by provider, with separate choices to watch, set a reminder or record when supported.
+
+#### Home and libraries
+
+- Cedar Originals — Choose from 18 new profile pictures in Woodland Friends, Scenic Trails and Movie Night. Your existing photo stays selected.
+- Branch artwork — Genre and decade cards use labelled backdrops. Service, network and studio cards use smaller logo files with matching backgrounds.
+- Silo video libraries — Connect a Silo server and choose the viewer whose library and playback progress you want to use.
+- Cloud storage — OneDrive is no longer supported. You can still connect a Dropbox folder.
+- Movies and TV Shows — Choose separate layouts and visible Branches for each page without changing Home.
+
+#### Playback and Listen
+
+- Replace Address — Update a music source’s address without losing the links to your saved songs.
+- Stats for Nerds — Network measures incoming stream data. Combined audio and video can appear as A+V.
+- Live TV buffer — Choose Automatic, 5, 10 or 20 seconds. Longer buffers can put playback further behind the broadcast.
+- Multiview — Pick a source for each tile before adding it to the layout.
+
+#### Settings and accounts
+
+- What’s New shortcuts — After an update, choose Open Setting to jump to the matching row with your remote. Requested by MGmd on Discord.
+- Sign in on TV — Trakt, SIMKL and MDBList show the QR code, address and activation code together until sign-in finishes or the code expires.
+- Connected Services — Preview local watch history before importing it, or copy missing watchlist titles without changing your primary account.
+- Trakt Sync Now — See whether a refresh is running or unavailable. A refresh does not import your entire local history.
+- Parental controls — Set or change a profile PIN and edit blocked genres directly on TV.
+- Wyzie subtitles — Use a personal API key without entering a backend URL.
+
+#### Fixes
+
+- Test cricket — See a Test on each playing day and find broadcasts for that day.
+- Jellyfin landscape artwork — Wide cards prefer your chosen artwork language and fall back to a wide image instead of cropping a portrait.
+- Branch Groups — Press Up from the first row to see the full banner again.
+- Trakt history — When sync is on, Cedar can send episodes matched by series, season and episode number.
+- Subtitle matches — Addic7ed searches use a series ID when available to avoid mixing up shows with similar titles.
+- MDBList — Long lists now include items from later pages.
+
+#### Known issues
+
+- Google Drive — Google Drive is not available on Android TV in this build. You can still connect a Dropbox folder.
+- Cedar’s audio decoder doesn’t support DTS:X or DTS Express. Try another audio track if you hear no sound.
+- Subtitle translation requires your own Gemini API key and isn’t available on Kids profiles.
+
+[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-93/) · [Install on Android TV](https://github.com/CedarTV/cedar-tv-updates/releases/latest/download/Cedar-TV.apk)
+
 ### 1.0.0 · build 90 · 2026-12-07 · preview
 
 December 7, 2026 · Early beta for Android TV and Google TV.
