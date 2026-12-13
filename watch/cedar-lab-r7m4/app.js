@@ -1,5 +1,6 @@
 import { createPlayer, DEMO_URL } from './player.js';
 import { mountDemoPairing } from './pairing.js';
+import { createDemoProgress } from './progress.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -14,14 +15,71 @@ const clips = [
 const stage = $('#watch-dialog');
 const video = $('#video');
 const player = createPlayer(video, $('#player-status'));
-let activeView = 'home', resume = 0;
+const progress = createDemoProgress();
+const speed = $('#playback-speed');
+const chapterList = $('#player-chapters');
+let activeView = 'home', resume = progress.get(), hasPlayed = false, finished = false;
+let lastSave = 0;
+const formatTime = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+
+for (const clip of clips) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'player-chapter';
+  button.dataset.chapter = String(clip.at);
+  const stamp = document.createElement('span');
+  stamp.className = 'chapter-time';
+  stamp.textContent = formatTime(clip.at);
+  const title = document.createElement('span');
+  title.textContent = clip.at === 0 ? 'Opening' : clip.title;
+  button.append(stamp, title);
+  chapterList.append(button);
+}
+
+const chapterButtons = [...chapterList.querySelectorAll('[data-chapter]')];
+const timelineButtons = [...$$('[data-skip]'), ...chapterButtons];
+let lastTimelineReady = null, lastChapter = null;
+
+function renderResume() {
+  $('#continue-shelf').hidden = resume < 1;
+  $('#resume-time').textContent = resume >= 1 ? `Resume · ${formatTime(resume)}` : 'Resume';
+}
+renderResume();
+
+function setTimeline() {
+  const ready = stage.open && video.readyState >= 1 && Number.isFinite(video.duration);
+  if (ready !== lastTimelineReady) {
+    timelineButtons.forEach(button => { button.disabled = !ready; });
+    lastTimelineReady = ready;
+  }
+  const current = ready ? clips.reduce((at, clip) => clip.at <= video.currentTime + 0.15 ? clip.at : at, 0) : null;
+  if (current === lastChapter) return;
+  chapterButtons.forEach(button => {
+    if (Number(button.dataset.chapter) === current) button.setAttribute('aria-current', 'true');
+    else button.removeAttribute('aria-current');
+  });
+  lastChapter = current;
+}
+
+function saveCheckpoint(force = false) {
+  if (!hasPlayed || finished || !Number.isFinite(video.duration) || video.currentTime < 1) return;
+  if (!force && Date.now() - lastSave < 4800) return;
+  resume = progress.save(video.currentTime, video.duration);
+  lastSave = Date.now();
+  renderResume();
+}
+
+function seek(seconds) {
+  if (!stage.open || video.readyState < 1 || !Number.isFinite(video.duration)) return;
+  video.currentTime = Math.max(0, Math.min(seconds, Math.max(0, video.duration - .25)));
+  setTimeline();
+}
 
 function makeTile(clip) {
   const item = document.createElement('button');
   item.type = 'button';
   item.className = 'tile';
   item.dataset.play = String(clip.at);
-  item.dataset.title = clip.title;
   const frame = document.createElement('span');
   frame.className = 'thumb';
   const image = document.createElement('img');
@@ -65,25 +123,51 @@ function show(name, focus = false) {
   if (focus && name === 'search') $('#query').focus({ preventScroll: true });
 }
 function closeDialogs() { $$('dialog[open]').forEach((dialog) => dialog.close()); }
-function play(at, title = 'Big Buck Bunny') {
+function play(at) {
   closeDialogs();
-  $('#watch-title').textContent = title;
+  hasPlayed = false;
+  finished = false;
+  lastSave = 0;
+  chapterList.closest('details')?.removeAttribute('open');
   stage.showModal();
+  setTimeline();
   player.play(DEMO_URL, { startAt: at, type: 'hls' }).catch(() => {});
 }
-video.addEventListener('timeupdate', () => {
-  if (video.currentTime > 1) resume = video.currentTime;
+video.addEventListener('emptied', setTimeline);
+video.addEventListener('loadedmetadata', () => {
+  video.playbackRate = Number(speed.value);
+  setTimeline();
 });
+video.addEventListener('playing', () => {
+  hasPlayed = true;
+  finished = false;
+  setTimeline();
+});
+video.addEventListener('timeupdate', () => {
+  if (!stage.open) return;
+  setTimeline();
+  saveCheckpoint();
+});
+video.addEventListener('pause', () => { if (stage.open) saveCheckpoint(true); });
+video.addEventListener('seeked', () => { if (stage.open) { setTimeline(); saveCheckpoint(true); } });
+video.addEventListener('ended', () => {
+  finished = true;
+  resume = progress.clear();
+  renderResume();
+});
+speed.addEventListener('change', () => { video.playbackRate = Number(speed.value); });
 stage.addEventListener('close', () => {
-  if (video.currentTime > 1) resume = video.currentTime;
+  saveCheckpoint(true);
   player.stop();
-  if (resume > 1) {
-    $('#continue-shelf').hidden = false;
-    const seconds = Math.floor(resume);
-    $('#resume-time').textContent = `Resume · ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-  }
+  hasPlayed = false;
+  setTimeline();
 });
 $('#resume-card').addEventListener('click', () => play(resume));
+$('#clear-progress').addEventListener('click', () => {
+  resume = progress.clear();
+  renderResume();
+  $('#browse').querySelector('button')?.focus({ preventScroll: true });
+});
 const pairCleanup = mountDemoPairing($('#pair-content'));
 document.addEventListener('click', (event) => {
   const action = event.target.closest('button');
@@ -93,13 +177,19 @@ document.addEventListener('click', (event) => {
     if (activeView !== 'home') show('home');
     document.getElementById(action.dataset.jump)?.scrollIntoView({ block: 'start' });
   }
-  if ('play' in action.dataset) play(Number(action.dataset.play), action.dataset.title);
+  if ('play' in action.dataset) play(Number(action.dataset.play));
+  if ('skip' in action.dataset) seek(video.currentTime + Number(action.dataset.skip));
+  if ('chapter' in action.dataset) seek(Number(action.dataset.chapter));
   if ('about' in action.dataset) $('#info-dialog').showModal();
   if ('pair' in action.dataset) $('#pair-dialog').showModal();
   if ('close' in action.dataset) action.closest('dialog')?.close();
 });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && stage.open) saveCheckpoint(true);
+});
 window.addEventListener('pagehide', (e) => {
-  if (e.persisted) { player.stop(); return; }
+  if (stage.open) saveCheckpoint(true);
+  if (e.persisted) { stage.close(); player.stop(); return; }
   if (typeof pairCleanup === 'function') pairCleanup();
   player.destroy();
 });

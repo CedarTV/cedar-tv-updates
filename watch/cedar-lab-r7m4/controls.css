@@ -1,0 +1,68 @@
+/* These are supplemental controls. Keep the browser's video surface unobstructed. */
+.player-dialog { overflow-y:auto }
+.player-dialog .close-button { width:44px; height:44px }
+.playback-tools { min-width:0; padding-top:12px; font-size:.9375rem }
+.playback-actions, .skip-pair, .rate-control, .resume-options {
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+}
+.playback-actions { justify-content:space-between }
+.playback-actions button, #playback-speed {
+  min-width:56px; min-height:44px; padding:8px 12px; border-radius:14px;
+  background:var(--glass); font-weight:600; font-variant-numeric:tabular-nums;
+}
+.rate-control { font-size:.875rem; color:var(--muted) }
+#playback-speed { width:auto; color:var(--fg); font-size:1rem; touch-action:manipulation }
+.player-dialog #player-status { margin:8px 0 0; padding:0; min-height:0; overflow-wrap:anywhere }
+#player-status:empty { display:none }
+#chapters-disclosure { margin-top:4px }
+#chapters-disclosure summary {
+  width:fit-content; min-height:44px; padding:11px 10px 11px 0;
+  color:var(--fg); font-weight:600;
+}
+#chapters-disclosure summary::marker { color:var(--muted); font-size:.8em }
+#player-chapters {
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap:8px; padding:4px 0;
+}
+.player-chapter {
+  display:flex; align-items:center; text-align:start; gap:10px; min-height:44px;
+  padding:10px 12px; border-radius:12px; font-size:.9rem; overflow-wrap:anywhere;
+}
+.chapter-time { color:var(--muted); font-variant-numeric:tabular-nums; flex:none }
+.player-chapter[aria-current="true"] { background:var(--glass); font-weight:600 }
+.player-chapter[aria-current="true"] .chapter-time { color:var(--accent) }
+.resume-options { margin-inline:var(--gutter); gap:0 16px; color:var(--muted); font-size:.875rem }
+#clear-progress { color:var(--accent); min-height:44px; font-weight:550 }
+@media (hover:hover) {
+  .playback-tools button:not(:disabled):hover { background-color:rgb(255 255 255 / 20%) }
+  #clear-progress:hover, #chapters-disclosure summary:hover { text-decoration:underline; text-underline-offset:3px }
+}
+@media (max-width:800px), (max-width:960px) and (max-height:500px) and (pointer:coarse) {
+  .playback-tools { padding-inline:calc(var(--gutter) + 4px) }
+}
+/* Fit the closed drawer and the native controls on shorter laptops and tablets. */
+@media (min-width:540px) and (min-height:511px) and (max-height:870px) {
+  dialog.player-dialog { padding-block:12px }
+  .player-dialog .dialog-top { margin-bottom:8px; align-items:center }
+  .player-dialog .dialog-top h2 { margin:0 }
+  .player-dialog .eyebrow { display:none }
+  .player-dialog .player video:not(:fullscreen) { max-height:max(210px, calc(90dvh - 14rem)) }
+}
+/* On a short screen, let the chapters scroll beside the video, not over it. */
+@media (min-width:540px) and (max-height:510px) and (orientation:landscape) {
+  dialog.player-dialog[open] {
+    --stage-height:calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 68px);
+    display:grid; grid-template-columns:minmax(0, 1fr) clamp(168px, 28vw, 300px);
+    gap:8px 12px; width:100%; max-width:none; max-height:100dvh; border-radius:0;
+    padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  }
+  .player-dialog .dialog-top { grid-column:1/-1; align-items:center; padding:0; margin:0 }
+  .player-dialog .eyebrow { display:none }
+  .player-dialog .dialog-top h2 { margin:0; font-size:1rem }
+  .player-dialog .player { align-self:center; min-width:0 }
+  .player-dialog .player video:not(:fullscreen) { max-height:var(--stage-height) }
+  .playback-tools { overflow-y:auto; max-height:var(--stage-height); padding:6px; overscroll-behavior:contain }
+  .playback-actions, .skip-pair, .rate-control { width:100%; justify-content:space-between }
+  .skip-pair button { flex:1 }
+  .player-chapter { padding:8px 4px; gap:6px }
+}
