@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://test-streams.mux.dev; media-src 'self' blob: https://test-streams.mux.dev; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="An unlisted Cedar web player prototype with licensed sample playback.">
+  <link rel="icon" href="./art/icon.webp">
+  <link rel="stylesheet" href="./desktop.css">
+  <link rel="stylesheet" href="./detail.css">
+  <link rel="stylesheet" href="./mobile.css">
+  <title>Cedar · Web Preview</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app">
+    <aside class="sidebar" aria-label="Cedar sidebar">
+      <button type="button" class="brand" data-view="home"><img src="./art/icon.webp" alt="" width="38" height="38"><span>Cedar <small>Web Preview</small></span></button>
+      <div class="desktop-profile"><span class="profile-initial" aria-hidden="true">C</span><span><strong>Guest</strong><small>Demo profile</small></span></div>
+      <nav class="nav" aria-label="Cedar pages">
+        <button type="button" class="nav-item" data-view="home" aria-current="page"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9"/></svg><span class="nav-label">Home</span></button>
+        <button type="button" class="nav-item" data-view="live"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-6-14 5 3.5-5 3.5z"/></svg><span class="nav-label">Live</span></button>
+        <button type="button" class="nav-item" data-view="library"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v16H4zm6 0h4v16h-4zm6 2 3.5-1L23 19l-3.5 1z"/></svg><span class="nav-label">Library</span></button>
+        <button type="button" class="nav-item" data-view="search"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span class="nav-label">Search</span></button>
+      </nav>
+      <section class="panel sidebar-context" aria-label="Browse Home">
+        <h3>On this page</h3>
+        <button type="button" class="section-link" data-jump="spotlight">Spotlight</button>
+        <button type="button" class="section-link" data-jump="browse">Browse chapters</button>
+      </section>
+      <div class="sidebar-bottom"><button type="button" class="pair-button" data-pair>Try demo pairing</button><small>Browser playback preview</small></div>
+    </aside>
+    <main id="main" class="main" tabindex="-1">
+      <div class="topbar">
+        <span class="topbar-title" id="page-label">Home</span>
+        <span class="mobile-brand">Cedar <small>Preview</small></span>
+        <div class="topbar-actions"><span class="preview-badge">Web preview</span><button type="button" class="avatar" data-pair aria-label="Guest profile and demo pairing"><img src="./art/icon.webp" alt="" width="32" height="32"></button></div>
+      </div>
+      <section class="view" id="view-home" aria-label="Home">
+        <div class="hero" id="spotlight">
+          <div class="hero-art"><img src="./art/hero.webp" alt="" fetchpriority="high" width="1280" height="720"></div>
+          <div class="hero-content">
+            <p class="eyebrow">Cedar Spotlight</p>
+            <h1>Big Buck Bunny</h1>
+            <p class="meta"><span>2008</span><span>Animated short</span><span>HD</span></p>
+            <p class="description">A gentle giant of a rabbit meets three mischievous forest bullies.</p>
+            <div class="actions"><button type="button" class="primary" data-play="0"><span aria-hidden="true">▶</span> Play</button><button type="button" class="secondary" data-about>More Info</button></div>
+          </div>
+        </div>
+        <section class="shelf" id="browse" aria-labelledby="chapters-title">
+          <h2 id="chapters-title">Browse chapters</h2>
+          <div class="rail" data-cards="chapters"></div>
+        </section>
+        <section class="shelf" id="continue-shelf" aria-labelledby="continue-title" hidden>
+          <h2 id="continue-title">Continue Watching</h2>
+          <div class="rail"><button type="button" class="tile" id="resume-card"><span class="thumb"><img src="./art/hero.webp" alt="" loading="lazy"></span><span class="tile-title">Big Buck Bunny</span><span class="tile-meta" id="resume-time">Resume</span></button></div>
+        </section>
+      </section>
+      <section class="view" id="view-live" hidden aria-labelledby="live-title">
+        <div class="empty-state page-intro"><p class="eyebrow">Live TV</p><h1 id="live-title">Live</h1><p>There’s no live lineup in this preview. Try the licensed sample to test the player, or see how device pairing would look.</p>
+          <div class="actions"><button type="button" class="primary" data-play="0">Play demo</button><button type="button" class="secondary" data-pair>Try demo pairing</button></div>
+        </div>
+      </section>
+      <section class="view" id="view-library" hidden aria-labelledby="library-title">
+        <div class="empty-state page-intro"><p class="eyebrow">Guest profile</p><h1 id="library-title">Library</h1><p>This preview only shows its licensed demo library. It doesn’t read a household’s sources or history.</p></div>
+        <section class="shelf"><h2>Demo Collection</h2><div class="rail" data-cards="library"></div></section>
+      </section>
+      <section class="view" id="view-search" hidden aria-labelledby="search-title">
+        <div class="empty-state page-intro"><p class="eyebrow">Browse Cedar</p><h1 id="search-title">Search</h1><label class="search-label" for="query">Search this preview</label><input class="search" id="query" type="search" autocomplete="off" placeholder="Search the demo and its chapters"></div>
+        <section class="shelf"><h2 id="search-results-title">Browse the demo</h2><p id="search-summary" role="status" class="search-summary"></p><div class="rail" data-cards="search"></div></section>
+      </section>
+      <div class="fine-print">Preview link · No sign-in or private sources. <a href="https://peach.blender.org/about/" rel="noreferrer">Big Buck Bunny</a> © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noreferrer">CC BY 3.0</a>. Still frames cropped for Cedar.</div>
+    </main>
+  </div>
+  <dialog class="dialog player-dialog" id="watch-dialog" aria-labelledby="watch-title">
+    <div class="dialog-top"><div><p class="eyebrow">Cedar Player</p><h2 id="watch-title">Big Buck Bunny</h2></div><button type="button" class="icon-button close-button" data-close aria-label="Close player">✕</button></div>
+    <div class="player"><video id="video" controls playsinline preload="none" poster="./art/hero.webp" aria-label="Big Buck Bunny video player"></video></div>
+    <p id="player-status" class="status" role="status" aria-live="polite"></p>
+  </dialog>
+  <dialog class="dialog info-dialog" id="info-dialog" aria-labelledby="about-title">
+    <div class="dialog-top"><div><p class="eyebrow">About this movie</p><h2 id="about-title">Big Buck Bunny</h2></div><button type="button" class="icon-button close-button" data-close aria-label="Close details">✕</button></div>
+    <img class="detail-art" src="./art/hero.webp" alt="" width="1280" height="720">
+    <p>Three forest bullies pick the wrong rabbit. The Blender Institute’s animated short is available under Creative Commons Attribution 3.0. This preview streams the licensed demo directly from its media host.</p>
+    <div class="actions"><button type="button" class="primary" data-play="0"><span aria-hidden="true">▶</span> Play</button></div>
+  </dialog>
+  <dialog class="dialog info-dialog pair-dialog" id="pair-dialog" aria-labelledby="pair-title">
+    <div class="dialog-top"><div><p class="eyebrow">Local demo</p><h2 id="pair-title">Pair this browser</h2></div><button type="button" class="icon-button close-button" data-close aria-label="Close pairing">✕</button></div>
+    <div id="pair-content"></div>
+  </dialog>
+  <noscript><p class="noscript">Turn on JavaScript to try Cedar Web playback.</p></noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+hls.js 1.7.5 (light build) | https://github.com/video-dev/hls.js
+Local mirror of the unmodified npm distribution. Apache-2.0; see
+hls.LICENSE.txt for the upstream notice and Apache-2.0.txt for terms.
+Source: https://registry.npmjs.org/hls.js/-/hls.js-1.7.5.tgz
+Verified npm dist.integrity (tarball):
+sha512-QeE7+eC4fQ5LoeUbfg86tf6M5Nr9LMPMtRCRN42SsKM7AAKGjNULFFlWfKlNZDtBbFBmwQ8VM/pKIcx7TvNE5g==
+Files: package/dist/hls.light.min.js; package/LICENSE as hls.LICENSE.txt.
+SHA-256 hls.light.min.js: f7e2119b620b9e46b765e9fb85c4ef8a6295b07cf29b87907425103d76518a7f
+Apache-2.0.txt: https://www.apache.org/licenses/LICENSE-2.0.txt
