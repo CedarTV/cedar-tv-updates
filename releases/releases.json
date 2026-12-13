@@ -50,10 +50,10 @@
       "id": "apple-tv",
       "name": "Cedar for Apple TV",
       "version": "1.0.0",
-      "build": "90",
-      "date": "2026-12-07",
+      "build": "93",
+      "date": "2026-12-13",
       "status": "testflight",
-      "summary": "External TestFlight. Redesigned in-app Changelog reader, Tobacco Tie EPG channel mapping, matching shelf previews, top-aligned iPhone portrait heroes, and faster launch, navigation and playback.",
+      "summary": "External TestFlight. Watch a larger preview above eight channels in Minimal. Browse Search by decade and return to the top of Branch Groups.",
       "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/apple-tv/"
     },
     {

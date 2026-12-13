@@ -3539,6 +3539,53 @@ This is the version 1.0.0 build 1 release candidate. It is not yet an App Store 
 
 ## Apple TV
 
+### 1.0.0 · build 93 · 2026-12-13
+
+December 13, 2026 · Released to External TestFlight for Apple TV.
+
+#### Highlights
+
+- Minimal Live TV guide — Choose Minimal in Guide Style to hide times and countdowns in each row. The timeline stays visible. Standard remains the default.
+- App Font — Keep your system font, switch to Inter or Source Sans 3, or choose Manrope for headings only.
+- Browse from Search — Explore genres and decades without typing, or search for a sports team even if you don’t follow it.
+- Sports Bar — Scores, plays and player stats now sit directly on the game background, with fewer boxes between sections.
+
+#### Live TV and sports
+
+- Larger TV preview — In Minimal, watch a larger preview above eight rows. Scroll to the next channel without leaving the guide.
+- Late events — Search and Sports Bar still find guide listings that run past midnight. Ended events offer Watch Back when available.
+
+#### Home and libraries
+
+- Cedar Originals — Choose from 18 new profile pictures in Woodland Friends, Scenic Trails and Movie Night. Your existing photo stays selected.
+- Branch artwork — Genre and decade cards use labelled backdrops. Service, network and studio cards use smaller logo files with matching backgrounds.
+- Silo profiles — If a linked viewer is missing, Cedar asks you to reconnect instead of switching to someone else’s library.
+- Cloud storage — OneDrive is no longer supported. You can still connect a Dropbox folder.
+
+#### Playback and Listen
+
+- Replace Address — Update a music source’s address without losing the links to your saved songs.
+
+#### Settings and accounts
+
+- Wyzie subtitles — Use a personal API key without entering a backend URL.
+- Public profiles — Discord linking and public Cedar Profiles have been retired. To delete an old profile or post, contact support.
+
+#### Fixes
+
+- Test cricket — See a Test on each playing day and find broadcasts for that day.
+- Jellyfin landscape artwork — Wide cards prefer your chosen artwork language and fall back to a wide image instead of cropping a portrait.
+- Branch Groups — Press Up from the first row to see the full banner again.
+- Listen cover art — Now Playing can reuse the current song’s artwork while a sharper version loads.
+- Subtitle matches — Addic7ed searches use a series ID when available to avoid mixing up shows with similar titles.
+- MDBList — Long lists now include items from later pages.
+
+#### Known issues
+
+- Subtitle translation requires your own Gemini API key and isn’t available on Kids profiles.
+
+[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-93/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2) · [Apple library source and relink files](https://github.com/CedarTV/cedar-tv-updates/releases/tag/apple-source-1.0.0-build-93)
+
 ### 1.0.0 · build 90 · 2026-12-07
 
 December 7, 2026 · Released to External TestFlight for Apple TV.
