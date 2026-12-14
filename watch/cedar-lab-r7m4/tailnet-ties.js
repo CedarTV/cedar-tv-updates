@@ -89,7 +89,7 @@ export function mountTies({play,openMediaServers,getPreferences,recentScope='gue
  here.insertBefore(panel,here.querySelector('.view-end')||null);
  let detailsOwner=here,ready=false,connected=false,stamp=0,selection=0,debounce,detailVersion=0,returnTo=null,resize,retrySources=null,activeFilter='all',lastHits=[];
  let browseSelection=null;
- const style=el('link');style.rel='stylesheet';style.href='./search-browse-presets.css?v=5';document.head.append(style);
+ if(!transport){const style=el('link');style.rel='stylesheet';style.href='./search-browse-presets.css?v=5';document.head.append(style);}
  function selectBrowsePreset(selection){
    clearTimeout(debounce);debounce=undefined;
    browseSelection=selection;

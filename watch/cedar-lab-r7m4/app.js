@@ -1,5 +1,5 @@
 import {createTieAdapter} from './browser-tie-adapter.js?v=1';
-import {mountTies} from './tailnet-ties.js?v=26';
+import {mountTies} from './tailnet-ties.js?v=27';
 import {mountHomeDiscover} from './home-discover.js?v=14';
 import { directRadioStream } from './radio-stream.js?v=1';
 import { radioCatalog } from './radio-directory.js?v=1';
