@@ -1,3 +1,4 @@
+import {mountListen} from './listen.js?v=1';
 import { createPlayer, DEMO_URL, FIXTURE_URL } from './player.js?v=6';
 import { mountDemoPairing } from './pairing.js?v=6';
 import { createDemoProgress } from './progress.js';
@@ -10,7 +11,7 @@ import { mountLiveGuide } from './live-guide.js?v=5';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
-const pages = new Set(['home', 'live', 'library', 'search', 'settings']);
+const pages = new Set(['home', 'live', 'library', 'listen', 'search', 'settings']);
 const clips = [
   { title: 'Big Buck Bunny', art: 'hero', note: 'Full film · HD', at: 0 },
   { title: 'A Morning in the Forest', art: 'forest', note: 'Chapter · 1:40', at: 100 },
@@ -147,9 +148,11 @@ function filter() {
 }
 filter();
 $('#query').addEventListener('input', filter);
+const listenPage=mountListen({stage,show,activePage:()=>activeView});
 function show(name, focus = false) {
   if (!pages.has(name)) return;
   if (name === 'settings' && activeView !== 'settings') settingsReturn = activeView;
+  listenPage.navigate(activeView,name);
   activeView = name;
   document.documentElement.dataset.cedarView = name;
   $$('.view').forEach((view) => { view.hidden = view.id !== 'view-' + name; });
@@ -161,6 +164,7 @@ function show(name, focus = false) {
   $('.sidebar-context').hidden = name !== 'home';
   window.scrollTo({ top: 0, behavior: 'instant' });
   if (name === 'live') guide?.refresh();
+  if (name === 'listen') listenPage.enter(focus);
   if (name === 'settings') {
     settings.open?.();
     if (focus) $('#settings-title').focus({ preventScroll: true });
@@ -168,6 +172,7 @@ function show(name, focus = false) {
   if (focus && name === 'search') $('#query').focus({ preventScroll: true });
 }
 function openPlayback(mode) {
+  listenPage.pause();
   if (stage.open) stage.close();
   $$('dialog[open]').forEach(dialog => dialog.close());
   sourceMode = null;
@@ -348,6 +353,7 @@ document.addEventListener('visibilitychange', () => {
 });
 window.addEventListener('pageshow', () => { leavingPage = false; });
 window.addEventListener('pagehide', (e) => {
+  listenPage.suspend(e.persisted);
   leavingPage = true;
   if (stage.open) saveCheckpoint(true);
   pairing.reset();

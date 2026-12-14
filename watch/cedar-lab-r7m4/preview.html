@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://test-streams.mux.dev; media-src 'self' blob: https://test-streams.mux.dev; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://test-streams.mux.dev https://de1.api.radio-browser.info https://nl1.api.radio-browser.info https://at1.api.radio-browser.info; media-src 'self' blob: https:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="description" content="An unlisted Cedar web player prototype with licensed sample playback.">
   <link rel="icon" href="./art/icon.webp">
   <link rel="stylesheet" href="./desktop.css?v=5">
@@ -21,6 +21,7 @@
   <link rel="stylesheet" href="./apple-theme.css?v=5">
   <link rel="stylesheet" href="./pairing.css?v=6">
   <title>Cedar · Web Preview</title>
+  <link rel="stylesheet" href="./listen.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -32,6 +33,7 @@
         <button type="button" class="nav-item" data-view="home" aria-current="page"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9"/></svg><span class="nav-label">Home</span></button>
         <button type="button" class="nav-item" data-view="library"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v16H4zm6 0h4v16h-4zm6 2 3.5-1L23 19l-3.5 1z"/></svg><span class="nav-label">Library</span></button>
         <button type="button" class="nav-item" data-view="live"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-6-14 5 3.5-5 3.5z"/></svg><span class="nav-label">Live</span></button>
+        <button type="button" class="nav-item" data-view="listen"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13v-2a9 9 0 0 1 18 0v2m-18 0a2 2 0 0 1 2-2h2v10H5a2 2 0 0 1-2-2zm18 0a2 2 0 0 0-2-2h-2v10h2a2 2 0 0 0 2-2z"/></svg><span class="nav-label">Listen</span></button>
         <button type="button" class="nav-item" data-view="search"><svg class="nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span class="nav-label">Search</span></button>
       </nav>
       <section class="panel sidebar-context" aria-label="Browse Home">
@@ -40,10 +42,18 @@
         <button type="button" class="section-link" data-jump="browse">Browse chapters</button>
         <button type="button" class="section-link" data-home-setup>Customize Home</button>
       </section>
+      <section id="listen-side" class="panel" aria-label="Listen pages" hidden>
+        <h3>Listen</h3>
+        <button type="button" class="section-link" data-listen-to="home"><svg class="ls-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-8 9 8v11h-6v-7H9v7H3z"/></svg>Home</button>
+        <button type="button" class="section-link" data-listen-to="radio"><svg class="ls-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a10 10 0 0 0 0 14M8 8a6 6 0 0 0 0 8m8-8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14M10 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg>Radio</button>
+        <button type="button" class="section-link" data-listen-to="library"><svg class="ls-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8M5 6h14M3 10h18v11H3z"/></svg>Library</button>
+        <button type="button" class="section-link" data-listen-to="audiobooks" hidden><svg class="ls-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"/></svg>Audiobooks</button>
+      </section>
       <div class="sidebar-bottom"><button type="button" class="pair-button" data-view="settings">Settings</button><small>Browser playback preview</small></div>
     </aside>
     <main id="main" class="main" tabindex="-1">
       <div class="topbar">
+        <button type="button" id="listen-back" aria-label="Back to Listen" hidden><svg class="ls-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button>
         <span class="topbar-title" id="page-label">Home</span>
         <span class="mobile-brand">Cedar <small>Preview</small></span>
         <div class="topbar-actions"><span class="preview-badge">Web preview</span><button type="button" class="avatar" data-view="settings" aria-label="Settings and profile"><img src="./art/icon.webp" alt="" width="32" height="32"></button></div>
@@ -97,6 +107,34 @@
             <button type="button" class="secondary" id="open-local-video" aria-describedby="local-video-note">Choose Video</button>
             <input type="file" id="local-video" hidden>
           </div>
+        </section>
+      </section>
+      <section class="view" id="view-listen" hidden aria-label="Listen" data-section="home">
+        <label class="ls-search"><svg class="ls-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6"/></svg><input type="search" id="listen-query" aria-label="Search music and audiobooks" placeholder="Search music and audiobooks" maxlength="120"></label>
+        <div class="ls-shortcuts">
+            <button type="button" data-listen-to="radio"><svg class="ls-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5a10 10 0 0 0 0 14M8 8a6 6 0 0 0 0 8m8-8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14M10 12a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg><span><strong>Radio</strong><small>Browse stations</small></span></button>
+            <button type="button" data-listen-to="library"><svg class="ls-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8M5 6h14M3 10h18v11H3z"/></svg><span><strong>Library</strong><small>Your collection</small></span></button>
+            <button type="button" data-listen-to="audiobooks" hidden><svg class="ls-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4q5-2 9 1 4-3 9-1v16q-5-2-9 1-4-3-9-1zM12 5v16"/></svg><span><strong>Audiobooks</strong><small>Browse books</small></span></button>
+        </div>
+        <section class="ls-intro" aria-labelledby="listen-heading">
+          <h2 id="listen-heading" tabindex="-1"><svg class="ls-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-3v12M9 9l11-3M9 18a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0m11-3a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0"/></svg><span>Bring Your Music</span></h2>
+          <p id="listen-help"></p>
+          <div class="ls-actions">
+            <button type="button" id="listen-add">Add Files</button>
+            <button type="button" data-listen-to="sources">Music Sources</button>
+            <button type="button" data-listen-to="radio">Browse Radio</button>
+          </div>
+          <input type="file" id="listen-files" accept=".mp3,.m4a,.wav,.flac,.ogg,.opus,.m4b" multiple hidden>
+          <p id="listen-notice" role="status"></p>
+        </section>
+        <section class="ls-shelf" hidden><h2 id="listen-list-title"></h2><div id="listen-items"></div></section>
+        <section id="listen-player" hidden aria-label="Now Playing">
+          <div class="ls-track-info"><svg class="ls-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l11-3v12M9 9l11-3M9 18a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0m11-3a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0"/></svg><strong id="listen-name" dir="auto"></strong>
+            <button type="button" id="listen-prev" aria-label="Previous track"><svg class="ls-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L9 12l10 7zM5 5v14"/></svg></button>
+            <button type="button" id="listen-next" aria-label="Next track"><svg class="ls-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l10 7-10 7zM19 5v14"/></svg></button>
+            <button type="button" id="listen-stop" aria-label="Close audio player"><svg class="ls-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
+          </div>
+          <audio controls preload="metadata" aria-label="Audio playback"></audio>
         </section>
       </section>
       <section class="view" id="view-search" hidden aria-labelledby="search-title">
@@ -160,6 +198,6 @@
     <div class="pair-actions"><button type="button" class="primary" id="play-paired-title">Play</button><button type="button" class="secondary" id="manage-paired-title">Manage Test Access</button></div>
   </dialog>
   <noscript><p class="noscript">Turn on JavaScript to try Cedar Web playback.</p></noscript>
-  <script type="module" src="./app.js?v=6"></script>
+  <script type="module" src="./app.js?v=7"></script>
 </body>
 </html>
