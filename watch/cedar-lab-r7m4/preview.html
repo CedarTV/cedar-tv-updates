@@ -2,27 +2,31 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="cedar-tailnet-ties" content="">
+  <meta name="cedar-tailnet-tie-catalogs" content="">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https:; media-src 'self' blob: https:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https:; connect-src 'self' https:; media-src 'self' blob: https:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="description" content="An unlisted Cedar web player prototype with licensed sample playback.">
   <link rel="icon" href="./art/icon.webp">
-  <link rel="stylesheet" href="./desktop.css?v=5">
+  <link rel="stylesheet" href="./desktop.css?v=34">
   <link rel="stylesheet" href="./detail.css?v=5">
   <link rel="stylesheet" href="./mobile.css?v=5">
-  <link rel="stylesheet" href="./settings.css?v=5">
-  <link rel="stylesheet" href="./home-setup.css">
-  <link rel="stylesheet" href="./title-details.css?v=5">
-  <link rel="stylesheet" href="./live-guide.css?v=5">
+  <link rel="stylesheet" href="./settings.css?v=18">
+  <link rel="stylesheet" href="./caption-appearance.css?v=4">
+  <link rel="stylesheet" href="./home-setup.css?v=17">
+  <link rel="stylesheet" href="./title-details.css?v=6">
+  <link rel="stylesheet" href="./live-guide.css?v=8">
+  <link rel="stylesheet" href="./local-history.css?v=8">
   <link rel="stylesheet" href="./controls.css?v=2">
   <link rel="stylesheet" href="./library-ui.css">
   <link rel="stylesheet" href="./apple-theme.css?v=5">
-  <link rel="stylesheet" href="./pairing.css?v=6">
+  <link rel="stylesheet" href="./pairing.css?v=7">
+  <link rel="stylesheet" href="./player-surface.css?v=2">
   <title>Cedar · Web Preview</title>
-  <link rel="stylesheet" href="./listen.css?v=1">
-  <link rel="stylesheet" href="./browser-tie.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -61,7 +65,18 @@
       </div>
       <section class="view" id="view-home" aria-label="Home">
         <div class="hero" id="spotlight">
-          <div class="hero-art"><img src="./art/hero.webp" alt="" fetchpriority="high" width="1280" height="720"></div>
+          <div class="hero-art">
+            <img src="./art/hero.webp" alt="" fetchpriority="high" width="1280" height="720">
+            <svg class="pair-illustration" viewBox="0 0 300 204" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">
+              <rect x="36" y="13" width="258" height="158" rx="18" fill="#0f282b" fill-opacity=".6"/>
+              <path d="M36 45h258" opacity=".5"/>
+              <path d="M53 29h1m10 0h1m10 0h1" stroke-linecap="round" stroke-width="6"/>
+              <path d="M149 86a4 4 0 0 1 6-3l33 21a4 4 0 0 1 0 7l-33 21a4 4 0 0 1-6-3Z" fill="currentColor"/>
+              <rect x="6" y="57" width="73" height="141" rx="14" fill="#193b3d"/>
+              <path d="M35 68h15M31 187h23" stroke-linecap="round"/>
+              <path d="m29 128 9 9 18-21" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+            </svg>
+          </div>
           <div class="hero-content">
             <p class="eyebrow">Cedar Spotlight</p>
             <h1>Big Buck Bunny</h1>
@@ -85,25 +100,11 @@
       </section>
       <section class="view" id="view-live" hidden aria-labelledby="live-title"></section>
       <section class="view" id="view-library" hidden aria-labelledby="library-title">
-        <details class="bt-panel" id="browser-tie">
-          <summary>Tobacco Ties</summary>
-          <p class="bt-note">Connect a configured manifest. Cedar opens compatible streams directly in this browser, with no relay or conversion. The link is kept only in this tab.</p>
-          <form class="bt-setup"><label>Manifest link<input type="password" id="bt-address" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="HTTPS manifest.json URL" required></label><button class="secondary">Connect</button></form>
-          <button type="button" class="secondary bt-remove" hidden>Remove Tie</button>
-          <div class="bt-content" hidden>
-            <form class="bt-catalog-form"><label>Catalog<select id="bt-catalog"></select></label><label>Search catalog<input id="bt-search" type="search" maxlength="80"></label><button class="secondary">Browse</button></form>
-            <form class="bt-id-form"><label>IMDb or Tie title ID<input id="bt-id" autocomplete="off" maxlength="160" placeholder="tt0944947" required></label><label>Type<select id="bt-type"><option value="movie">Movie</option><option value="series">TV episode</option></select></label><span class="bt-episode-fields" hidden><label>Season<input id="bt-season" type="number" min="0" max="999" value="1"></label><label>Episode<input id="bt-episode" type="number" min="1" max="999" value="1"></label></span><button class="secondary">Find Sources</button></form>
-            <ul class="bt-results" aria-label="Catalog results"></ul>
-            <ul class="bt-sources" aria-label="Playback sources"></ul>
-            <button type="button" class="secondary bt-refresh" hidden>Refresh Sources</button>
-          </div>
-          <p class="bt-status" role="status"></p>
-        </details>
-        <div class="empty-state page-intro"><p class="eyebrow">Guest profile</p><h1 id="library-title">Library</h1><p>Save the demo to My List or play a video from this device. This preview doesn’t read a household’s sources or history.</p></div>
+        <div class="empty-state page-intro"><p class="eyebrow">Guest profile</p><h1 id="library-title">Library</h1><p>Your saved titles and files on this device. Set up sources in Media Servers.</p></div>
         <section class="shelf" id="paired-demo-shelf" aria-labelledby="paired-demo-title" hidden>
           <h2 id="paired-demo-title">Shared With This Browser</h2>
           <div class="rail" data-cards="paired-demo"></div>
-          <div class="resume-options"><button type="button" class="secondary" data-pair>Manage Test Access</button></div>
+          <div class="resume-options"><button type="button" class="secondary" data-pair>Manage Access</button></div>
         </section>
         <p id="paired-demo-status" role="status" aria-live="polite" class="visually-hidden"></p>
         <section class="shelf" id="my-list" aria-labelledby="my-list-title">
@@ -153,21 +154,17 @@
         </section>
       </section>
       <section class="view" id="view-search" hidden aria-labelledby="search-title">
-        <div class="empty-state page-intro"><p class="eyebrow">Browse Cedar</p><h1 id="search-title">Search</h1><label class="search-label" for="query">Search this preview</label><input class="search" id="query" type="search" autocomplete="off" placeholder="Search the demo and its chapters"></div>
+        <div class="empty-state page-intro"><p class="eyebrow">Browse Cedar</p><h1 id="search-title">Search</h1><label class="search-label" for="query">Search this preview</label><input class="search" id="query" type="search" enterkeyhint="search" autocomplete="off" placeholder="Search the demo and its chapters"></div>
         <section class="shelf"><h2 id="search-results-title">Browse the demo</h2><p id="search-summary" role="status" class="search-summary"></p><div class="rail" data-cards="search"></div></section>
       </section>
       <section class="view" id="view-settings" hidden aria-labelledby="settings-title">
         <h1 id="settings-title" class="visually-hidden" tabindex="-1">Settings</h1>
+        <img id="settings-backdrop" alt="" aria-hidden="true" hidden>
         <div id="settings-panel"></div>
       </section>
-      <div class="fine-print">Preview link · No sign-in or private sources. <a href="https://peach.blender.org/about/" rel="noreferrer">Big Buck Bunny</a> © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noreferrer">CC BY 3.0</a>. Still frames cropped for Cedar.</div>
+      <div class="fine-print">Cedar Web · Playback runs in your browser. <a href="https://peach.blender.org/about/" rel="noreferrer">Big Buck Bunny</a> © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noreferrer">CC BY 3.0</a>. Still frames cropped for Cedar.</div>
     </main>
   </div>
-  <dialog class="dialog player-dialog" id="bt-player" aria-labelledby="bt-player-title">
-    <div class="dialog-top"><h2 id="bt-player-title">Tobacco Tie</h2><button type="button" class="icon-button close-button" data-bt-close aria-label="Close Tobacco Tie player">✕</button></div>
-    <video controls playsinline preload="none" crossorigin="anonymous" aria-label="Tobacco Tie playback"></video>
-    <p class="bt-video-status" role="status"></p>
-  </dialog>
   <dialog class="dialog player-dialog" id="watch-dialog" aria-labelledby="watch-title">
     <div class="dialog-top"><div><p class="eyebrow">Cedar Player</p><h2 id="watch-title">Big Buck Bunny</h2></div><button type="button" class="icon-button close-button" data-close aria-label="Close player">✕</button></div>
     <div class="player"><video id="video" controls playsinline preload="none" poster="./art/hero.webp" aria-label="Big Buck Bunny video player"></video></div>
@@ -191,7 +188,7 @@
       </div>
       <p id="player-status" class="status" role="status" aria-live="polite"></p>
       <div id="paired-player-actions" class="resume-options" hidden>
-        <button type="button" class="secondary" id="revoke-test-playback">Revoke Test Access</button>
+        <button type="button" class="secondary" id="disconnect-playback">Disconnect Browser</button>
       </div>
       <details id="chapters-disclosure">
         <summary>Chapters</summary>
@@ -207,17 +204,33 @@
     <div id="home-setup-panel"></div>
   </dialog>
   <dialog class="dialog info-dialog pair-dialog" id="pair-dialog" aria-labelledby="pair-title">
-    <div class="dialog-top"><div><p class="eyebrow">Cedar Home · Test only</p><h2 id="pair-title">Browser Playback Review</h2></div><button type="button" class="icon-button close-button" data-close aria-label="Close pairing">✕</button></div>
+    <div class="dialog-top"><div><p class="eyebrow">Cedar Home</p><h2 id="pair-title" aria-live="polite">Pair This Browser</h2></div><button type="button" class="icon-button close-button" data-close aria-label="Close pairing">✕</button></div>
     <div id="pair-content"></div>
   </dialog>
-  <dialog class="dialog info-dialog pair-dialog" id="paired-title-dialog" aria-labelledby="shared-title">
-    <div class="dialog-top"><div><p class="eyebrow">Approved test title</p><h2 id="shared-title">Cedar Test Film</h2></div><button type="button" class="icon-button close-button" data-close aria-label="Close details">✕</button></div>
-    <img src="./art/paired-fixture.webp?v=6" class="pair-art" alt="" width="480" height="270" loading="lazy">
-    <p class="pair-copy">Generated footage · 12 seconds</p>
-    <p class="pair-notice">This title is available only in the preview's test Library while test access is active.</p>
-    <div class="pair-actions"><button type="button" class="primary" id="play-paired-title">Play</button><button type="button" class="secondary" id="manage-paired-title">Manage Test Access</button></div>
+  <dialog class="dialog title-details" id="paired-title-dialog" aria-labelledby="shared-title">
+    <div class="td-backdrop"><img hidden alt=""></div>
+    <div class="td-bar">
+      <button type="button" class="icon-button td-round" data-close aria-label="Close details">‹</button>
+      <strong>Shared With This Browser</strong>
+    </div>
+    <div class="td-hero">
+      <img hidden alt="">
+      <div class="td-copy">
+        <h2 id="shared-title"></h2>
+        <p class="meta" id="shared-meta"></p>
+      </div>
+    </div>
+    <div class="td-actions">
+      <button type="button" class="primary td-play" id="play-paired-title">Play</button>
+      <button type="button" class="secondary" id="restart-shared-title" hidden>Start Over</button>
+      <button type="button" class="secondary" id="save-shared-title" aria-pressed="false">+ My List</button>
+    </div>
+    <div class="td-about">
+      <p class="td-synopsis" id="shared-overview"></p>
+      <button type="button" class="secondary" id="manage-paired-title">Manage Access</button>
+    </div>
   </dialog>
   <noscript><p class="noscript">Turn on JavaScript to try Cedar Web playback.</p></noscript>
-  <script type="module" src="./app.js?v=8"></script>
+  <script type="module" src="./app.js?v=9"></script>
 </body>
 </html>

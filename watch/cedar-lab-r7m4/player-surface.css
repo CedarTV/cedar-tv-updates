@@ -1,0 +1,247 @@
+/* Private chrome only. Without this stylesheet the video keeps native controls. */
+#watch-dialog { --cedar-player-surface:1 }
+#watch-dialog.cs-mounted[open] {
+  --fg:#fff; --muted:#d2d3d7; --accent:#8cc6ff; --glass:rgb(255 255 255 / 12%);
+  color-scheme:dark; color:var(--fg); background:#000; display:block;
+  position:fixed; inset:0; margin:0; padding:0; border:0; border-radius:0;
+  width:100%; height:100%; height:100dvh; max-width:none; max-height:none;
+  overflow:hidden; touch-action:manipulation; overscroll-behavior:none;
+}
+#watch-dialog.cs-mounted::backdrop { background:#000; backdrop-filter:none; -webkit-backdrop-filter:none }
+.cs-shell {
+  --edge:clamp(28px,4vw,72px);
+  --left:max(var(--edge),calc(env(safe-area-inset-left,0px) + 10px));
+  --right:max(var(--edge),calc(env(safe-area-inset-right,0px) + 10px));
+  --top:max(20px,calc(env(safe-area-inset-top,0px) + 8px));
+  --bottom:max(20px,calc(env(safe-area-inset-bottom,0px) + 8px));
+  --chrome:rgb(25 25 29 / 64%);
+  position:absolute; inset:0; isolation:isolate; overflow:hidden;
+  width:100%; height:100%; background:#000;
+  -webkit-user-select:none; user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+#watch-dialog.cs-mounted .player {
+  position:absolute; inset:0; width:100%; height:100%; max-height:none;
+  display:block; margin:0; padding:0; border-radius:0; background:#000;
+}
+#watch-dialog.cs-mounted .cs-shell .player #video:not(:fullscreen) {
+  width:100%; height:100%; max-height:none; max-width:none; aspect-ratio:auto;
+  object-fit:contain; background:#000;
+}
+#watch-dialog.cs-mounted .cs-shell.cs-fill .player #video:not(:fullscreen) { object-fit:cover }
+.cs-shell::after {
+  content:''; pointer-events:none; position:absolute; inset:0; z-index:1;
+  background:linear-gradient(to bottom, rgb(0 0 0 / 48%), rgb(0 0 0 / 8%) 23%,rgb(0 0 0 / 8%) 54%,rgb(0 0 0 / 76%));
+}
+.cs-top,.cs-bottom,.cs-shell .skip-pair,.cs-shell::after {
+  transition:opacity .17s ease-out;
+}
+.cs-top {
+  display:flex; position:absolute; align-items:center; z-index:3;
+  gap:10px; top:var(--top); left:var(--left); right:var(--right); pointer-events:none;
+}
+#watch-dialog.cs-mounted .playback-tools {
+  position:absolute; inset:0; padding:0; margin:0; max-height:none;
+  z-index:3; overflow:visible; pointer-events:none;
+}
+#watch-dialog.cs-mounted :is(.cs-top > *, .playback-actions, .cs-panel, .cs-slider) { pointer-events:auto }
+.cs-sound,.cs-shell .playback-actions,.cs-shell .cs-panel,
+.cs-shell .cs-button:not(#surface-mute),.cs-shell [data-skip] {
+  background:var(--chrome); border-radius:100px;
+  box-shadow:inset 0 0 0 1px rgb(255 255 255 / 21%), 0 4px 20px rgb(0 0 0 / 18%);
+  -webkit-backdrop-filter:blur(20px) saturate(1.35); backdrop-filter:blur(20px) saturate(1.35);
+}
+#watch-dialog.cs-mounted .cs-button,
+#watch-dialog.cs-mounted .playback-actions button,
+#watch-dialog.cs-mounted [data-skip] {
+  display:grid; place-items:center; position:relative; flex:0 0 auto;
+  height:48px; width:48px; min-width:0; padding:0; margin:0; border:0;
+  color:#fff; border-radius:50%; font-family:inherit; touch-action:manipulation;
+}
+#watch-dialog.cs-mounted :is(button,input,select):focus-visible {
+  outline:3px solid #98d0ff; outline-offset:3px;
+}
+#watch-dialog.cs-mounted :is(button,select):disabled { opacity:.42 }
+#watch-dialog.cs-mounted button svg {
+  display:block; width:23px; height:23px; overflow:visible; pointer-events:none;
+}
+.cs-sound { display:flex; align-items:center; padding-inline-end:16px; margin-inline-start:auto }
+#watch-dialog #surface-mute { box-shadow:none; background:none; backdrop-filter:none; -webkit-backdrop-filter:none }
+#watch-dialog #surface-volume { width:100px; margin:0; --track:4px; --thumb:13px }
+#watch-dialog.cs-mounted .skip-pair {
+  position:absolute; z-index:2; display:flex; justify-content:center; align-items:center;
+  gap:12px; flex-wrap:nowrap; width:max-content; right:var(--right);
+  bottom:calc(var(--bottom) + 62px);
+}
+#watch-dialog.cs-mounted #surface-toggle { width:60px; height:60px }
+#watch-dialog.cs-mounted #surface-toggle svg { width:26px; height:26px }
+#watch-dialog.cs-mounted [data-skip] { height:50px; width:50px }
+#watch-dialog.cs-mounted [data-skip] svg { width:26px; height:26px }
+#watch-dialog.cs-mounted [data-skip]:not([data-skip^='-']) svg { transform:scaleX(-1) }
+#watch-dialog.cs-mounted [data-skip] span {
+  position:absolute; top:55%; left:50%; transform:translate(-50%,-50%);
+  font-size:10px; font-weight:740; letter-spacing:-.03em; line-height:1;
+}
+.cs-bottom { position:absolute; left:var(--left); right:var(--right); bottom:var(--bottom) }
+.cs-identity {
+  display:flex; gap:16px; align-items:center; min-height:60px; margin-right:230px;
+}
+#watch-dialog.cs-mounted #watch-title {
+  min-width:0; margin:0; padding:0; color:white; line-height:1.12;
+  font-size:clamp(1.25rem,2vw,2rem); font-weight:700; letter-spacing:-.025em;
+  text-shadow:0 1px 8px #0009; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;
+}
+#watch-dialog.cs-mounted #watch-title:focus { outline:none }
+#watch-dialog.cs-mounted .playback-actions {
+  display:flex; padding:4px; gap:0; flex-wrap:nowrap; align-items:center;
+  flex:0 0 auto; width:fit-content; margin-inline-start:auto;
+}
+#watch-dialog.cs-mounted .playback-actions :is(button,#toggle-track-controls,#toggle-playback-stats) {
+  height:44px; min-height:44px; width:44px; min-width:44px;
+  padding:0; background:transparent; color:white; flex:0 0 auto;
+  box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none;
+}
+#watch-dialog.cs-mounted .playback-actions button[aria-expanded=true] {
+  background:white; color:#141414;
+}
+#watch-dialog.cs-mounted #surface-options { order:5 }
+#watch-dialog.cs-mounted #toggle-track-controls { order:-1 }
+#watch-dialog.cs-mounted .rate-control {
+  width:auto; display:grid; place-items:center; font-size:0; gap:0;
+}
+#watch-dialog.cs-mounted #playback-speed {
+  display:block; color:white; appearance:none; -webkit-appearance:none;
+  text-align:center; text-align-last:center; width:56px; height:44px;
+  padding:0; min-width:0; font-size:1rem; line-height:1; cursor:pointer;
+  background:none; border:0; font-weight:640; border-radius:32px;
+}
+#watch-dialog.cs-mounted #playback-speed option { color:white; background:#25252a }
+.cs-timeline {
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+  text-shadow:0 1px 5px #000; font-size:.875rem; line-height:1.15;
+  color:#f2f2f5; font-weight:560; font-variant-numeric:tabular-nums;
+}
+.cs-line { grid-column:1/-1; display:flex; align-items:center }
+.cs-elapsed,.cs-finish,.cs-remaining { margin-top:-4px; pointer-events:none; min-height:1.15em }
+.cs-remaining { justify-self:end }
+.cs-resume {
+  box-sizing:border-box; width:min(340px,calc(100vw - 32px)); padding:20px; text-align:center;
+  color:#f2f2f5; background:#25252a; border:0; border-radius:20px;
+}
+.cs-resume::backdrop { background:#000a }
+.cs-resume h2 { margin:0; font-size:1.125rem }
+.cs-resume p { margin:8px 0 16px }
+.cs-resume button {
+  display:block; width:100%; min-height:44px; margin-top:8px; font:inherit; font-weight:600;
+  color:inherit; background:#ffffff1f; border:0; border-radius:12px; cursor:pointer;
+}
+#watch-dialog .cs-slider {
+  --track:6px; --thumb:16px;
+  --bar:linear-gradient(to right,#fff var(--cs-pct,0%),#ffffff55 var(--cs-pct,0%));
+  display:block; appearance:none; -webkit-appearance:none; cursor:pointer;
+  height:44px; width:100%; margin:0; padding:0; border:0; border-radius:12px;
+  background:none; color:#fff; touch-action:pan-y;
+}
+.cs-slider::-webkit-slider-runnable-track { height:var(--track); background:var(--bar); border-radius:20px }
+.cs-slider::-moz-range-track { height:var(--track); background:var(--bar); border-radius:20px }
+.cs-slider::-webkit-slider-thumb {
+  appearance:none; -webkit-appearance:none;
+  margin-top:calc((var(--track) - var(--thumb)) / 2);
+  width:var(--thumb); height:var(--thumb); background:white; border-radius:50%; box-shadow:0 2px 6px #0005;
+}
+.cs-slider::-moz-range-thumb {
+  width:var(--thumb); height:var(--thumb); background:white; border:0; border-radius:50%;
+}
+.cs-slider:disabled { opacity:.3; cursor:default }
+#watch-dialog.cs-mounted .playback-tools .cs-panel {
+  position:absolute; margin:0; width:min(414px,calc(100% - var(--left) - var(--right)));
+  right:var(--right); bottom:calc(var(--bottom) + 134px);
+  max-height:calc(100% - var(--top) - var(--bottom) - 194px);
+  overflow:auto; overscroll-behavior:contain; border-radius:24px;
+  background:rgb(24 24 27 / 92%); color:white; text-align:start;
+  padding:0 18px 14px; z-index:5; font-size:.9rem;
+}
+.cs-panel-header {
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:1.02rem; gap:8px; min-height:52px; margin:0 0 4px;
+}
+.cs-panel-header button { min-height:44px; min-width:44px; color:var(--accent); font-weight:600 }
+#watch-dialog.cs-mounted #paired-player-actions { margin:4px 0 0; padding:0 }
+#watch-dialog.cs-mounted .cs-menu-row,#watch-dialog.cs-mounted #disconnect-playback {
+  width:100%; text-align:start; min-height:48px; text-align:left;
+  background:var(--glass); color:#fff; border:0; border-radius:14px;
+  padding:12px 14px; justify-content:flex-start; font-size:.95rem; font-weight:510;
+}
+#watch-dialog.cs-mounted #disconnect-playback { color:#ffaaa8; margin-top:4px }
+#watch-dialog.cs-mounted :is(.cs-note,#player-status) {
+  position:absolute; max-width:calc(100% - var(--left) - var(--right)); width:max-content;
+  top:calc(var(--top) + 60px); left:50%; transform:translateX(-50%); z-index:4;
+  margin:0; padding:10px 16px; text-align:center; font-size:.96rem;
+  background:#111d; color:white; border-radius:16px; pointer-events:none; overflow-wrap:anywhere;
+}
+#watch-dialog.cs-mounted .cs-note:empty { display:none }
+#watch-dialog.cs-mounted #player-status.cs-quiet { width:1px; height:1px; clip-path:inset(50%); overflow:hidden; padding:0 }
+.cs-shell.cs-idle { cursor:none }
+.cs-shell.cs-idle :is(.cs-top,.skip-pair,.cs-bottom),.cs-shell.cs-idle::after {
+  opacity:0; pointer-events:none;
+}
+#watch-dialog.cs-mounted .cs-shell.cs-idle :is(.cs-top,.skip-pair,.cs-bottom) * { pointer-events:none }
+@media (hover:hover) {
+  #watch-dialog.cs-mounted .cs-shell button:hover,
+  #watch-dialog.cs-mounted .cs-shell #playback-speed:hover { background-color:rgb(96 96 100 / 72%) }
+}
+@media(max-width:800px),(pointer:coarse) {
+  .cs-shell {
+    --edge:clamp(18px,7.5vw,104px);
+    --top:max(14px,calc(env(safe-area-inset-top,0px) + 8px));
+    --bottom:max(10px,calc(env(safe-area-inset-bottom,0px) + 4px));
+  }
+  #watch-dialog.cs-mounted .skip-pair {
+    top:50%; left:50%; bottom:auto; right:auto; transform:translate(-50%,-50%); gap:clamp(16px,6vw,28px);
+  }
+  #watch-dialog.cs-mounted #surface-toggle { width:84px; height:84px }
+  #watch-dialog.cs-mounted #surface-toggle svg { width:35px; height:35px }
+  #watch-dialog.cs-mounted [data-skip] { height:60px; width:60px }
+  #watch-dialog.cs-mounted [data-skip] svg { width:30px; height:30px }
+  #watch-dialog.cs-mounted [data-skip] span { font-size:11px }
+  .cs-identity { margin-right:0; gap:10px; min-height:52px }
+  #watch-dialog .cs-sound { padding:0 }
+  #watch-dialog #surface-volume { display:none }
+  .cs-shell .cs-top { gap:8px }
+  .cs-shell .cs-timeline { font-size:.8125rem }
+}
+@media(max-width:560px) {
+  .cs-identity { flex-direction:column; align-items:flex-start; gap:12px }
+  #watch-dialog.cs-mounted #watch-title {
+    max-width:100%; font-size:1.45rem; white-space:normal;
+    display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+  }
+  #watch-dialog.cs-mounted .cs-identity .playback-actions { margin-inline-start:0 }
+  #watch-dialog.cs-mounted .playback-tools .cs-panel {
+    width:auto; left:var(--left); bottom:calc(var(--bottom) + 188px);
+    max-height:calc(100% - var(--top) - var(--bottom) - 250px);
+  }
+}
+@media(max-height:490px) {
+  .cs-shell { --top:max(8px,env(safe-area-inset-top)); --bottom:max(6px,calc(env(safe-area-inset-bottom,0px) + 3px)) }
+  #watch-dialog.cs-mounted .playback-tools .cs-panel {
+    inset:auto var(--right) calc(var(--bottom) + 6px) auto;
+    max-height:calc(100% - var(--top) - var(--bottom) - 12px);
+  }
+  #watch-dialog.cs-mounted .cs-shell:has(.cs-panel:not([hidden])) :is(.skip-pair,.cs-top,.cs-bottom) {
+    visibility:hidden;
+  }
+  #watch-dialog.cs-mounted .cs-timeline { margin-top:-4px }
+  #watch-dialog.cs-mounted .cs-slider { height:36px; min-height:36px }
+  .cs-shell .cs-identity { min-height:44px }
+}
+@media(max-height:360px) {
+  #watch-dialog.cs-mounted #surface-toggle { width:62px; height:62px }
+  #watch-dialog.cs-mounted [data-skip] { height:50px; width:50px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .cs-top,.cs-bottom,.cs-shell .skip-pair,.cs-shell::after { transition:none }
+}
+@media(forced-colors:active) {
+  #watch-dialog.cs-mounted .cs-slider { appearance:auto }
+}

@@ -237,7 +237,7 @@ dialog.dialog.title-details {
   }
   .td-backdrop img { transform: scale(1.42); filter: blur(64px) brightness(.50); }
   .td-bar { padding-inline: calc(var(--td-edge) + 6px); pointer-events: none; }
-  .td-bar strong.td-bar-title, .td-bar:has(.td-compact[hidden])::before { display: none; }
+  .td-bar strong.td-bar-title, .td-bar:not([data-occluding]):has(.td-compact[hidden])::before { display: none; }
   .td-bar :is(.td-back,.td-options,.td-compact) { pointer-events: auto; }
   .title-details .td-bar .td-round { width: 44px; height: 44px; min-height: 44px; background-color: #14171c55; }
   .td-hero {

@@ -257,3 +257,173 @@
 @media (forced-colors: active) {
   .cg-slot[aria-pressed=true] { outline: 3px solid Highlight; outline-offset: -4px; }
 }
+
+/* A server-selected lineup reuses the Standard/Minimal geometry. No public
+   sample badges, fabricated network wordmarks or unverified image origins. */
+.cg-empty {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 12px;
+  padding: calc(24px + var(--safe-top,0px)) calc(20px + var(--side,0px));
+}
+.cg-empty h1 { font-size: 1.6rem; letter-spacing: -.03em; }
+.cg-empty p, .cg-tune-error { color: var(--muted); }
+.cg-empty .cg-retry {
+  min-height: 44px; border-radius: 24px; padding-inline: 20px;
+  background: var(--fg); color: var(--background); font-weight: 600;
+}
+.cg-scoped .cg-rail { min-width: 0; }
+.cg-scoped .cg-logo {
+  min-width: 0; overflow: hidden;
+  background: light-dark(hsl(var(--station-hue) 40.59% 69.7%),hsl(var(--station-hue) 26.58% 26.86%));
+}
+.cg-scoped .cg-logo:has(.cg-logo-image) { background: light-dark(#c7c7c7,#2e2e2e); }
+.cg-scoped .cg-rail:has(.cg-logo:not(:disabled)) .cg-name { cursor: pointer; }
+.cg-scoped.cg-minimal .cg-rail { gap: 5px; }
+.cg-scoped.cg-minimal .cg-logo { flex-basis: 42px; height: 38px; }
+.cg-scoped .cg-slot { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr); }
+.cg-scoped .cg-slot .cg-content { justify-self: start; grid-area: 1/1; }
+.cg-scoped .cg-slot .cg-remaining {
+  position: sticky; grid-area: 1/1; align-self: end; justify-self: end;
+  padding-bottom: 3px; right: 9px; bottom: auto;
+  font-variant-numeric: tabular-nums; text-overflow: ellipsis;
+}
+.cg-scoped .cg-meta { font-variant-numeric: tabular-nums; }
+.cg-scoped .cg-content, .cg-scoped .cg-gap span { max-width: min(100%, calc(100cqw - var(--cg-width) - 18px)); }
+.cg-scoped .cg-slot { container: slot / inline-size; }
+.cg-scoped .cg-slot .cg-content { max-width: min(100%, calc(var(--cg-pane-width,100vw) - var(--cg-width) - 18px)); }
+@container slot (max-width: 168px) { .cg-scoped .cg-remaining { display: none; } }
+@container slot (max-width: 26px) { .cg-scoped .cg-content { visibility: hidden; } }
+.cg-scoped .cg-logo-image {
+  position: absolute; inset: 17% 12%;
+  width: 76%; height: 66%; object-fit: contain;
+}
+.cg-scoped .cg-logo-name {
+  font-size: 1.06rem; font-weight: 700; line-height: 1;
+  color: var(--fg); white-space: nowrap; text-align: center;
+}
+.cg-scoped.cg-minimal .cg-logo-name { font-size: .75rem; }
+.cg-scoped .cg-tune-error:not(:empty) { margin-top: 12px; font-size: .84rem; }
+.cg-scoped .cg-disclaimer:empty { display: none; }
+.cg-scoped .cg-category, .cg-scoped .cg-preview { overflow-wrap: anywhere; }
+.cg-scoped .cg-category { min-height: 38px; }
+.cg-scoped .cg-menu small:not(:empty) { font-size: .7rem; }
+.cg-scoped .cg-scopes button, .cg-scoped .cg-reset { min-height: 36px; }
+.cg-scoped .cg-remaining { pointer-events: none; }
+.cg-scoped .cg-slot:active:not(:disabled), .cg-scoped .cg-logo:active:not(:disabled) { filter: brightness(.92); }
+@media (max-width:800px), (max-width:960px) and (max-height:500px) and (pointer:coarse) {
+  .cg-scoped .cg-slot.cg-quiet-feed { --fill: light-dark(#e8e8e8,#292929); color: var(--cg-soft); }
+  .cg-scoped.cg-minimal .cg-logo { flex-basis: min(42px,10vw); }
+  .cg-scoped.cg-minimal .cg-logo-name { font-size: clamp(.61rem,2.9vw,.75rem); }
+  .cg-scoped .cg-scopes button, .cg-scoped .cg-reset { min-height: 42px; }
+  .cg-scoped .cg-scopes { padding-block: 0 5px; }
+}
+
+/* iPhone guide. The scoped timeline still owns scroll and programme duration.
+   Keep read-only access explicit without pushing the navigation below a banner.
+   Unlike a fixed overlay, this footer cannot obscure the final channel. */
+@media (max-width:800px), (max-width:960px) and (max-height:500px) and (pointer:coarse) {
+  #view-live:not([hidden]):has(> .cg-authorization-note + #scoped-live-guide > .cg-scoped) {
+    display:flex;
+    flex-direction:column;
+    height:100dvh;
+    min-height:calc(254px + var(--safe-top,0px) + var(--bar-space,96px));
+    background:light-dark(#f2f2f7,#1c1c1e);
+  }
+  #view-live > .cg-authorization-note {
+    padding:calc(8px + var(--safe-top,0px)) calc(20px + var(--side,0px)) 0;
+    font-size:.75rem;
+    line-height:1.35;
+    text-align:center;
+    color:var(--muted);
+    text-wrap:balance;
+  }
+  #view-live > .cg-authorization-note:has(+ #scoped-live-guide > .cg-scoped) {
+    order:1;
+    flex:none;
+    padding-block:6px var(--bar-space,96px);
+  }
+  .cg-authorization-note + #scoped-live-guide:has(> .cg-scoped) {
+    min-height:0;
+    flex:1;
+  }
+  .cg-authorization-note + #scoped-live-guide > .cg-scoped { height:100%; }
+  .cg-authorization-note + #scoped-live-guide .cg-board {
+    padding-bottom:0;
+    scroll-padding-bottom:0;
+  }
+
+  /* Match the iOS navigation title, 44pt touch targets and 38pt search field. */
+  .cg-scoped {
+    --cg-bg:light-dark(#f2f2f7,#1c1c1e);
+    --cg-chrome:light-dark(rgb(250 250 252 / 84%),rgb(255 255 255 / 10%));
+    --cg-soft:light-dark(#626269,#b7b8c0);
+    --cg-fg:light-dark(#000,#fff);
+    color:var(--cg-fg);
+    font-variant-numeric:tabular-nums;
+  }
+  .cg-scoped .cg-heading { padding-inline:var(--cg-inset); }
+  .cg-scoped .cg-glass, .cg-scoped .cg-filters {
+    box-shadow:inset 0 0 0 1px var(--hairline),inset 0 1px 2px #ffffff45,0 3px 12px #00000007;
+  }
+  .cg-scoped :is(.cg-menu,.cg-sort) { color:var(--accent); }
+  .cg-scoped .cg-menu { min-height:44px; padding-block:3px; }
+  .cg-scoped .cg-menu > span { font-size:1.0625rem; }
+  .cg-scoped .cg-menu small:not(:empty) { font-size:.6875rem; }
+  .cg-scoped .cg-filters {
+    min-height:max(38px,2.375rem);
+    margin-block:10px;
+    gap:7px;
+  }
+  .cg-scoped .cg-filters .cg-query {
+    min-height:44px;
+    height:44px;
+    margin-block:-3px;
+    font-size:1rem;
+    font-weight:400;
+  }
+  .cg-scoped .cg-query::placeholder { color:var(--cg-fg); opacity:.44; }
+  .cg-scoped .cg-filters svg { width:16px; height:16px; stroke-width:2.4; }
+  .cg-scoped .cg-ruler { font-size:.9375rem; }
+  .cg-scoped .cg-ruler .cg-rail { font-weight:700; }
+  .cg-scoped .cg-pointer::before { left:-3.5px; width:7px; height:6px; }
+  .cg-scoped .cg-pointer { bottom:6px; }
+
+  /* Native GuideLayout: 124pt Standard; Minimal clamps to 104...160pt.
+     Round at the same boundary as Swift, with the existing clamp as fallback. */
+  @supports (width:round(nearest,33vw,1px)) {
+    .cg-scoped.cg-minimal { --cg-width:calc(clamp(104px,round(nearest,33vw,1px),160px) + var(--side,0px)); }
+  }
+  .cg-scoped.cg-minimal .cg-logo {
+    flex-basis:42px;
+    height:38px;
+    border-radius:12px;
+  }
+  .cg-scoped.cg-minimal .cg-name {
+    font-size:clamp(.675rem,3vw,.8125rem);
+    line-height:1.2;
+    font-weight:500;
+    overflow-wrap:anywhere;
+    text-wrap:balance;
+  }
+  .cg-scoped .cg-logo:disabled { opacity:1; }
+  .cg-scoped .cg-slot {
+    background:linear-gradient(to right,light-dark(rgb(0 0 0 / 7%),rgb(0 0 0 / 18%)) var(--elapsed,0%),transparent 0%) padding-box,var(--fill) padding-box;
+  }
+  /* Reserve a little tail space for pinned text as a long title slides under
+     the channel rail. Never shift programme boundaries or clock positions. */
+  .cg-scoped .cg-slot .cg-content {
+    max-width:min(max(0px,100% - 12px),calc(var(--cg-pane-width,100vw) - var(--cg-width) - 20px));
+  }
+  .cg-scoped .cg-title { font-size:.9375rem; font-weight:500; letter-spacing:normal; }
+  .cg-scoped .cg-meta, .cg-scoped .cg-remaining { font-size:.6875rem; }
+  .cg-scoped .cg-meta { gap:12px; }
+  .cg-scoped .cg-meta > :last-child { flex:none; }
+  .cg-scoped .cg-gap span { font-size:.6875rem; }
+  .cg-scoped .cg-gap span::before {
+    content:""; display:inline-block; width:.75em; height:.85em; margin-right:.4em; vertical-align:-.07em;
+    background:currentColor; clip-path:polygon(0 0,100% 0,100% 14%,88% 14%,88% 30%,60% 50%,88% 70%,88% 86%,100% 86%,100% 100%,0 100%,0 86%,12% 86%,12% 70%,40% 50%,12% 30%,12% 14%,0 14%);
+  }
+  :root[data-high-contrast=true] .cg-scoped .cg-query::placeholder { opacity:1; }
+}
