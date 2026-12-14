@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://test-streams.mux.dev https://de1.api.radio-browser.info https://nl1.api.radio-browser.info https://at1.api.radio-browser.info; media-src 'self' blob: https:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https:; media-src 'self' blob: https:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="description" content="An unlisted Cedar web player prototype with licensed sample playback.">
   <link rel="icon" href="./art/icon.webp">
   <link rel="stylesheet" href="./desktop.css?v=5">
@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="./pairing.css?v=6">
   <title>Cedar · Web Preview</title>
   <link rel="stylesheet" href="./listen.css?v=1">
+  <link rel="stylesheet" href="./browser-tie.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -84,6 +85,20 @@
       </section>
       <section class="view" id="view-live" hidden aria-labelledby="live-title"></section>
       <section class="view" id="view-library" hidden aria-labelledby="library-title">
+        <details class="bt-panel" id="browser-tie">
+          <summary>Tobacco Ties</summary>
+          <p class="bt-note">Connect a configured manifest. Cedar opens compatible streams directly in this browser, with no relay or conversion. The link is kept only in this tab.</p>
+          <form class="bt-setup"><label>Manifest link<input type="password" id="bt-address" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="HTTPS manifest.json URL" required></label><button class="secondary">Connect</button></form>
+          <button type="button" class="secondary bt-remove" hidden>Remove Tie</button>
+          <div class="bt-content" hidden>
+            <form class="bt-catalog-form"><label>Catalog<select id="bt-catalog"></select></label><label>Search catalog<input id="bt-search" type="search" maxlength="80"></label><button class="secondary">Browse</button></form>
+            <form class="bt-id-form"><label>IMDb or Tie title ID<input id="bt-id" autocomplete="off" maxlength="160" placeholder="tt0944947" required></label><label>Type<select id="bt-type"><option value="movie">Movie</option><option value="series">TV episode</option></select></label><span class="bt-episode-fields" hidden><label>Season<input id="bt-season" type="number" min="0" max="999" value="1"></label><label>Episode<input id="bt-episode" type="number" min="1" max="999" value="1"></label></span><button class="secondary">Find Sources</button></form>
+            <ul class="bt-results" aria-label="Catalog results"></ul>
+            <ul class="bt-sources" aria-label="Playback sources"></ul>
+            <button type="button" class="secondary bt-refresh" hidden>Refresh Sources</button>
+          </div>
+          <p class="bt-status" role="status"></p>
+        </details>
         <div class="empty-state page-intro"><p class="eyebrow">Guest profile</p><h1 id="library-title">Library</h1><p>Save the demo to My List or play a video from this device. This preview doesn’t read a household’s sources or history.</p></div>
         <section class="shelf" id="paired-demo-shelf" aria-labelledby="paired-demo-title" hidden>
           <h2 id="paired-demo-title">Shared With This Browser</h2>
@@ -148,6 +163,11 @@
       <div class="fine-print">Preview link · No sign-in or private sources. <a href="https://peach.blender.org/about/" rel="noreferrer">Big Buck Bunny</a> © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noreferrer">CC BY 3.0</a>. Still frames cropped for Cedar.</div>
     </main>
   </div>
+  <dialog class="dialog player-dialog" id="bt-player" aria-labelledby="bt-player-title">
+    <div class="dialog-top"><h2 id="bt-player-title">Tobacco Tie</h2><button type="button" class="icon-button close-button" data-bt-close aria-label="Close Tobacco Tie player">✕</button></div>
+    <video controls playsinline preload="none" crossorigin="anonymous" aria-label="Tobacco Tie playback"></video>
+    <p class="bt-video-status" role="status"></p>
+  </dialog>
   <dialog class="dialog player-dialog" id="watch-dialog" aria-labelledby="watch-title">
     <div class="dialog-top"><div><p class="eyebrow">Cedar Player</p><h2 id="watch-title">Big Buck Bunny</h2></div><button type="button" class="icon-button close-button" data-close aria-label="Close player">✕</button></div>
     <div class="player"><video id="video" controls playsinline preload="none" poster="./art/hero.webp" aria-label="Big Buck Bunny video player"></video></div>
@@ -198,6 +218,6 @@
     <div class="pair-actions"><button type="button" class="primary" id="play-paired-title">Play</button><button type="button" class="secondary" id="manage-paired-title">Manage Test Access</button></div>
   </dialog>
   <noscript><p class="noscript">Turn on JavaScript to try Cedar Web playback.</p></noscript>
-  <script type="module" src="./app.js?v=7"></script>
+  <script type="module" src="./app.js?v=8"></script>
 </body>
 </html>

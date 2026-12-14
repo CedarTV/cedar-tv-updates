@@ -1,3 +1,4 @@
+import {mountBrowserTie} from './browser-tie-panel.js?v=1';
 import {mountListen} from './listen.js?v=1';
 import { createPlayer, DEMO_URL, FIXTURE_URL } from './player.js?v=6';
 import { mountDemoPairing } from './pairing.js?v=6';
@@ -149,6 +150,7 @@ function filter() {
 filter();
 $('#query').addEventListener('input', filter);
 const listenPage=mountListen({stage,show,activePage:()=>activeView});
+mountBrowserTie($('#browser-tie'),{beforePlay:()=>listenPage.pause()});
 function show(name, focus = false) {
   if (!pages.has(name)) return;
   if (name === 'settings' && activeView !== 'settings') settingsReturn = activeView;
