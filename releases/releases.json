@@ -6,12 +6,12 @@
       "platform": "android-tv",
       "name": "New Cedar app for Android TV",
       "version": "1.0.0",
-      "build": "93",
-      "date": "2026-12-13",
+      "build": "95",
+      "date": "2026-12-19",
       "status": "preview",
-      "summary": "Early beta. Choose the Minimal guide with a larger preview. Connect Silo video libraries, use TV sign-in codes and check Trakt sync status.",
-      "notesURL": "https://cedartv.github.io/cedar-tv-updates/releases/android-tv/#version-1-0-0-build-93",
-      "downloadURL": "https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-93/Cedar-TV-1.0.0-build-93.apk"
+      "summary": "Early beta. Protect one-connection playlists, hear another channel's sound, report playback problems and show artwork behind logo cards.",
+      "notesURL": "https://cedartv.github.io/cedar-tv-updates/releases/android-tv/#version-1-0-0-build-95",
+      "downloadURL": "https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-95/Cedar-TV-1.0.0-build-95.apk"
     }
   ],
   "platforms": [

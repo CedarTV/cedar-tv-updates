@@ -6870,6 +6870,26 @@ This is the version 1.0.0 build 1 release candidate. It is not yet an App Store 
 
 ## Android TV, Google TV and Fire TV
 
+### 1.0.0 · build 95 · 2026-12-19
+
+December 19, 2026 · Early beta for Android TV and Google TV.
+
+#### Highlights
+
+- Single Connection Protection — Turn it on in a playlist's settings to keep a one-connection playlist from opening extra streams while you watch.
+- External Audio — Choose another live channel's sound from the Audio Track picker, then step Audio Sync until it lines up.
+- Playback problem reports — Playing Poorly or Freezing? now asks what you noticed and keeps your previous play for ten minutes so a report can include it.
+- Logo Card Artwork — Turn it on in Home Screen & Branches to show darkened backdrops behind Branch logos.
+
+#### Fixes
+
+- Bundled Branches — Rows that used to load empty now fill. FX leads with Drama Series instead of an empty On the Air row.
+
+#### Known issues
+
+- Google Drive — Google Drive is not available on Android TV in this build. You can still connect a Dropbox folder.
+- Cedar’s audio decoder doesn’t support DTS:X or DTS Express. Try another audio track if you hear no sound.
+
 ### 1.0.0 · build 93 · 2026-12-13
 
 December 13, 2026 · Early beta for Android TV and Google TV.
