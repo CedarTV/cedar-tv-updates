@@ -88,16 +88,24 @@
         </header>
         <div class="document-grid">
           <section>
+            <h2>État actuel</h2>
+            <p>Cedar n’a pas fini de tester ses versions actuelles avec les technologies d’assistance : cette page ne revendique donc encore aucune accessibilité vérifiée. Les notes ci-dessous décrivent ce qui est intégré à l’app. Ce ne sont pas des résultats de tests.</p>
+          </section>
+          <section>
             <h2>Lecteurs d’écran et focus</h2>
-            <p>Cedar fournit des libellés vocaux pour les commandes qui ne sont que des images et vise à garder l’ordre de navigation aligné sur l’interface visible. Apple TV utilise le moteur de focus du système, et les surfaces Mac conservent le focus clavier là où les commandes natives le fournissent.</p>
+            <p>Le code de Cedar comprend des libellés, valeurs et indications vocales, des en-têtes, des éléments groupés et des actions ajustables, et masque les images décoratives aux technologies d’assistance. Il utilise des commandes SwiftUI natives, et l’Apple TV utilise le moteur de focus du système.</p>
           </section>
           <section>
             <h2>Texte et contraste</h2>
-            <p>Cedar utilise les styles de texte d’Apple et les couleurs sémantiques là où la plateforme le permet. L’interface prend en charge les apparences claire et sombre du système. La validation des versions couvre le texte agrandi, le rognage, le contraste et le sens qui dépend de la couleur, sur les parcours courants.</p>
+            <p>Le texte principal s’adapte aux styles de texte du système. Certains petits libellés du guide et des notes ont une taille fixe et peuvent être tronqués aux tailles de texte d’accessibilité. Le contraste n’a pas été mesuré et nous n’avons pas confirmé que chaque état est indiqué autrement que par la couleur.</p>
           </section>
           <section>
-            <h2>Mouvement et interaction</h2>
-            <p>Cedar vérifie le réglage système Réduire les animations avant les effets de mouvement facultatifs et évite d’exiger un geste quand une commande visible peut accomplir la même tâche. La validation des versions candidates examine la taille des cibles et le focus à la télécommande, selon la plateforme.</p>
+            <h2>Mouvement</h2>
+            <p>Les principales transitions personnalisées tiennent compte du réglage système Réduire les animations.</p>
+          </section>
+          <section>
+            <h2>Sous-titres et audiodescriptions</h2>
+            <p>Cedar peut sélectionner les pistes de sous-titres et audio fournies par vos sources. Leur disponibilité et leur qualité dépendent de vos médias.</p>
           </section>
           <section>
             <h2>Informations d’accessibilité de l’App Store</h2>
@@ -105,12 +113,8 @@
           </section>
           <section>
             <h2>Signaler un obstacle d’accessibilité</h2>
-            <p>Indiquez la version de Cedar, la plateforme Apple, la technologie d’assistance et la tâche ou l’écran exact. N’incluez jamais de mot de passe, de jeton ni d’adresse de playlist d’un fournisseur.</p>
+            <p>Indiquez la version de Cedar, la plateforme Apple, la technologie d’assistance et la tâche ou l’écran concerné. Vous pouvez aussi écrire à <a href="mailto:Cedarapp@hotmail.com">Cedarapp@hotmail.com</a>. N’incluez jamais de mot de passe, de jeton ni d’adresse de liste d’un fournisseur.</p>
             <a class="inline-action" href="/cedar-tv-updates/fr/support/">Contacter l’assistance Cedar</a>
-          </section>
-          <section>
-            <h2>Validation des versions</h2>
-            <p>La liste de contrôle des versions couvre le premier lancement, la configuration des sources, la navigation dans l’Accueil et la bibliothèque, la recherche, les commandes de lecture, les Réglages, les informations de confidentialité et la gestion des appareils associés, avec les technologies d’assistance disponibles sur chaque plateforme. La validation n’est pas terminée tant que ces tâches ne sont pas réussies sur les versions finales.</p>
           </section>
         </div>
       </main>

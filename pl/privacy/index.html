@@ -83,74 +83,101 @@
       <main id="main" class="document-page">
         <p class="translation-notice">To tłumaczenie jest udostępnione dla wygody. W razie różnic z wersją angielską obowiązuje wersja angielska. <a href="/cedar-tv-updates/privacy/" hreflang="en" lang="en">Przeczytaj wersję angielską</a></p>
         <header class="document-header">
-          <p class="eyebrow">Obowiązuje od 9 listopada 2026</p>
+          <p class="eyebrow">Zaktualizowano 23 grudnia 2026</p>
           <h1>Polityka prywatności</h1>
-          <p>Cedar działa najpierw lokalnie. Cedar nie wymaga konta użytkownika prowadzonego przez dewelopera i nie prowadzi sieci reklamowej, analitycznego backendu ani usługi medialnej. Opcjonalna synchronizacja i funkcje połączonych usług są opisane poniżej.</p>
+          <p>Jak aplikacje Cedar obchodzą się z Twoimi danymi i jak zarządzać udostępnianiem. Funkcje zależą od urządzenia.</p>
         </header>
         <div class="document-grid">
           <section>
-            <h2>Dane na Twoim urządzeniu</h2>
-            <p>Profile, rekordy biblioteki, postępy w oglądaniu, konfiguracja źródeł, pobrane pliki i preferencje są przechowywane lokalnie. Hasła dostawców, tokeny dostępu i klucze API są przechowywane w systemowym Keychain, a nie w zwykłych preferencjach. Usunięcie źródła lub połączonego konta usuwa zapisane przez Cedar odwołanie do danych logowania. Usunięcie Cedar usuwa dane z kontenera aplikacji; zachowanie danych w Keychain może zależeć także od działania systemu operacyjnego.</p>
+            <h2>Prywatność w skrócie</h2>
+            <p>Cedar to osobisty odtwarzacz multimediów. Możesz z niego korzystać bez konta Cedar. Urządzenie przechowuje Twoją bibliotekę, preferencje i historię odtwarzania. Funkcje sieciowe kontaktują się z dostawcami, a opcjonalna synchronizacja może udostępniać dane innym urządzeniom. Tę politykę zaktualizowano 23 grudnia 2026 r.</p>
           </section>
           <section>
-            <h2>Opcjonalna synchronizacja Apple</h2>
-            <p>Jeśli włączysz synchronizację iCloud, Cedar przechowuje profil, bibliotekę, stan odtwarzania i preferencje potrzebne do utrzymania spójności Twoich urządzeń w Twoim prywatnym kontenerze CloudKit. Gospodarstwo domowe Cedar szyfruje przenośne dane logowania dostawców na Twoim urządzeniu, zanim umieści je w prywatnym udziale CloudKit. Zaproszeni domownicy mogą korzystać z obsługiwanych wartości przenośnych po przyjęciu zaproszenia Apple. Sekrety administracyjne urządzenia pozostają lokalne.</p>
+            <h2>Dane na Twoim urządzeniu</h2>
+            <p>Profile, ustawienia źródeł, postęp oglądania, pobrane pliki i pamięci podręczne są przechowywane lokalnie. Urządzenia Apple używają Pęku kluczy do haseł, tokenów i kluczy API. Usuń źródło lub odłącz konto, aby Cedar przestał z niego korzystać. Odinstalowanie nie usuwa udostępnionych kopii, elementów Pęku kluczy ani danych u dostawców. Na Android TV dane logowania chroni Android Keystore. Nagrania i wyeksportowane pliki mogą pozostać tam, gdzie je zapisano.</p>
+          </section>
+          <section>
+            <h2>Synchronizacja Apple i Gospodarstwo domowe Cedar</h2>
+            <p>Po zalogowaniu do iCloud Cedar może synchronizować profile, dane biblioteki, postęp i ustawienia przez prywatną pamięć CloudKit. Obsługiwane logowania i klucze mogą przenosić się przez Pęk kluczy iCloud. Dane logowania do serwerów mediów i list odtwarzania mogą być przesyłane w zaszyfrowanych polach CloudKit. Jeśli zaprosisz innych do Gospodarstwa domowego Cedar, będą mogli korzystać ze wspólnych profili i przenośnych danych logowania zaszyfrowanych przed udostępnieniem. Sekrety administracyjne urządzenia pozostają lokalnie.</p>
+          </section>
+          <section>
+            <h2>Opcjonalna usługa Cedar Sync</h2>
+            <p>Gdy tworzysz grupę lub do niej dołączasz, Cedar szyfruje na urządzeniu profile, ustawienia, półki, listy do obejrzenia, historię i postęp odtwarzania. Sparowane urządzenia mogą odszyfrować te dane, w tym obsługiwane tokeny serwerów mediów i hasła list odtwarzania. Paruj tylko zaufane urządzenia. Kody parowania wygasają po trzech minutach.</p>
+          </section>
+          <section>
+            <h2>Przechowywanie i usuwanie danych synchronizacji</h2>
+            <p>Przekaźnik Cedar w Cloudflare przechowuje zaszyfrowane rekordy oraz nazwy urządzeń, identyfikatory grup, urządzeń i rekordów, zahaszowane tokeny dostępu, znaczniki czasu i limity zapytań wyliczane z adresów IP. Dane grupy nie wygasają automatycznie. Unieważnienie urządzenia blokuje przyszły dostęp. Usunięcie danych synchronizacji usuwa rekordy grupy i rejestracje urządzeń dla wszystkich. Skrót identyfikatora grupy i czas usunięcia pozostają, aby rozpoznawać usunięte grupy. Lokalne kopie pozostają na sparowanych urządzeniach.</p>
+          </section>
+          <section>
+            <h2>Wycofany Cedar Link</h2>
+            <p>Usługa Cedar Link została wycofana. Jej przekaźnik wyłączono, a przechowywane przez nią dane usunięto. Cedar Sync to osobna usługa. Wyczyść dane witryny w wcześniej połączonych przeglądarkach, aby usunąć lokalne kopie.</p>
           </section>
           <section>
             <h2>Usługi, które łączysz</h2>
-            <p>Cedar kontaktuje się wyłącznie z usługami potrzebnymi do wybranych przez Ciebie funkcji: skonfigurowanymi źródłami mediów, dostawcami metadanych i grafik, opcjonalnymi kontami śledzenia lub listy do obejrzenia, punktami końcowymi napisów lub dodatków oraz publicznymi dostawcami danych sportowych. Żądania trafiają bezpośrednio z Twojego urządzenia do tych usług i podlegają ich politykom prywatności.</p>
-            <p>Jeśli połączysz Trakt, Simkl lub MDBList, Cedar wysyła tej usłudze identyfikator połączonego konta oraz identyfikatory tytułów, postępy, znaczniki czasu, historię, zmiany listy do obejrzenia lub oceny potrzebne do włączonych przez Ciebie akcji synchronizacji.</p>
-            <p>Jeśli połączysz Discord i włączysz Udostępniaj, co oglądam na iPhonie, iPadzie lub Macu, Twoje urządzenie wysyła do Discorda status dozwolony przez Twój profil, gdy Cedar odtwarza: tytuł, odcinek, publiczny obraz plakatu i upływający czas albo tylko informację, że coś oglądasz w Cedar. Jest wysyłany prosto z Twojego urządzenia do Discorda przez SDK Discorda, znika po zatrzymaniu odtwarzania i nigdy nie jest dostępny dla profili dziecięcych. Twoje logowanie do Discorda jest przechowywane w Keychain i synchronizuje się z Twoimi innymi urządzeniami Apple przez Pęk kluczy iCloud; nigdy nie jest dodawane do Gospodarstwa domowego Cedar. Zapoznaj się z <a href="https://discord.com/privacy">polityką prywatności Discorda</a>.</p>
-            <p>Jeśli włączysz też Udostępniaj oceny, arkusz oceny zaproponuje opublikowanie Twojej oceny na kanale #ratings serwera Discord Cedar. Tylko gdy udostępnisz, Twoje urządzenie wysyła do usługi opinii Cedar identyfikator TMDB lub IMDb tytułu, numer sezonu i odcinka, Twoją ocenę oraz logowanie do Discorda. Usługa używa tego logowania jednorazowo, aby wyszukać Twoje konto Discord i potwierdzić, że jesteś na serwerze, i go nie zachowuje. Pobiera z TMDB tytuł, rok i plakat i publikuje je z Twoją oceną, oznaczając Twoje konto Discord, na widoku dla wszystkich na serwerze. Aby ponowne ocenienie tego samego tytułu aktualizowało ten sam wpis, przechowuje do roku Twój identyfikator użytkownika Discord, tytuł, ocenę i identyfikator wpisu. Usunięcie oceny w Cedar usuwa wpis i ten zapis. Udostępnianie ocen jest domyślnie wyłączone i nie jest oferowane profilom dziecięcym.</p>
+            <p>Serwery mediów, listy odtwarzania, dyski w chmurze, usługi muzyki, radia i napisów oraz Tobacco Ties otrzymują zapytania i dane logowania potrzebne do ich funkcji. Dostawcy metadanych, grafik, przewodników i danych sportowych mogą otrzymywać wyszukiwane hasła, identyfikatory tytułów lub programów, język i region. Usługi sieciowe widzą Twój adres IP i mogą przechowywać dzienniki zapytań zgodnie z własnymi zasadami.</p>
           </section>
           <section>
-            <h2>Cedar Link (wycofany)</h2>
-            <p>Cedar Link, opcjonalny szyfrowany przekaźnik łączący profil Apple z innymi urządzeniami Cedar i przeglądarką, został wycofany. Zaktualizowane aplikacje Cedar usuwają z urządzenia pozostałe logowania do Cedar Link. Do czasu wyłączenia przekaźnika przechowuje on tylko zaszyfrowane rekordy i ograniczone metadane routingu, które już miał, a których nie może odczytać.</p>
+            <h2>Odtwarzanie i listy do obejrzenia</h2>
+            <p>Połączone usługi, takie jak Trakt, Simkl, MDBList, PublicMetaDB, AniList i MyAnimeList, mogą zgodnie z Twoimi ustawieniami otrzymywać identyfikatory kont i tytułów, numery odcinków, pozycję odtwarzania, znaczniki czasu, historię oglądania, oceny lub zmiany list. Możesz wyłączyć udostępnianie lub odłączyć usługę. Aby usunąć przechowywane przez nią dane, skontaktuj się z jej dostawcą.</p>
           </section>
           <section>
-            <h2>Zwiastuny z YouTube</h2>
-            <p>Te kontrolki zgody są przygotowywane na wydanie w App Store; wcześniejsze wersje TestFlight mogą ich jeszcze nie zawierać.</p>
-            <p>Na iPhonie, iPadzie i Macu wybrane zwiastuny korzystają z osadzonego odtwarzacza YouTube. Google otrzymuje identyfikatory, przybliżoną lokalizację wywnioskowaną z adresu IP, interakcje związane z oglądaniem i reklamami oraz techniczne dane o użyciu, w celu odtwarzania, personalizacji, analityki i reklam. Implementacja na premierę w App Store pyta o zgodę przed załadowaniem każdej sesji, używa tymczasowej pamięci webowej i wyłącza autoodtwarzanie. iPhone i iPad wymagają też zgody Apple na śledzenie; w razie odmowy użytkownik może otworzyć YouTube zewnętrznie. Osadzony YouTube jest niedostępny w profilach dziecięcych. Zamknięcie odtwarzacza kończy sesję lokalną, ale nie usuwa informacji już posiadanych przez Google. Apple TV otwiera YouTube zewnętrznie. Korzystanie z odtwarzacza podlega warunkom YouTube: <a href="https://www.youtube.com/t/terms">https://www.youtube.com/t/terms</a> oraz polityce prywatności Google: <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a></p>
+            <h2>Zwiastuny i podglądy</h2>
+            <p>Łącza YouTube otwierają się poza Cedar. Miniatury mogą wymagać kontaktu z serwerami obrazów. W przypadku bezpośrednich podglądów wideo Cedar sprawdza skonfigurowane Tobacco Ties i może zapytać trailers.watchvesper.app, podając identyfikator IMDb, typ multimediów, język i region. Podglądy mogą odtwarzać się automatycznie, gdy są włączone. Serwer wideo otrzymuje żądanie odtwarzania i Twój adres sieciowy.</p>
           </section>
           <section>
-            <h2>Opcjonalne wyszukiwanie AI</h2>
-            <p>Wyszukiwanie AI używa Twojego własnego klucza API Gemini. Google otrzymuje klucz, informacje o Twojej sieci i opisy, które przesyłasz; Cedar nie dołącza danych logowania do źródeł mediów ani historii oglądania. Google obecnie przechowuje prompty i odpowiedzi przez 55 dni w celu monitorowania nadużyć. Żądania bezpłatne mogą podlegać przeglądowi przez ludzi i służyć ulepszaniu produktu lub modelu. Warunki dotyczące danych w usłudze płatnej są inne. Nie wpisuj informacji wrażliwych. Implementacja na premierę w App Store wymaga lokalnego dla urządzenia wyboru dotyczącego prywatności dla każdego profilu przed walidacją lub wyszukiwaniem, potwierdzenia pełnoletności oraz potwierdzenia wymogów regionalnych i rozliczeniowych Google. Profile dziecięce nie mogą korzystać z wyszukiwania AI. Wyłącz udostępnianie danych i zapisz w ustawieniach Gemini albo usuń połączenie, aby zatrzymać przyszłe żądania. Te potwierdzenia nie weryfikują wieku, lokalizacji ani rozliczeń. Warunki Gemini: <a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a> ; przechowywanie: <a href="https://ai.google.dev/gemini-api/docs/usage-policies">https://ai.google.dev/gemini-api/docs/usage-policies</a> ; obsługiwane regiony: <a href="https://ai.google.dev/gemini-api/docs/available-regions">https://ai.google.dev/gemini-api/docs/available-regions</a></p>
+            <h2>Google Gemini</h2>
+            <p>Jeśli włączysz Gemini ze swoim kluczem API, Google otrzyma klucz, informacje sieciowe i dane potrzebne do zapytania. Wyszukiwanie AI w miarę możliwości przetwarza dane na urządzeniu. W przeciwnym razie może wysyłać przesłane opisy do Google. Watch Picker wysyła odpowiedzi i notatki tylko wtedy, gdy włączysz też Gemini dla danej sesji. Gdy wybierzesz Gemini w Ask Cedar, Google otrzymuje prośby muzyczne, doprecyzowania i utwory z bieżącej listy odtwarzania. Prośby muzyczne przez Siri korzystają wyłącznie z Apple Intelligence na urządzeniu. Tłumaczenie napisów może wysyłać dialogi i język docelowy do Google, gdy tłumaczenie jest włączone, a tłumaczenie lokalne niedostępne. Planowanie sekcji na Android TV wysyła Twój opis i wymagania planowania.</p>
           </section>
           <section>
-            <h2>Płatności</h2>
-            <p>Planowana premiera w App Store jest całkowicie bezpłatna, także w opcjach kosmetycznych, i nie oferuje żadnych zakupów. Wcześniejsze wersje podglądowe TestFlight mogą pokazywać niedokończone ekrany zakupu dla Supporterów. Cedar nie zbiera danych kart płatniczych ani bankowych. Usługi, które subskrybujesz osobno, nadal podlegają własnym warunkom.</p>
+            <h2>Wybory dotyczące AI</h2>
+            <p>Każda funkcja Gemini jest początkowo wyłączona. Po potwierdzeniu wieku i dostępności w regionie wybierz uprawnienia osobno dla każdego profilu i urządzenia. Profile dziecięce i profile ograniczone do wieku poniżej 18 lat nie mogą korzystać z Gemini. Google może przechowywać zapytania i odpowiedzi ze względów bezpieczeństwa, a zapytania bezpłatne mogą być przeglądane przez ludzi i używane do ulepszania modeli. Warunki zależą od regionu i rozliczeń. Unikaj informacji poufnych. Wyłącz funkcję, aby zatrzymać jej zapytania, lub usuń połączenie z Gemini, aby zatrzymać wszystkie. Zobacz <a href="https://ai.google.dev/gemini-api/terms">warunki Gemini firmy Google</a>.</p>
           </section>
           <section>
-            <h2 id="feedback">Opinie i zgłoszenia błędów</h2>
+            <h2 id="feedback">Opinie i diagnostyka</h2>
+            <p>Wyślij opinię przesyła Twoje podsumowanie i szczegóły przez usługę opinii Cedar w celu publicznego opublikowania na Discordzie Cedar. Przy wpisie może pojawić się wersja aplikacji. Model urządzenia, wersja systemu, notatki dla zespołu i dołączona diagnostyka trafiają do zespołu prywatnie. Nigdy nie umieszczaj w opinii haseł ani prywatnych łączy. Raporty diagnostyczne pozostają lokalnie, chyba że je prześlesz lub udostępnisz.</p>
+          </section>
+          <section>
+            <h2>Zgłoszenia z tej strony i z Discorda</h2>
             <p>Gdy wysyłasz zgłoszenie błędu lub prośbę o funkcję ze strony internetowej lub aplikacji Cedar, bot Cedar publikuje je publicznie na forum błędów lub próśb o funkcje na Discordzie Cedar, bez Twojego imienia: Twoje podsumowanie i opis, wybraną aplikację lub urządzenie oraz, jeśli je podasz, wersję Cedar. Wersja systemu i model urządzenia z aplikacji oraz wszystko, co napiszesz w polu tylko dla zespołu, nigdy nie są publikowane; są przechowywane wyłącznie przy prywatnym zgłoszeniu w usłudze opinii Cedar w Cloudflare. Zgłoszenia czyta deweloper Cedar i nigdy nie są sprzedawane ani używane do reklam. Zgłoszenia ze starszych wersji aplikacji nie są publikowane automatycznie.</p>
             <p>Jeśli dołączysz diagnostykę w Wyślij opinię w aplikacji, zredagowany eksport diagnostyki aplikacji jest przesyłany jako plik na prywatny kanał zespołu na Discordzie Cedar, który widzi tylko zespół Cedar, a Twoje prywatne zgłoszenie się do niego odnosi. Pozostaje tam, dopóki zespół go nie usunie.</p>
             <p>Formularz zgłoszeń na Discordzie Cedar publikuje Twój tytuł, urządzenie, wersję Cedar i opis publicznie na forum błędów lub próśb o funkcje serwera, pod Twoją nazwą na Discordzie, i wysyła to samo zgłoszenie do usługi opinii Cedar. Wszystko, co napiszesz w jego polu tylko dla zespołu, nigdy nie jest publikowane; jest przechowywane wyłącznie przy prywatnym zgłoszeniu. Dzienny limit tego formularza jest liczony za pomocą solonego, jednokierunkowego skrótu Twojego identyfikatora użytkownika Discord, który zmienia się codziennie. Gdy zgłaszasz na Discordzie Cedar, bot Cedar wysyła Ci wiadomość prywatną, gdy zespół podejmie Twoje zgłoszenie i gdy zmieni się jego status. Jeśli wybierzesz Przestań wysyłać te aktualizacje, Cedar zachowuje Twój identyfikator użytkownika Discord, aby nie pisać do Ciebie ponownie; wybranie Włącz aktualizacje ponownie usuwa go.</p>
-            <p>Strona internetowa i obecne wersje aplikacji nie proszą o adres e-mail. Jeśli starsza wersja aplikacji go wysłała, nigdy nie jest publikowany, jest przechowywany wyłącznie przy prywatnym zgłoszeniu i usuwany zaraz po jego przejrzeniu. Przejrzane zgłoszenie, które nie jest przechowywane przy prywatnym zadaniu roboczym, jest usuwane po 30 dniach; to, które jest, pozostaje prywatnie u dewelopera Cedar, dopóki istnieje to zadanie, i jest usuwane w ciągu 30 dni od jego usunięcia. Jeśli Twoje zgłoszenie ma wpis na Discordzie Cedar, późniejsze odpowiedzi w tym wpisie są kopiowane do tego samego prywatnego zadania. Nieprzejrzane zgłoszenia są usuwane po roku. Dzienny licznik nadużyć używa solonego, jednokierunkowego skrótu Twojego adresu sieciowego, który zmienia się codziennie; sam adres nie jest przechowywany. Jeśli deweloper Cedar utworzy dla zgłoszenia publiczny wpis na Discordzie Cedar, jest on pisany od nowa, bez Twojego zgłoszenia, imienia i adresu e-mail.</p>
+            <p>Dzienny licznik nadużyć formularza na stronie korzysta z solonego jednokierunkowego skrótu Twojego adresu sieciowego, który zmienia się codziennie. Sam adres nie jest zapisywany.</p>
           </section>
           <section>
-            <h2>Diagnostyka</h2>
-            <p>Cedar nie przesyła automatycznie diagnostyki natywnej aplikacji na serwer Cedar. Opcjonalne raporty lokalne opuszczają urządzenie tylko wtedy, gdy je wyeksportujesz i udostępnisz albo dołączysz do Wyślij opinię w aplikacji, co wysyła je wyłącznie do zespołu Cedar. Usługi Google mogą przechowywać informacje o wydajności i diagnostyce technicznej powiązane ze swoimi żądaniami w celu działania, bezpieczeństwa i analityki. Diagnostyka Apple podlega Twoim ustawieniom i politykom Apple.</p>
+            <h2>Raporty o odtwarzaniu</h2>
+            <p>Wyślij raport prywatnie przesyła zespołowi Cedar opis problemu, notatki, dane urządzenia i diagnostykę odtwarzania. Pomija dokładne łącze do strumienia. Udostępnij strumień i wyślij raport osobno prosi o zgodę na przesłanie pełnego łącza do zaszyfrowanego sejfu Cedar na potrzeby rozwiązywania problemów przez dewelopera. Łącze może zawierać hasła lub tokeny dające dostęp do Twojej subskrypcji. Udostępniaj je tylko, jeśli masz do tego prawo.</p>
           </section>
           <section>
-            <h2>Śledzenie i reklamy</h2>
-            <p>Cedar nie prowadzi sieci reklamowej i nie sprzedaje danych osobowych. Osadzona usługa YouTube może używać identyfikatorów, przybliżonej lokalizacji oraz interakcji z wideo i reklamami w aplikacjach i witrynach do celów reklamowych i pomiarowych. Dlatego Cedar ujawnia śledzenie przez strony trzecie. Wersja na premierę w App Store ładuje odtwarzacz dopiero po zgodzie na sesję oraz, na iPhonie i iPadzie, po autoryzacji śledzenia Apple. Tekst wyszukiwania Gemini jest ujawniany w celach funkcjonalnych, analitycznych i innych, takich jak rozwój modelu w usłudze bezpłatnej, a nie jako dane reklamowe.</p>
+            <h2>Przechowywanie łączy odtwarzania</h2>
+            <p>Deweloper może pobrać łącze przez maksymalnie siedem dni. Po tym czasie sejf blokuje dostęp i usuwa zaszyfrowane łącze podczas porządkowania. Numer referencyjny zgłoszenia oraz znaczniki czasu dostępu i usunięcia są przechowywane do 30 dni od udostępnienia. Te limity dotyczą tylko sejfu. Usługa opinii zwykle nadaje każdemu zgłoszeniu numer biletu po jego otrzymaniu i przechowuje je, dopóki istnieje ten bilet. Codzienne porządkowanie usuwa odrzucone zgłoszenia 30 dni po odrzuceniu. Jeśli zespół usunie bilet, porządkowanie usunie powiązane z nim zgłoszenia, gdy od nadania numeru minie 30 dni. Zgłoszenia, które nigdy nie dostaną numeru, są usuwane rok po wysłaniu. Zapisy ocen i konfiguracji udostępnionych na Discordzie są usuwane rok po ostatniej aktualizacji. Wpisy na Discordzie, wiadomości zespołu i pliki diagnostyczne na Discordzie nie są usuwane automatycznie. Napisz do nas, aby poprosić o usunięcie, także o wcześniejsze usunięcie udostępnionego łącza. Podaj numer referencyjny zgłoszenia, jeśli go masz. Ujawnione dane logowania zmień u swojego dostawcy.</p>
+          </section>
+          <section>
+            <h2>Dawne udostępnianie</h2>
+            <p>Cedar nie oferuje już logowania przez Discord ani publicznych profili Cedar. Aktualizacja aplikacji nie usuwa wcześniejszych wpisów, ocen, profili publicznych ani opinii. Skontaktuj się z nami, aby uzyskać dostęp lub je usunąć, i cofnij dawne autoryzacje w Discordzie.</p>
           </section>
           <section>
             <h2>Uprawnienia</h2>
-            <p>Na obsługiwanych iPhone’ach i iPadach dostęp do aparatu jest wymagany tylko wtedy, gdy zdecydujesz się zeskanować jednorazowy kod QR do łączenia urządzeń Cedar; dostępne jest też ręczne wpisanie kodu. Cedar nie robi ani nie przesyła zdjęć ani wideo. Dostęp do sieci lokalnej służy do wykrywania i łączenia się z urządzeniami Cedar, pilotami, rejestratorami DVR i serwerami mediów, które skonfigurujesz. Na Apple TV Oświetlenie kinowe prosi o dostęp do Domu, aby przyciemniać i przywracać światła w wybranym pokoju, oraz, tylko jeśli wybierzesz harmonogram wschodu i zachodu słońca, o dostęp do lokalizacji, aby jednorazowo sprawdzić przybliżoną lokalizację Apple TV. Lokalizacja i Twoje wybory HomeKit pozostają na tym Apple TV i nigdy nie są wysyłane do Cedar.</p>
+            <p>Na obsługiwanych urządzeniach Cedar może używać aparatu do kodów konfiguracji, dostępu do sieci lokalnej dla pobliskich urządzeń i serwerów mediów, kalendarzy dla wydarzeń, biblioteki muzycznej dla funkcji muzycznych i Zdjęć do zapisywania obrazów. Oświetlenie kinowe może korzystać z dostępu do aplikacji Dom i lokalizacji na potrzeby automatyzacji oświetlenia. Uprawnienia możesz zmienić w ustawieniach systemowych.</p>
           </section>
           <section>
             <h2>Bezpieczeństwo sieci</h2>
-            <p>Cedar preferuje HTTPS. Niektóre serwery mediów prowadzone przez użytkowników obsługują tylko HTTP, więc Cedar może połączyć się z podanym przez Ciebie adresem dopiero po ostrzeżeniu, że połączenia bez szyfrowania mogą ujawnić dane logowania, dane przewodnika i aktywność oglądania. Cedar odrzuca przekierowania z HTTPS na HTTP.</p>
+            <p>Cedar preferuje HTTPS. Adres HTTP może ujawnić innym w sieci dane logowania i aktywność związaną z oglądaniem. Gdy to możliwe, korzystaj z bezpiecznych źródeł.</p>
           </section>
           <section>
-            <h2>Dzieci i treści</h2>
-            <p>Cedar nie jest skierowany do dzieci poniżej 13. roku życia. Media widoczne w Cedar zależą od źródeł skonfigurowanych przez użytkownika. Cedar nie dostarcza filmów, programów, kanałów, list odtwarzania, dodatków, subskrypcji dostawców mediów ani danych logowania dostawców.</p>
+            <h2>Konfiguracje VPN</h2>
+            <p>Wersje dystrybuowane przez Apple nie zawierają wbudowanej sieci VPN. We wcześniejszych wersjach i kompilacjach lokalnych z tą funkcją wybrany ruch może przechodzić przez wybranego dostawcę. Zaszyfrowane migawki Cedar Sync i eksporty chronione hasłem mogą zawierać klucz prywatny WireGuard. Udostępniaj te pliki i hasła tylko zaufanym odbiorcom. Otwarcie ustawień VPN może powodować kontakt z ipinfo.io lub ipwho.is w celu sprawdzenia adresów sieciowych. Konfiguracja NordVPN wysyła Twój token do NordVPN w celu uzyskania klucza.</p>
           </section>
           <section>
-            <h2 id="privacy-choices">Twoje wybory i kontakt</h2>
-            <p>Możesz rozłączać usługi, usuwać źródła i profile, wyłączać opcjonalne funkcje synchronizacji, unieważniać połączone urządzenia, eksportować lub usuwać dane lokalne albo usunąć aplikację. Cedar nie prowadzi bazy kont użytkowników, więc nie ma konta Cedar do wyeksportowania ani usunięcia. Aby wycofać ocenę udostępnioną na Discordzie Cedar, usuń ją w Cedar albo poproś o to przez stronę pomocy. W sprawach prywatności i opcji kontaktu skorzystaj z publicznej strony pomocy.</p>
-            <a class="inline-document-link" href="/cedar-tv-updates/pl/support/">Skontaktuj się z pomocą Cedar</a>
+            <h2>Płatności i śledzenie</h2>
+            <p>Cedar jest bezpłatny i nie zbiera danych kart płatniczych, nie sprzedaje danych osobowych ani nie śledzi Cię w aplikacjach i witrynach w celach reklamowych. Zewnętrzni dostawcy stosują własne warunki. Diagnostyka platformy działa zgodnie z ustawieniami systemu.</p>
+          </section>
+          <section>
+            <h2>Hosting strony</h2>
+            <p>GitHub Pages zapisuje adresy IP odwiedzających ze względów bezpieczeństwa. Strona pomocy może przetwarzać informacje sieciowe, aby wyświetlać strony. GitHub, Discord i inne witryny zewnętrzne stosują własne polityki prywatności.</p>
+          </section>
+          <section>
+            <h2 id="privacy-choices">Dzieci i kontakt</h2>
+            <p>Cedar nie jest przeznaczony dla dzieci poniżej 13 lat. Dorośli zarządzają źródłami i kontrolą rodzicielską. W sprawach prywatnej pomocy, dostępu do danych lub ich usunięcia napisz na adres <a href="mailto:Cedarapp@hotmail.com">Cedarapp@hotmail.com</a>. Podaj numer referencyjny zgłoszenia, jeśli go masz. Nigdy nie wysyłaj e-mailem haseł, kluczy API ani łączy do strumieni.</p>
           </section>
         </div>
       </main>

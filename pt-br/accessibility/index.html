@@ -88,16 +88,24 @@
         </header>
         <div class="document-grid">
           <section>
+            <h2>Situação atual</h2>
+            <p>O Cedar ainda não concluiu os testes das versões de lançamento atuais com tecnologias assistivas, por isso esta página ainda não afirma nenhuma acessibilidade verificada. As notas abaixo descrevem o que está incorporado ao app. Não são resultados de testes.</p>
+          </section>
+          <section>
             <h2>Leitores de tela e foco</h2>
-            <p>O Cedar fornece rótulos falados para controles que só têm imagem e procura manter a ordem de navegação alinhada à interface visível. A Apple TV usa o mecanismo de foco do sistema, e as telas do Mac mantêm o foco do teclado onde os controles nativos o oferecem.</p>
+            <p>O código do Cedar inclui rótulos, valores e dicas falados, cabeçalhos, elementos agrupados e ações ajustáveis, e oculta imagens decorativas das tecnologias assistivas. Ele usa controles nativos do SwiftUI, e a Apple TV usa o mecanismo de foco do sistema.</p>
           </section>
           <section>
             <h2>Texto e contraste</h2>
-            <p>O Cedar usa estilos de texto da Apple e cores semânticas onde a plataforma permite. A interface oferece suporte às aparências clara e escura do sistema. A validação da versão cobre texto maior, cortes, contraste e significados que dependem de cor nos fluxos comuns.</p>
+            <p>O texto principal acompanha os estilos de texto do sistema. Alguns rótulos pequenos do guia e das avaliações têm tamanho fixo e podem ser cortados nos tamanhos de texto de acessibilidade. O contraste não foi medido, e não confirmamos que todo status é indicado por algo além da cor.</p>
           </section>
           <section>
-            <h2>Movimento e interação</h2>
-            <p>O Cedar verifica o ajuste Reduzir Movimento do sistema antes de efeitos de movimento opcionais e evita exigir um gesto quando um controle visível pode realizar a mesma tarefa. A validação do candidato a versão revisa os controles quanto a tamanho de alvo adequado à plataforma e foco do controle remoto.</p>
+            <h2>Movimento</h2>
+            <p>As principais transições personalizadas respeitam o ajuste Reduzir Movimento do sistema.</p>
+          </section>
+          <section>
+            <h2>Legendas e audiodescrições</h2>
+            <p>O Cedar pode selecionar as faixas de legenda e áudio fornecidas pelas suas fontes. A disponibilidade e a qualidade dependem da sua mídia.</p>
           </section>
           <section>
             <h2>Informações de acessibilidade na App Store</h2>
@@ -105,12 +113,8 @@
           </section>
           <section>
             <h2>Relatar uma barreira de acessibilidade</h2>
-            <p>Inclua a versão do Cedar, a plataforma Apple, a tecnologia assistiva e a tarefa ou tela exata. Nunca inclua senha, token ou endereço de playlist de um provedor.</p>
+            <p>Inclua a versão do Cedar, a plataforma Apple, a tecnologia assistiva e a tarefa ou tela exata. Você também pode escrever para <a href="mailto:Cedarapp@hotmail.com">Cedarapp@hotmail.com</a>. Nunca inclua senhas, tokens ou endereços de listas de provedores.</p>
             <a class="inline-action" href="/cedar-tv-updates/pt-br/support/">Falar com o suporte do Cedar</a>
-          </section>
-          <section>
-            <h2>Validação da versão</h2>
-            <p>A lista de verificação da versão cobre o primeiro uso, a configuração de fontes, a navegação pelo Início e pela biblioteca, a busca, os controles de reprodução, os Ajustes, as informações de privacidade e o gerenciamento de vinculação de dispositivos, com as tecnologias assistivas disponíveis em cada plataforma. A validação só está completa quando essas tarefas passam nas versões finais.</p>
           </section>
         </div>
       </main>

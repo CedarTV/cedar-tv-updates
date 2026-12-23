@@ -88,16 +88,24 @@
         </header>
         <div class="document-grid">
           <section>
+            <h2>Aktueller Stand</h2>
+            <p>Cedar hat die Tests seiner aktuellen Release-Builds mit Bedienungshilfen noch nicht abgeschlossen, daher macht diese Seite noch keine geprüfte Aussage zur Barrierefreiheit. Die folgenden Hinweise beschreiben, was in die App eingebaut ist. Sie sind keine Testergebnisse.</p>
+          </section>
+          <section>
             <h2>Bildschirmleser und Fokus</h2>
-            <p>Cedar liefert gesprochene Beschriftungen für Bedienelemente, die nur ein Bild zeigen, und strebt an, die Navigationsreihenfolge mit der sichtbaren Oberfläche in Einklang zu halten. Apple TV nutzt die System-Fokus-Engine, und auf dem Mac behalten Bereiche den Tastaturfokus, wo native Bedienelemente ihn bieten.</p>
+            <p>Der Code von Cedar enthält gesprochene Beschriftungen, Werte und Hinweise, Überschriften, gruppierte Elemente und anpassbare Aktionen und blendet dekorative Bilder für Bedienungshilfen aus. Cedar verwendet native SwiftUI-Steuerelemente, und Apple TV nutzt die Fokus-Engine des Systems.</p>
           </section>
           <section>
             <h2>Text und Kontrast</h2>
-            <p>Cedar nutzt Apple-Textstile und semantische Farben, wo die Plattform es erlaubt. Die Oberfläche unterstützt das helle und dunkle Erscheinungsbild des Systems. Die Release-Validierung umfasst größeren Text, Abschneiden, Kontrast und Bedeutung, die von Farbe abhängt, über gängige Abläufe hinweg.</p>
+            <p>Der Haupttext skaliert mit den Textstilen des Systems. Einige kleine Beschriftungen im Programmführer und bei Bewertungen haben feste Größen und können bei Bedienungshilfen-Textgrößen abgeschnitten werden. Der Kontrast wurde nicht gemessen, und wir haben nicht bestätigt, dass jeder Status nicht nur durch Farbe angezeigt wird.</p>
           </section>
           <section>
-            <h2>Bewegung und Interaktion</h2>
-            <p>Cedar prüft die Systemeinstellung „Bewegung reduzieren“, bevor optionale Bewegungseffekte erscheinen, und verlangt keine Geste, wenn ein sichtbares Bedienelement dieselbe Aufgabe erledigen kann. Die Kandidatenvalidierung prüft Bedienelemente auf plattformgerechte Zielgröße und Fernbedienungsfokus.</p>
+            <h2>Bewegung</h2>
+            <p>Die wichtigsten eigenen Übergänge berücksichtigen die Systemeinstellung „Bewegung reduzieren“.</p>
+          </section>
+          <section>
+            <h2>Untertitel und Audiodeskriptionen</h2>
+            <p>Cedar kann Untertitel- und Audiospuren auswählen, die deine Quellen bereitstellen. Verfügbarkeit und Qualität hängen von deinen Medien ab.</p>
           </section>
           <section>
             <h2>Angaben zu Bedienungshilfen im App Store</h2>
@@ -105,12 +113,8 @@
           </section>
           <section>
             <h2>Eine Barriere bei Bedienungshilfen melden</h2>
-            <p>Nenne die Cedar-Version, die Apple-Plattform, die unterstützende Technologie und die genaue Aufgabe oder den Bildschirm. Nenne niemals ein Anbieterpasswort, einen Token oder eine Playlist-Adresse.</p>
+            <p>Gib die Cedar-Version, die Apple-Plattform, die Hilfstechnologie und die genaue Aufgabe oder den Bildschirm an. Du kannst auch an <a href="mailto:Cedarapp@hotmail.com">Cedarapp@hotmail.com</a> schreiben. Gib niemals Passwörter, Tokens oder Wiedergabelisten-Adressen von Anbietern an.</p>
             <a class="inline-action" href="/cedar-tv-updates/de/support/">Cedar-Support kontaktieren</a>
-          </section>
-          <section>
-            <h2>Release-Validierung</h2>
-            <p>Die Release-Checkliste umfasst den ersten Start, die Einrichtung von Quellen, das Stöbern auf Startseite und in der Mediathek, die Suche, Wiedergabesteuerung, Einstellungen, Datenschutzinformationen und die Verwaltung der Geräteverknüpfung mit den auf jeder Plattform verfügbaren unterstützenden Technologien. Die Validierung ist erst abgeschlossen, wenn diese Aufgaben in den finalen Release-Builds bestanden haben.</p>
           </section>
         </div>
       </main>

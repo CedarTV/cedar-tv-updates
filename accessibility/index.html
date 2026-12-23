@@ -86,16 +86,24 @@
         </header>
         <div class="document-grid">
           <section>
+            <h2>Current status</h2>
+            <p>Cedar has not finished testing its current release builds with assistive technologies, so this page makes no verified accessibility claim yet. The notes below describe what is built into the app. They are not test results.</p>
+          </section>
+          <section>
             <h2>Screen readers and focus</h2>
-            <p>Cedar supplies spoken labels for image-only controls and aims to keep navigation order aligned with the visible interface. Apple TV uses the system focus engine, and Mac surfaces retain keyboard focus where native controls provide it.</p>
+            <p>Cedar’s code includes spoken labels, values and hints, headings, grouped elements and adjustable actions, and hides decorative images from assistive technologies. It uses native SwiftUI controls, and Apple TV uses the system focus engine.</p>
           </section>
           <section>
             <h2>Text and contrast</h2>
-            <p>Cedar uses Apple text styles and semantic colors where the platform allows. The interface supports system light and dark appearances. Release validation covers larger text, clipping, contrast, and meaning that depends on color across common flows.</p>
+            <p>Primary text scales with system text styles. Some small guide and rating labels use fixed sizes and may clip at accessibility text sizes. Contrast has not been measured, and we have not confirmed that every status is shown by more than color.</p>
           </section>
           <section>
-            <h2>Motion and interaction</h2>
-            <p>Cedar checks the system Reduce Motion setting before optional motion effects and avoids requiring a gesture when a visible control can perform the same task. Candidate validation reviews controls for platform-appropriate target size and remote focus.</p>
+            <h2>Motion</h2>
+            <p>Major custom transitions check the system Reduce Motion setting.</p>
+          </section>
+          <section>
+            <h2>Captions and audio descriptions</h2>
+            <p>Cedar can select subtitle and audio tracks that your sources provide. Availability and quality depend on your media.</p>
           </section>
           <section>
             <h2>App Store accessibility information</h2>
@@ -103,12 +111,8 @@
           </section>
           <section>
             <h2>Report an accessibility barrier</h2>
-            <p>Include the Cedar version, Apple platform, assistive technology, and exact task or screen. Never include a provider password, token, or playlist address.</p>
+            <p>Include the Cedar version, Apple platform, assistive technology, and exact task or screen. You can also email <a href="mailto:Cedarapp@hotmail.com">Cedarapp@hotmail.com</a>. Never include a provider password, token, or playlist address.</p>
             <a class="inline-action" href="/cedar-tv-updates/support/">Contact Cedar support</a>
-          </section>
-          <section>
-            <h2>Release validation</h2>
-            <p>The release checklist covers first launch, source setup, Home and library browsing, search, playback controls, Settings, privacy information, and device-link management with the assistive technologies available on each platform. Validation is not complete until those tasks pass on final release builds.</p>
           </section>
         </div>
       </main>

@@ -88,16 +88,24 @@
         </header>
         <div class="document-grid">
           <section>
+            <h2>Stato attuale</h2>
+            <p>Cedar non ha ancora completato i test delle build di rilascio attuali con le tecnologie assistive, quindi questa pagina non dichiara ancora alcuna accessibilità verificata. Le note seguenti descrivono ciò che è integrato nell’app. Non sono risultati di test.</p>
+          </section>
+          <section>
             <h2>Screen reader e focus</h2>
-            <p>Cedar fornisce etichette vocali per i controlli solo grafici e punta a mantenere l’ordine di navigazione allineato all’interfaccia visibile. Apple TV usa il motore di focus di sistema e le superfici Mac mantengono il focus della tastiera dove lo offrono i controlli nativi.</p>
+            <p>Il codice di Cedar include etichette, valori e suggerimenti vocali, intestazioni, elementi raggruppati e azioni regolabili, e nasconde le immagini decorative alle tecnologie assistive. Usa controlli SwiftUI nativi e Apple TV usa il motore del focus di sistema.</p>
           </section>
           <section>
             <h2>Testo e contrasto</h2>
-            <p>Cedar usa gli stili di testo Apple e i colori semantici dove la piattaforma lo permette. L’interfaccia supporta gli aspetti chiaro e scuro del sistema. La verifica prima del rilascio copre testo più grande, troncamenti, contrasto e significati che dipendono dal colore nei flussi più comuni.</p>
+            <p>Il testo principale si adatta agli stili di testo di sistema. Alcune piccole etichette della guida e delle valutazioni hanno dimensioni fisse e possono risultare tagliate con le dimensioni del testo per l’accessibilità. Il contrasto non è stato misurato e non abbiamo confermato che ogni stato sia indicato non solo con il colore.</p>
           </section>
           <section>
-            <h2>Movimento e interazione</h2>
-            <p>Cedar controlla l’impostazione di sistema Riduci movimento prima degli effetti di movimento facoltativi ed evita di richiedere un gesto quando un controllo visibile può svolgere la stessa attività. La verifica dei candidati al rilascio esamina i controlli per dimensioni dei bersagli adatte alla piattaforma e per il focus del telecomando.</p>
+            <h2>Movimento</h2>
+            <p>Le principali transizioni personalizzate rispettano l’impostazione di sistema Riduci movimento.</p>
+          </section>
+          <section>
+            <h2>Sottotitoli e audiodescrizioni</h2>
+            <p>Cedar può selezionare le tracce di sottotitoli e audio fornite dalle tue sorgenti. Disponibilità e qualità dipendono dai tuoi contenuti.</p>
           </section>
           <section>
             <h2>Informazioni sull’accessibilità su App Store</h2>
@@ -105,12 +113,8 @@
           </section>
           <section>
             <h2>Segnala una barriera di accessibilità</h2>
-            <p>Includi la versione di Cedar, la piattaforma Apple, la tecnologia assistiva e l’attività o la schermata esatta. Non includere mai la password, il token o l’indirizzo di una playlist di un fornitore.</p>
+            <p>Indica la versione di Cedar, la piattaforma Apple, la tecnologia assistiva e l’attività o la schermata precisa. Puoi anche scrivere a <a href="mailto:Cedarapp@hotmail.com">Cedarapp@hotmail.com</a>. Non includere mai password, token o indirizzi di playlist del provider.</p>
             <a class="inline-action" href="/cedar-tv-updates/it/support/">Contatta il supporto di Cedar</a>
-          </section>
-          <section>
-            <h2>Verifica prima del rilascio</h2>
-            <p>La checklist di rilascio copre primo avvio, configurazione delle sorgenti, navigazione di Home e libreria, ricerca, controlli di riproduzione, Impostazioni, informazioni sulla privacy e gestione del collegamento dei dispositivi con le tecnologie assistive disponibili su ogni piattaforma. La verifica non è completa finché queste attività non superano le build finali di rilascio.</p>
           </section>
         </div>
       </main>

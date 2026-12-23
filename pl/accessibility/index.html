@@ -88,16 +88,24 @@
         </header>
         <div class="document-grid">
           <section>
+            <h2>Stan obecny</h2>
+            <p>Cedar nie zakończył jeszcze testów bieżących wersji wydaniowych z technologiami wspomagającymi, więc ta strona nie deklaruje jeszcze żadnej zweryfikowanej dostępności. Poniższe uwagi opisują to, co wbudowano w aplikację. Nie są to wyniki testów.</p>
+          </section>
+          <section>
             <h2>Czytniki ekranu i fokus</h2>
-            <p>Cedar dostarcza etykiety głosowe dla kontrolek zawierających wyłącznie obraz i dąży do tego, by kolejność nawigacji odpowiadała widocznemu interfejsowi. Apple TV korzysta z systemowego silnika fokusu, a powierzchnie Maca zachowują fokus klawiatury tam, gdzie zapewniają go natywne kontrolki.</p>
+            <p>Kod Cedar zawiera odczytywane etykiety, wartości i podpowiedzi, nagłówki, zgrupowane elementy i regulowane czynności oraz ukrywa obrazy dekoracyjne przed technologiami wspomagającymi. Korzysta z natywnych kontrolek SwiftUI, a Apple TV z systemowego mechanizmu fokusu.</p>
           </section>
           <section>
             <h2>Tekst i kontrast</h2>
-            <p>Cedar używa stylów tekstu Apple i kolorów semantycznych tam, gdzie pozwala na to platforma. Interfejs obsługuje systemowy jasny i ciemny wygląd. Walidacja wydania obejmuje większy tekst, przycinanie, kontrast i znaczenie zależne od koloru w typowych przepływach.</p>
+            <p>Główny tekst skaluje się zgodnie z systemowymi stylami tekstu. Niektóre małe etykiety w przewodniku i przy ocenach mają stały rozmiar i mogą być obcięte przy rozmiarach tekstu dla dostępności. Nie zmierzono kontrastu i nie potwierdziliśmy, że każdy stan jest oznaczony nie tylko kolorem.</p>
           </section>
           <section>
-            <h2>Ruch i interakcja</h2>
-            <p>Cedar sprawdza systemowe ustawienie Ogranicz ruch przed opcjonalnymi efektami ruchu i unika wymagania gestu, gdy to samo zadanie może wykonać widoczna kontrolka. Walidacja kandydata do wydania sprawdza kontrolki pod kątem rozmiaru celu odpowiedniego dla platformy i fokusu pilota.</p>
+            <h2>Ruch</h2>
+            <p>Główne własne przejścia uwzględniają systemowe ustawienie Redukuj ruch.</p>
+          </section>
+          <section>
+            <h2>Napisy i audiodeskrypcje</h2>
+            <p>Cedar może wybierać ścieżki napisów i dźwięku udostępniane przez Twoje źródła. Ich dostępność i jakość zależą od Twoich multimediów.</p>
           </section>
           <section>
             <h2>Informacje o dostępności w App Store</h2>
@@ -105,12 +113,8 @@
           </section>
           <section>
             <h2>Zgłoś barierę w dostępności</h2>
-            <p>Podaj wersję Cedar, platformę Apple, technologię wspomagającą oraz dokładne zadanie lub ekran. Nigdy nie podawaj hasła dostawcy, tokena ani adresu listy odtwarzania.</p>
+            <p>Podaj wersję Cedar, platformę Apple, technologię wspomagającą oraz dokładne zadanie lub ekran. Możesz też napisać na <a href="mailto:Cedarapp@hotmail.com">Cedarapp@hotmail.com</a>. Nigdy nie podawaj haseł, tokenów ani adresów list dostawcy.</p>
             <a class="inline-action" href="/cedar-tv-updates/pl/support/">Skontaktuj się z pomocą Cedar</a>
-          </section>
-          <section>
-            <h2>Walidacja wydania</h2>
-            <p>Lista kontrolna wydania obejmuje pierwsze uruchomienie, konfigurację źródeł, przeglądanie Strony głównej i biblioteki, wyszukiwanie, sterowanie odtwarzaniem, Ustawienia, informacje o prywatności i zarządzanie łączeniem urządzeń, z technologiami wspomagającymi dostępnymi na każdej platformie. Walidacja nie jest zakończona, dopóki te zadania nie przejdą na końcowych wersjach wydania.</p>
           </section>
         </div>
       </main>

@@ -88,16 +88,24 @@
         </header>
         <div class="document-grid">
           <section>
+            <h2>Estado actual</h2>
+            <p>Cedar no ha terminado de probar sus versiones de lanzamiento actuales con tecnologías de asistencia, por lo que esta página todavía no afirma ninguna accesibilidad verificada. Las notas siguientes describen lo que incorpora la app. No son resultados de pruebas.</p>
+          </section>
+          <section>
             <h2>Lectores de pantalla y foco</h2>
-            <p>Cedar proporciona etiquetas habladas para los controles que solo son imágenes y procura que el orden de navegación se corresponda con la interfaz visible. Apple TV usa el motor de foco del sistema, y las superficies de Mac conservan el foco de teclado cuando los controles nativos lo ofrecen.</p>
+            <p>El código de Cedar incluye etiquetas, valores y sugerencias de voz, encabezados, elementos agrupados y acciones ajustables, y oculta las imágenes decorativas a las tecnologías de asistencia. Usa controles nativos de SwiftUI, y el Apple TV usa el motor de foco del sistema.</p>
           </section>
           <section>
             <h2>Texto y contraste</h2>
-            <p>Cedar usa estilos de texto de Apple y colores semánticos cuando la plataforma lo permite. La interfaz admite las apariencias clara y oscura del sistema. La validación de cada versión abarca el texto más grande, el recorte, el contraste y el significado que depende del color en los flujos habituales.</p>
+            <p>El texto principal se escala con los estilos de texto del sistema. Algunas etiquetas pequeñas de la guía y de las puntuaciones usan tamaños fijos y pueden cortarse con tamaños de texto de accesibilidad. No se ha medido el contraste y no hemos confirmado que todos los estados se indiquen con algo más que el color.</p>
           </section>
           <section>
-            <h2>Movimiento e interacción</h2>
-            <p>Cedar comprueba el ajuste Reducir movimiento del sistema antes de aplicar efectos de movimiento opcionales y evita exigir un gesto cuando un control visible puede realizar la misma tarea. La validación de candidatas revisa que los controles tengan un tamaño de objetivo adecuado a la plataforma y que funcionen con el foco del mando.</p>
+            <h2>Movimiento</h2>
+            <p>Las principales transiciones personalizadas respetan el ajuste del sistema Reducir movimiento.</p>
+          </section>
+          <section>
+            <h2>Subtítulos y audiodescripciones</h2>
+            <p>Cedar puede seleccionar las pistas de subtítulos y audio que ofrezcan tus fuentes. La disponibilidad y la calidad dependen de tu contenido.</p>
           </section>
           <section>
             <h2>Información de accesibilidad de la App Store</h2>
@@ -105,12 +113,8 @@
           </section>
           <section>
             <h2>Informar de una barrera de accesibilidad</h2>
-            <p>Incluye la versión de Cedar, la plataforma Apple, la tecnología de apoyo y la tarea o pantalla exactas. No incluyas nunca la contraseña de un proveedor, un token ni la dirección de una lista de reproducción.</p>
+            <p>Incluye la versión de Cedar, la plataforma de Apple, la tecnología de asistencia y la tarea o pantalla exacta. También puedes escribir a <a href="mailto:Cedarapp@hotmail.com">Cedarapp@hotmail.com</a>. No incluyas nunca contraseñas, tokens ni direcciones de listas de proveedores.</p>
             <a class="inline-action" href="/cedar-tv-updates/es/support/">Contactar con el soporte de Cedar</a>
-          </section>
-          <section>
-            <h2>Validación de versiones</h2>
-            <p>La lista de comprobación de lanzamiento abarca el primer inicio, la configuración de fuentes, la exploración de Inicio y de la biblioteca, la búsqueda, los controles de reproducción, Ajustes, la información de privacidad y la gestión de vinculación de dispositivos con las tecnologías de apoyo disponibles en cada plataforma. La validación no está completa hasta que esas tareas se superan en las compilaciones finales.</p>
           </section>
         </div>
       </main>
