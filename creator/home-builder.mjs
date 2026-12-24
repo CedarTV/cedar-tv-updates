@@ -6,7 +6,9 @@ import {openBranchBuilder} from './branch-builder.mjs';
 import {describeSource as describeCedar} from './home-preview.mjs';
 import {renderHome,folderAt,shapeNames,previewImageURL,renderHeroPreview,renderTitlePage,renderWhoIsWatching,addRailArrows} from './home-preview.mjs';
 import {cleanCedarSource} from './branch-options.mjs';
-import {cartAppLink,cartWebLink,itemFileURL,branchEntries,avatarEntry,isAvatarPath} from './creator-model.mjs';
+import {cartAppLink,cartWebLink,cartHandoffLink,itemFileURL,branchEntries,avatarEntry,isAvatarPath} from './creator-model.mjs';
+import {currentDevice,isSendDevice,sendDevices,sendPlan} from './send.mjs';
+import {qrMatrix} from './qr.mjs';
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 const button=(text,action,cls='text-button')=>{const b=el('button',cls,text);b.type='button';b.addEventListener('click',action);return b;};
@@ -153,27 +155,53 @@ function loadItem(id){if(!itemLoads.has(id))itemLoads.set(id,fetch(`items/${id}.
 async function pickFiles(){const ids=[...new Set(draft.rows.filter(r=>r.kind==='pick'&&r.enabled).map(r=>r.item.id))];itemErrors.clear();await Promise.all(ids.map(loadItem));return Object.fromEntries(itemFiles);}
 /** A single setup links straight to its file, which every Cedar build can import. */
 function shareLink(cart){const b=branchEntries(cart);return b.length===1&&!avatarEntry(cart)?itemFileURL(b[0].id):cartWebLink(cart);}
-$('export-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('export-link-url').value);$('export-error').textContent='Link copied. In Cedar, paste it into Home & Branches → Import from Link.';}catch{$('export-link-url').focus();$('export-link-url').select();$('export-error').textContent='Select and copy the link above.';}});
-$('export').addEventListener('click',async()=>{try{const button=$('export');button.disabled=true;let items;try{items=await pickFiles();}finally{button.disabled=false;}
+// MARK: Send to Cedar
+// One question first: which device. The steps for it come from send.mjs. Files, links and the locked
+// profile file stay under "More ways". `sending` is what the open dialog sends: Your Home, or the
+// setups in a link opened from another device's QR code.
+const sendKey='cedar-creator-send-device',here=currentDevice(globalThis.navigator);
+let sending=null,sendDevice=null;
+function sendText(text){return text.split('**').map((part,i)=>i%2?el('strong','',part):part);}
+function qrImage(text){const m=qrMatrix(text);if(!m)return null;const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');svg.setAttribute('viewBox',`-4 -4 ${m.length+8} ${m.length+8}`);svg.setAttribute('shape-rendering','crispEdges');path.setAttribute('d',m.flatMap((r,y)=>r.flatMap((on,x)=>on?[`M${x} ${y}h1v1h-1z`]:[])).join(''));svg.append(path);return svg;}
+async function copyText(text,done){try{await navigator.clipboard.writeText(text);$('send-status').textContent=done;}catch{$('send-typed').hidden=false;$('send-link').textContent=text;getSelection().selectAllChildren($('send-link'));$('send-status').textContent='Copy the selected link.';}}
+function renderSend(){const cart=sending.cart,plan=sendPlan(sendDevice,{here,link:!!cart});
+ $('send-devices').replaceChildren(...sendDevices.map(([id,name,note])=>{const label=el('label','send-device'),input=el('input');input.type='radio';input.name='send-device';input.value=id;input.checked=id===sendDevice;input.addEventListener('change',()=>{sendDevice=id;try{localStorage.setItem(sendKey,id);}catch{}renderSend();document.querySelector('input[name=send-device]:checked').focus();});const text=el('span','',name);if(note)text.append(' ',el('small','',note));label.append(input,text);return label;}));
+ // A Home of very many setups makes a link too long for a readable code, so it's copied instead.
+ const code=plan.scan?qrImage(cartHandoffLink(cart)):null,action=plan.scan&&!code?'copy':plan.action,steps=plan.scan&&!code?['Copy the link and open it on your iPhone or iPad.',...plan.steps.slice(1)]:plan.steps;
+ $('send-code').hidden=!code;$('send-code').replaceChildren(...(code?[code]:[]));$('send-steps').replaceChildren(...steps.map(t=>{const li=el('li');li.append(...sendText(t));return li;}));
+ for(const [id,name] of [['send-open','open'],['send-copy','copy'],['send-download','download']])$(id).hidden=action!==name||(name==='download'&&!preparedExport);
+ $('send-actions').hidden=!action;if(cart)$('send-open').href=cartAppLink(cart);
+ $('send-typed').hidden=!plan.typed;$('send-typed-note').textContent=plan.typed||'';$('send-link').textContent=cart?shareLink(cart):'';$('send-status').textContent='';}
+function openSend(what){sending=what;let saved=null;try{saved=localStorage.getItem(sendKey);}catch{}sendDevice=what.handoff&&here!=='other'?here:isSendDevice(saved)?saved:here!=='other'?here:/Android/.test(globalThis.navigator?.userAgent||'')?'android-tv':'iphone';
+ $('export-summary').textContent=what.summary;$('export-copy').hidden=!what.cart;$('send-edit').hidden=!what.handoff;$('export-more').hidden=!!what.handoff;$('export-more').open=!!what.locked;renderSend();
+ // A Home that only fits in a locked file has nothing to send another way.
+ document.querySelector('.send-devices').hidden=document.querySelector('.send-panel').hidden=!!what.lockedOnly;if(what.lockedOnly)$('send-actions').hidden=true;
+ $('export-dialog').showModal();document.querySelector('input[name=send-device]:checked')?.focus();}
+$('send-copy').addEventListener('click',()=>copyText(sendDevice==='android-tv'?shareLink(sending.cart):cartHandoffLink(sending.cart),'Link copied.'));
+$('export-copy').addEventListener('click',()=>copyText(shareLink(sending.cart),'Link copied. On iPhone, iPad or Mac you can paste it into Settings → Home Screen & Branches → Import from Link.'));
+$('send-download').addEventListener('click',downloadBranches);
+$('send-edit').addEventListener('click',()=>{const edit=sending.edit;$('export-dialog').close();edit?.();});
+$('export').addEventListener('click',async()=>{if(!draft.rows.length&&!draft.hero){say('Add a setup or a row first, then send it to Cedar.');return;}try{const button=$('export');button.disabled=true;let items;try{items=await pickFiles();}finally{button.disabled=false;}
  // Catalog-link rows go only in the locked profile file, so a Home of nothing else has no Branches file.
  const links=catalogLinkCount(draft);try{preparedExport=exportCedar(draft,new Date(),items);}catch(e){if(!links)throw e;preparedExport=null;}preparedProfileIssues=profileIssues(draft,items);
- const cart=preparedExport&&draftCart(draft);$('export-link').hidden=!cart;if(cart){$('export-open').href=cartAppLink(cart);$('export-link-url').value=shareLink(cart);}if(preparedExport&&draft.bundleID!==preparedExport.bundleID){draft.bundleID=preparedExport.bundleID;save();}
- const linkNote=links?`${links} catalog-link ${links===1?'row goes':'rows go'} only in the locked profile file.`:'';
- if(preparedExport){const {branchCount:b,groupCount:g}=preparedExport;const parts=[preparedExport.hero?'A hero':'',b?`${b} ${b===1?'Branch':'Branches'}`:'',g?`${g} ${g===1?'Branch Group':'Branch Groups'}`:''].filter(Boolean),list=parts.length>1?`${parts.slice(0,-1).join(', ')} and ${parts.at(-1)}`:parts[0];$('export-summary').textContent=`${list} ${parts.length===1&&(preparedExport.hero||b+g===1)?'is':'are'} ready for Cedar.${linkNote?` ${linkNote}`:''}`;}
- else $('export-summary').textContent=`${links} ${links===1?'row reads':'rows read'} a catalog link. Catalog links can carry your access token, so this Home goes to Cedar as a locked profile file.`;
- const branchesKind=document.querySelector('input[name=export-kind][value=branches]');branchesKind.disabled=!preparedExport;if(links||setupSections(importedSetup).length)document.querySelector('input[name=export-kind][value=profile]').checked=true;
- showExportKind();$('export-dialog').showModal();}catch(e){say(e.message);}});
+ const cart=preparedExport&&draftCart(draft);if(preparedExport&&draft.bundleID!==preparedExport.bundleID){draft.bundleID=preparedExport.bundleID;save();}
+ const linkNote=links?`${links} catalog-link ${links===1?'row goes':'rows go'} only in the locked profile file, under More ways.`:'';let summary;
+ if(preparedExport){const {branchCount:b,groupCount:g}=preparedExport;const parts=[preparedExport.hero?'A hero':'',g?`${g} ${g===1?'group':'groups'}`:'',b?`${b} ${b===1?'row':'rows'}`:''].filter(Boolean),list=parts.length>1?`${parts.slice(0,-1).join(', ')} and ${parts.at(-1)}`:parts[0];summary=`${list} ready to go.${linkNote?` ${linkNote}`:''}`;}
+ else summary=`${links} ${links===1?'row reads':'rows read'} a catalog link. Catalog links can carry your access token, so this Home goes to Cedar as a locked profile file.`;
+ const branchesKind=document.querySelector('input[name=export-kind][value=branches]'),locked=!!links||!!setupSections(importedSetup).length;branchesKind.disabled=!preparedExport;if(locked)document.querySelector('input[name=export-kind][value=profile]').checked=true;
+ showExportKind();openSend({cart,summary,locked:locked||!!preparedExport?.issues.length,lockedOnly:!preparedExport});}catch(e){say(e.message);}});
 const exportKind=()=>document.querySelector('input[name=export-kind]:checked')?.value||'branches';
 /** What the chosen file leaves out. */
 function renderExportNotes(profile){const issues=profile?preparedProfileIssues:preparedExport?.issues||[];$('export-notes').hidden=!issues.length;$('export-note-count').textContent=`${issues.length} ${issues.length===1?'item':'items'} left out`;$('export-note-list').replaceChildren(...issues.slice(0,100).map(i=>el('li','',i)));$('export-notes').open=!!issues.length;}
 /** Logins from an imported setup export. Each section is chosen on its own and never leaves this page except inside the locked file. */
 function renderSetupChoices(){const sections=setupSections(importedSetup);$('export-setup').hidden=!sections.length;$('export-setup-list').replaceChildren(...sections.map(s=>{const label=el('label','import-choice'),content=el('span');content.append(el('strong','',s.title),el('small','',s.detail));label.append(checkbox(`Include ${s.title}`,setupChoice.has(s.id),v=>{if(v)setupChoice.add(s.id);else setupChoice.delete(s.id);}),content);return label;}));}
 const chosenSetup=()=>importedSetup&&{sources:setupChoice.has('sources')?importedSetup.sources:[],mediaServers:setupChoice.has('mediaServers')?importedSetup.mediaServers:[],apiKeys:setupChoice.has('apiKeys')?importedSetup.apiKeys:{}};
-function showExportKind(){const profile=exportKind()==='profile';renderExportNotes(profile);if(profile)renderSetupChoices();$('export-profile').hidden=!profile;$('export-steps-profile').hidden=!profile;$('export-steps-branches').hidden=profile;$('export-error').textContent='';$('download-export').textContent=profile?'Download locked profile file':'Download .cedar file';if(profile&&!$('export-ties').value&&importedTies.length){$('export-ties').value=importedTies.map(t=>t.url).join('\n');$('export-ties-note').textContent=`Found ${importedTies.length} Tobacco Tie ${importedTies.length===1?'link':'links'} in the file you imported. These are your own addresses and may contain your access token. They are only ever saved inside the locked file, on this device. Nothing is uploaded.`;}}
+function showExportKind(){const profile=exportKind()==='profile';renderExportNotes(profile);if(profile)renderSetupChoices();$('export-profile').hidden=!profile;$('export-steps-profile').hidden=!profile;$('export-error').textContent='';$('download-export').textContent=profile?'Download locked profile file':'Download .cedar file';if(profile&&!$('export-ties').value&&importedTies.length){$('export-ties').value=importedTies.map(t=>t.url).join('\n');$('export-ties-note').textContent=`Found ${importedTies.length} Tobacco Tie ${importedTies.length===1?'link':'links'} in the file you imported. These are your own addresses and may contain your access token. They are only ever saved inside the locked file, on this device. Nothing is uploaded.`;}}
 for(const input of document.querySelectorAll('input[name=export-kind]'))input.addEventListener('change',showExportKind);
 /** Reads each manifest so rows can be matched to it. A manifest that can't be read still goes in the file; Cedar fetches it on import. */
 async function describeTies(links){const known=new Map(importedTies.map(t=>[t.url,t]));return Promise.all(links.map(async({url})=>{const tie={...(known.get(url)||{}),url};if(tie.manifestID)return tie;try{const r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)});if(r.ok){const m=await r.json();if(typeof m.id==='string')tie.manifestID=m.id;if(typeof m.name==='string'&&!tie.name)tie.name=m.name.slice(0,200);}}catch{}return tie;}));}
-$('download-export').addEventListener('click',async()=>{if(exportKind()==='branches'){if(preparedExport){download(preparedExport.document,cedarFileName(preparedExport.document.title));say('Your .cedar file is downloaded. Open it in Cedar, or import it from Home Screen & Branches.');$('export-dialog').close();}return;}
+function downloadBranches(){if(!preparedExport)return;download(preparedExport.document,cedarFileName(preparedExport.document.title));$('send-status').textContent='Downloaded.';}
+$('download-export').addEventListener('click',async()=>{if(exportKind()==='branches'){downloadBranches();return;}
  const passphrase=$('export-passphrase').value;if(passphrase.length<8){$('export-error').textContent='Choose a passphrase of at least 8 characters.';return;}if(passphrase!==$('export-confirm').value){$('export-error').textContent='The passphrases don’t match.';return;}
  const button=$('download-export');button.disabled=true;$('export-error').textContent='Locking your file…';
  try{const ties=await describeTies(parseTobaccoTieLinks($('export-ties').value));const result=await exportCedarProfile(draft,{passphrase,ties,items:await pickFiles(),setup:chosenSetup()});download(result.document,cedarFileName(draft.title));const linked=(result.linkedRows?` ${result.linkedRows} ${result.linkedRows===1?'row reads':'rows read'} your Tobacco Ties.`:'')+(result.catalogRows?` ${result.catalogRows} ${result.catalogRows===1?'row reads':'rows read'} your catalog links.`:'');const logins=setupSentence(setupSections(chosenSetup()));say(`Your locked profile file is downloaded.${logins?` It includes ${logins}.`:''}${linked} In Cedar, open Profiles → Import Profile and enter your passphrase.`);$('export-passphrase').value='';$('export-confirm').value='';$('export-error').textContent='';$('export-dialog').close();}
@@ -208,6 +236,8 @@ export const home={
  /** Switches the preview to Home, a title page ("title") or Who's watching ("who"). */
  showScreen(name){if(['home','title','who'].includes(name)){screen=name;renderPreview();}},
  onChange(f){listeners.add(f);},
+ /** Opens Send to Cedar for setups in a link from another device, without touching Your Home. */
+ sendCart(cart,names,edit){preparedExport=null;openSend({cart,handoff:true,edit,summary:`${new Intl.ListFormat('en').format(names)} ready to go.`});},
  /** Lookups from the loaded catalog, so picks show their covers and current titles. */
  connect(hooks){({describePick=describePick,describeAvatar=describeAvatar,describeBadgePack=describeBadgePack,badgeImages=badgeImages,openSetup=openSetup,showTab=showTab,previewSteps=previewSteps,previewClosed=previewClosed,revealRow=revealRow}=hooks);for(const r of draft.rows)if(r.kind==='pick'){const t=describePick(r.item)?.title;if(t)r.title=t;}render();},
 };

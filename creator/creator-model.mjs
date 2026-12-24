@@ -150,6 +150,8 @@ export function cartQuery(cart) {
   return query.toString();
 }
 export const cartWebLink = cart => `${siteBase}creator/?${cartQuery(cart)}`;
+/// Opens this page on another device, straight at Send to Cedar. Cedar ignores `tab`, so it can be pasted there too.
+export const cartHandoffLink = cart => `${siteBase}creator/?${cartQuery(cart)}&tab=send`;
 export const cartAppLink = cart => `${appCartBase}?${cartQuery(cart)}`;
 
 /// Reads a cart from a query string. Unknown or malformed items are dropped, never guessed. An item

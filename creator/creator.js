@@ -490,16 +490,19 @@ async function start() {
   // A shared Creator link (…/creator/?i=…&a=…) opened in a browser adds its picks to Your Home.
   if (query.has("i") || query.has("a") || query.has("b")) {
     const shared = parseCart(location.search, knownItemIDs(), replaced).filter(entry => entry.type !== "avatar" || avatarsByPath.has(entry.id));
-    if (shared.length && (!home.counts().rows || confirm("Add the shared setups to Your Home?"))) {
+    const addShared = () => {
       for (const entry of shared) {
         if (entry.type === "avatar") home.setAvatar(entry.id);
         else if (entry.type === "badges") home.setBadgePack(entry.id);
         else home.add(entry, describe(entry)?.title);
       }
       selectTab("home");
-    }
+    };
+    // The QR code in Send to Cedar opens this page on a phone with ?tab=send: offer it to Cedar right away.
+    if (shared.length && requestedTab === "send") home.sendCart(shared, shared.map(entry => describe(entry)?.title || (entry.type === "avatar" ? "Profile photo" : "Source badges")), addShared);
+    else if (shared.length && (!home.counts().rows || confirm("Add the shared setups to Your Home?"))) addShared();
     const url = new URL(location.href);
-    url.searchParams.delete("i"); url.searchParams.delete("a"); url.searchParams.delete("b");
+    url.searchParams.delete("i"); url.searchParams.delete("a"); url.searchParams.delete("b"); if (requestedTab === "send") url.searchParams.delete("tab");
     history.replaceState(null, "", url);
   }
   renderSetupFilters();
