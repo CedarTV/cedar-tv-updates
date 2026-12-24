@@ -101,10 +101,10 @@ function homeRow(branch,open,edit){
  const actions=open?[button('See all',()=>open([]))]:[];if(edit)actions.push(button('Edit',edit));
  if(isGroup(branch)){
   const shape=cardShape(branch),folders=branch.folderOptions||[];
-  row.append(heading(branch.title,`Branch Group · ${folders.length} ${folders.length===1?'branch':'branches'} · ${shapeNames[shape]}`,actions));
+  row.append(heading(branch.title,`Group · ${folders.length} ${folders.length===1?'row':'rows'} · ${shapeNames[shape]}`,actions));
   const rail=el('div',`group-rail ${style} shape-${shape}`);
   folders.forEach((f,i)=>rail.append(folderCard(f,shape,branch.cardStyle,()=>open?.([i]))));
-  if(!folders.length)rail.append(el('p','empty','No branches in this group.'));
+  if(!folders.length)rail.append(el('p','empty','No rows in this group.'));
   row.append(rail);return row;
  }
  row.append(heading(branch.title,`${styleNames[style]} · ${describeSource(branch)}`,actions));
@@ -140,11 +140,11 @@ function page(branch,entry,on){
  // A poster or square cover has no backdrop to give, so it sits beside the title over a blur of itself.
  if(trail.length&&backdrop)hero.append(image(backdrop,'page-hero-art'));
  else if(trail.length&&folder.coverImageURL){hero.classList.add('with-cover');hero.append(image(folder.coverImageURL,'page-hero-art blurred'),image(folder.coverImageURL,`page-hero-cover shape-${cardShape({folderOptions:[folder]})}`));}
- const copy=el('div','page-hero-copy');copy.append(el('p','eyebrow-dark',trail.length?(trail.at(-2)?.title||branch.title):'Branch Group'));
+ const copy=el('div','page-hero-copy');copy.append(el('p','eyebrow-dark',trail.length?(trail.at(-2)?.title||branch.title):'Group'));
  if(trail.length&&folder.titleLogoURL){const logo=image(folder.titleLogoURL,'page-logo');logo.alt=folder.title;copy.append(logo);}else copy.append(el('h2','',folder.title));
  const children=folder.folderOptions||[];
  const sources=children.length?[]:folderSources(folder);
- copy.append(el('p','',children.length?`${children.length} ${children.length===1?'branch':'branches'} · ${shapeNames[cardShape(folder)]}`:`${sources.length} ${sources.length===1?'row':'rows'} · ${branch.browseLayout==='chips-and-grid'?'Chips & grid':'Rows'}`));
+ copy.append(el('p','',children.length?`${children.length} ${children.length===1?'row':'rows'} · ${shapeNames[cardShape(folder)]}`:`${sources.length} ${sources.length===1?'row':'rows'} · ${branch.browseLayout==='chips-and-grid'?'Chips & grid':'Rows'}`));
  hero.append(copy);out.push(hero);
  if(children.length){const shape=cardShape(folder),grid=el('div',`folder-grid shape-${shape}`);children.forEach((f,i)=>grid.append(folderCard(f,shape,branch.cardStyle,()=>on.open([...entry.path,i]))));out.push(grid);}
  else out.push(...sourceRows(sources,branch.browseLayout,entry.chip,on.chip));

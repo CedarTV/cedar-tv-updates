@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8">
     <base href="/cedar-tv-updates/">
-    <script type="application/json" id="cedar-strings">{"Download for Android TV":"Скачать для Android TV","Coming soon":"Скоро","Public beta":"Публичная бета","Available now":"Доступно сейчас","Early beta":"Ранняя бета","Version {version} · Build {build}":"Версия {version} · Сборка {build}","Updated {date}":"Обновлено: {date}","Join the {device} beta":"Присоединиться к бете {device}","What’s on":"В эфире","ON NOW":"СЕЙЧАС","{minutes}m left":"осталось {minutes} мин","EARLIER":"РАНЬШЕ","LATER":"ПОЗЖЕ","Today":"Сегодня","Add a short summary (at least 3 characters).":"Добавьте краткое описание (не менее 3 символов).","Add a few more details (at least 10 characters).":"Добавьте ещё немного подробностей (не менее 10 символов).","Choose which app this is about.":"Выберите, к какому приложению это относится.","The app version should look like 1.0.0 (81).":"Версия приложения должна выглядеть так: 1.0.0 (81).","Shorten the staff-only details to 1,000 characters.":"Сократите подробности для сотрудников до 1000 символов.","That was quick. Wait a minute, then try again.":"Слишком быстро. Подождите минуту и повторите попытку.","You’ve sent a lot today. Please try again tomorrow.":"Вы сегодня отправили слишком много. Повторите попытку завтра.","Sending…":"Отправка…","That didn’t send. Please try again, or post it on Discord.":"Не удалось отправить. Повторите попытку или опубликуйте это в Discord.","Couldn’t reach the feedback service. Check your connection and try again.":"Не удалось связаться с сервисом обратной связи. Проверьте подключение и повторите попытку."}</script>
+    <script type="application/json" id="cedar-strings">{"Download for Android TV":"Скачать для Android TV","Coming soon":"Скоро","Public beta":"Публичная бета","Available now":"Доступно сейчас","Early beta":"Ранняя бета","Version {version} · Build {build}":"Версия {version} · Сборка {build}","Updated {date}":"Обновлено: {date}","Join the {device} beta":"Присоединиться к бете {device}","Add a short summary (at least 3 characters).":"Добавьте краткое описание (не менее 3 символов).","Add a few more details (at least 10 characters).":"Добавьте ещё немного подробностей (не менее 10 символов).","Choose which app this is about.":"Выберите, к какому приложению это относится.","The app version should look like 1.0.0 (81).":"Версия приложения должна выглядеть так: 1.0.0 (81).","Shorten the staff-only details to 1,000 characters.":"Сократите подробности для сотрудников до 1000 символов.","That was quick. Wait a minute, then try again.":"Слишком быстро. Подождите минуту и повторите попытку.","You’ve sent a lot today. Please try again tomorrow.":"Вы сегодня отправили слишком много. Повторите попытку завтра.","Sending…":"Отправка…","That didn’t send. Please try again, or post it on Discord.":"Не удалось отправить. Повторите попытку или опубликуйте это в Discord.","Couldn’t reach the feedback service. Check your connection and try again.":"Не удалось связаться с сервисом обратной связи. Проверьте подключение и повторите попытку."}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#08090b">
+    <meta name="theme-color" content="#000000">
     <meta name="description" content="Cedar — медиаплеер для Android TV, Google TV, Fire TV, iPhone, iPad, Apple TV и Mac.">
     <meta name="robots" content="index,follow">
     <meta name="application-name" content="Cedar">
@@ -56,233 +56,109 @@
         <button class="cedar-menu-toggle" type="button" aria-expanded="false" aria-controls="cedar-menu">Меню</button>
         <div class="cedar-menu" id="cedar-menu">
           <nav class="cedar-nav" aria-label="Основная навигация">
-            <a href="/cedar-tv-updates/ru/">Главная</a>
             <a href="/cedar-tv-updates/ru/features/">Возможности</a>
-            <a href="/cedar-tv-updates/releases/">Что нового</a>
             <a href="/cedar-tv-updates/creator/">Creator</a>
-            <a href="/cedar-tv-updates/create-tobacco-tie/">Cedar Library</a>
+            <a href="/cedar-tv-updates/releases/">Что нового</a>
             <a href="/cedar-tv-updates/ru/support/">Поддержка</a>
-          </nav>
-          <div class="cedar-header-actions">
-            <label class="cedar-theme">Тема
-              <select aria-label="Цветовая тема" data-theme-select>
-                <option value="system">Системная</option>
-                <option value="light">Светлая</option>
-                <option value="dark">Тёмная</option>
-              </select>
-            </label>
-            <details class="cedar-language" data-i18n-skip>
-              <summary aria-label="Язык: Русский"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.6 9h16.8M3.6 15h16.8M12 3c-2.4 2.5-3.6 5.5-3.6 9s1.2 6.5 3.6 9c2.4-2.5 3.6-5.5 3.6-9S14.4 5.5 12 3z"/></svg><span lang="ru" dir="ltr">Русский</span></summary>
-              <ul class="cedar-language-menu" translate="no">
-                <li><a href="/cedar-tv-updates/" hreflang="en" lang="en" dir="ltr" data-available>English</a></li>
-                <li><a href="/cedar-tv-updates/de/" hreflang="de" lang="de" dir="ltr" data-available data-offer="Diese Seite auf Deutsch lesen" data-dismiss="Schließen">Deutsch</a></li>
-                <li><a href="/cedar-tv-updates/es/" hreflang="es" lang="es" dir="ltr" data-available data-offer="Leer esta página en español" data-dismiss="Cerrar">Español (España)</a></li>
-                <li><a href="/cedar-tv-updates/es-419/" hreflang="es-419" lang="es-419" dir="ltr" data-available data-offer="Leer esta página en español" data-dismiss="Cerrar">Español (Latinoamérica)</a></li>
-                <li><a href="/cedar-tv-updates/fr/" hreflang="fr" lang="fr" dir="ltr" data-available data-offer="Lire cette page en français" data-dismiss="Fermer">Français</a></li>
-                <li><a href="/cedar-tv-updates/it/" hreflang="it" lang="it" dir="ltr" data-available data-offer="Leggi questa pagina in italiano" data-dismiss="Chiudi">Italiano</a></li>
-                <li><a href="/cedar-tv-updates/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr" data-available data-offer="Ler esta página em português" data-dismiss="Fechar">Português (Brasil)</a></li>
-                <li><a href="/cedar-tv-updates/pl/" hreflang="pl" lang="pl" dir="ltr" data-available data-offer="Przeczytaj tę stronę po polsku" data-dismiss="Zamknij">Polski</a></li>
-                <li><a href="/cedar-tv-updates/tr/" hreflang="tr" lang="tr" dir="ltr" data-available data-offer="Bu sayfayı Türkçe okuyun" data-dismiss="Kapat">Türkçe</a></li>
-                <li><a href="/cedar-tv-updates/ru/" hreflang="ru" lang="ru" dir="ltr" aria-current="true" data-available data-offer="Читать эту страницу на русском" data-dismiss="Закрыть">Русский</a></li>
-                <li><a href="/cedar-tv-updates/ar/" hreflang="ar" lang="ar" dir="rtl" data-available data-offer="اقرأ هذه الصفحة بالعربية" data-dismiss="إغلاق">العربية</a></li>
-                <li><a href="/cedar-tv-updates/ja/" hreflang="ja" lang="ja" dir="ltr" data-available data-offer="このページを日本語で読む" data-dismiss="閉じる">日本語</a></li>
-              </ul>
-            </details>
             <a class="cedar-download" href="/cedar-tv-updates/ru/#download">Получить Cedar</a>
-          </div>
+          </nav>
         </div>
       </header>
 
     <main id="main">
       <section class="home-hero" aria-labelledby="hero-title">
-        <div class="home-hero-inner">
-          <p class="eyebrow">Cedar на каждом экране</p>
+        <div class="hero-copy">
           <h1 id="hero-title">Ваше медиа — как в кино.</h1>
-          <p class="hero-lede">Смотрите фильмы, сериалы и прямой эфир из источников, которыми вы вправе пользоваться.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="/cedar-tv-updates/ru/#download" data-get-cedar>Получить Cedar</a>
-          </div>
+          <p class="lede">Смотрите фильмы, сериалы и прямой эфир из источников, которыми вы вправе пользоваться.</p>
+          <div class="get-actions">
+              <a class="button button-primary" href="/cedar-tv-updates/ru/#download" data-get-cedar>Получить Cedar</a>
+              <div class="get-others">
+                <a class="button" data-for="iphone ipad" href="https://testflight.apple.com/join/4A7sZ4q2">iPhone &amp; iPad</a>
+                <a class="button" data-for="apple-tv" href="https://testflight.apple.com/join/4A7sZ4q2">Apple TV</a>
+                <a class="button" data-for="mac" href="https://testflight.apple.com/join/4A7sZ4q2">Mac</a>
+                <a class="button" data-for="android-tv" href="/cedar-tv-updates/ru/#android-tv">Android TV <small>Ранняя бета</small></a>
+              </div>
+            </div>
           <p class="hero-meta"><span>Бесплатно</span><span>Без рекламы</span><span>Для просмотра не нужен аккаунт</span></p>
         </div>
-
-        <div class="hero-gallery" id="in-the-app" role="region" aria-labelledby="in-the-app-title">
-          <div class="gallery-header">
-            <h2 class="gallery-heading" id="in-the-app-title">В приложении</h2>
-            <label class="device-picker" data-device-picker hidden>
-              <span id="hero-device-label">Устройство</span>
-              <select aria-labelledby="hero-device-label">
-                <option value="apple-tv">Apple TV</option>
-                <option value="mac">Mac</option>
-                <option value="ipad">iPad</option>
-                <option value="iphone">iPhone</option>
-                <option value="android-tv">Android TV</option>
-              </select>
-            </label>
-          </div>
-          <div class="gallery-view">
-            <div class="device-panel" id="device-apple-tv" role="tabpanel" aria-labelledby="tab-apple-tv" data-device-panel="apple-tv">
-              <h3 class="device-name">Apple TV</h3>
-              <div class="device-stage frame-tv">
-                <figure data-shot="home"><img src="assets/screens/apple-tv-home.webp" srcset="assets/screens/apple-tv-home-960.webp 960w, assets/screens/apple-tv-home.webp 1920w" sizes="(max-width: 820px) calc(100vw - 32px), (max-width: 1260px) 56vw, 712px" alt="Главный экран Cedar на Apple TV: баннер и ряд постеров" width="1920" height="1080" decoding="async" loading="lazy"><figcaption>Главная: баннер сверху, а под ним ваши Ветки.</figcaption></figure>
-                <figure data-shot="detail"><img src="assets/screens/apple-tv-detail.webp" srcset="assets/screens/apple-tv-detail-960.webp 960w, assets/screens/apple-tv-detail.webp 1920w" sizes="(max-width: 820px) calc(100vw - 32px), (max-width: 1260px) 56vw, 712px" alt="Страница сериала в Cedar на Apple TV" width="1920" height="1080" loading="lazy"><figcaption>Страница названия: обложка, сведения, сезоны и эпизоды.</figcaption></figure>
-                <figure data-shot="guide"><img src="assets/screens/apple-tv-guide.webp" srcset="assets/screens/apple-tv-guide-960.webp 960w, assets/screens/apple-tv-guide.webp 1920w" sizes="(max-width: 820px) calc(100vw - 32px), (max-width: 1260px) 56vw, 712px" alt="Телегид Cedar на Apple TV" width="1920" height="1080" loading="lazy"><figcaption>Программа передач: все каналы, что идёт сейчас и что дальше.</figcaption></figure>
-                <figure data-shot="search"><img src="assets/screens/apple-tv-search.webp" srcset="assets/screens/apple-tv-search-960.webp 960w, assets/screens/apple-tv-search.webp 1920w" sizes="(max-width: 820px) calc(100vw - 32px), (max-width: 1260px) 56vw, 712px" alt="Поиск Cedar на Apple TV" width="1920" height="1080" loading="lazy"><figcaption>Поиск: популярные фильмы и сериалы ещё до того, как вы начали вводить запрос.</figcaption></figure>
-                <figure data-shot="branches"><img src="assets/screens/apple-tv-branches.webp" srcset="assets/screens/apple-tv-branches-960.webp 960w, assets/screens/apple-tv-branches.webp 1920w" sizes="(max-width: 820px) calc(100vw - 32px), (max-width: 1260px) 56vw, 712px" alt="Редактирование Ветки на главном экране Cedar на Apple TV" width="1920" height="1080" loading="lazy"><figcaption>Ветки: выберите, что показывает ряд на главном экране и как он выглядит.</figcaption></figure>
-              </div>
-            </div>
-
-            <div class="device-panel" id="device-mac" role="tabpanel" aria-labelledby="tab-mac" data-device-panel="mac">
-              <h3 class="device-name">Mac</h3>
-              <div class="device-stage frame-mac">
-                <figure data-shot="home"><img src="assets/screens/mac-home.webp" srcset="assets/screens/mac-home-800.webp 800w, assets/screens/mac-home.webp 1280w" sizes="(max-width: 820px) calc(100vw - 32px), 650px" alt="Главный экран Cedar в окне на Mac" width="1280" height="820" loading="lazy"><figcaption>Главная: баннер сверху, а под ним ваши Ветки.</figcaption></figure>
-                <figure data-shot="detail"><img src="assets/screens/mac-detail.webp" srcset="assets/screens/mac-detail-800.webp 800w, assets/screens/mac-detail.webp 1280w" sizes="(max-width: 820px) calc(100vw - 32px), 650px" alt="Страница сериала в Cedar на Mac с рядом эпизодов" width="1280" height="820" loading="lazy"><figcaption>Страница названия: обложка, сведения, сезоны и эпизоды.</figcaption></figure>
-                <figure data-shot="guide"><img src="assets/screens/mac-guide.webp" srcset="assets/screens/mac-guide-800.webp 800w, assets/screens/mac-guide.webp 1280w" sizes="(max-width: 820px) calc(100vw - 32px), 650px" alt="Телегид Cedar на Mac" width="1280" height="820" loading="lazy"><figcaption>Программа передач: все каналы, что идёт сейчас и что дальше.</figcaption></figure>
-                <figure data-shot="search"><img src="assets/screens/mac-search.webp" srcset="assets/screens/mac-search-800.webp 800w, assets/screens/mac-search.webp 1280w" sizes="(max-width: 820px) calc(100vw - 32px), 650px" alt="Поиск Cedar на Mac" width="1280" height="820" loading="lazy"><figcaption>Поиск: популярные фильмы и сериалы ещё до того, как вы начали вводить запрос.</figcaption></figure>
-                <figure data-shot="branches"><img src="assets/screens/mac-branches.webp" srcset="assets/screens/mac-branches-800.webp 800w, assets/screens/mac-branches.webp 1280w" sizes="(max-width: 820px) calc(100vw - 32px), 650px" alt="Редактирование Ветки на главном экране Cedar на Mac" width="1280" height="820" loading="lazy"><figcaption>Ветки: выберите, что показывает ряд на главном экране и как он выглядит.</figcaption></figure>
-              </div>
-            </div>
-
-            <div class="device-panel" id="device-ipad" role="tabpanel" aria-labelledby="tab-ipad" data-device-panel="ipad">
-              <h3 class="device-name">iPad</h3>
-              <div class="device-stage frame-tablet">
-                <figure data-shot="home"><img src="assets/screens/ipad-home.webp" srcset="assets/screens/ipad-home-760.webp 760w, assets/screens/ipad-home.webp 1032w" sizes="(max-width: 500px) 88vw, 440px" alt="Главный экран Cedar на iPad" width="1032" height="1376" loading="lazy"><figcaption>Главная: баннер сверху, а под ним ваши Ветки.</figcaption></figure>
-                <figure data-shot="detail"><img src="assets/screens/ipad-detail.webp" srcset="assets/screens/ipad-detail-760.webp 760w, assets/screens/ipad-detail.webp 1032w" sizes="(max-width: 500px) 88vw, 440px" alt="Страница сериала в Cedar на iPad" width="1032" height="1376" loading="lazy"><figcaption>Страница названия: обложка, сведения, сезоны и эпизоды.</figcaption></figure>
-                <figure data-shot="guide"><img src="assets/screens/ipad-guide.webp" srcset="assets/screens/ipad-guide-760.webp 760w, assets/screens/ipad-guide.webp 1032w" sizes="(max-width: 500px) 88vw, 440px" alt="Телегид Cedar на iPad" width="1032" height="1376" loading="lazy"><figcaption>Программа передач: все каналы, что идёт сейчас и что дальше.</figcaption></figure>
-                <figure data-shot="search" class="is-landscape"><img src="assets/screens/ipad-search.webp" srcset="assets/screens/ipad-search-800.webp 800w, assets/screens/ipad-search.webp 1376w" sizes="(max-width: 730px) 88vw, 640px" alt="Поиск Cedar на iPad в альбомной ориентации" width="1376" height="1032" loading="lazy"><figcaption>Поиск: популярные фильмы и сериалы ещё до того, как вы начали вводить запрос.</figcaption></figure>
-                <figure data-shot="branches"><img src="assets/screens/ipad-branches.webp" srcset="assets/screens/ipad-branches-760.webp 760w, assets/screens/ipad-branches.webp 1032w" sizes="(max-width: 500px) 88vw, 440px" alt="Редактирование Ветки на главном экране Cedar на iPad" width="1032" height="1376" loading="lazy"><figcaption>Ветки: выберите, что показывает ряд на главном экране и как он выглядит.</figcaption></figure>
-              </div>
-            </div>
-
-            <div class="device-panel" id="device-iphone" role="tabpanel" aria-labelledby="tab-iphone" data-device-panel="iphone">
-              <h3 class="device-name">iPhone</h3>
-              <div class="device-stage frame-phone">
-                <figure data-shot="home"><img src="assets/screens/iphone-home.webp" alt="Главный экран Cedar на iPhone" width="660" height="1434" loading="lazy"><figcaption>Главная: баннер сверху, а под ним ваши Ветки.</figcaption></figure>
-                <figure data-shot="detail"><img src="assets/screens/iphone-detail.webp" alt="Страница сериала в Cedar на iPhone с кнопкой «Продолжить» и эпизодами" width="660" height="1434" loading="lazy"><figcaption>Страница названия: обложка, сведения, сезоны и эпизоды.</figcaption></figure>
-                <figure data-shot="guide"><img src="assets/screens/iphone-guide.webp" alt="Телегид Cedar на iPhone" width="660" height="1434" loading="lazy"><figcaption>Программа передач: все каналы, что идёт сейчас и что дальше.</figcaption></figure>
-                <figure data-shot="search"><img src="assets/screens/iphone-search.webp" alt="Поиск Cedar на iPhone" width="660" height="1434" loading="lazy"><figcaption>Поиск: популярные фильмы и сериалы ещё до того, как вы начали вводить запрос.</figcaption></figure>
-                <figure data-shot="branches"><img src="assets/screens/iphone-branches.webp" alt="Редактирование Ветки на главном экране Cedar на iPhone" width="660" height="1434" loading="lazy"><figcaption>Ветки: выберите, что показывает ряд на главном экране и как он выглядит.</figcaption></figure>
-              </div>
-            </div>
-
-            <div class="device-panel" id="device-android-tv" role="tabpanel" aria-labelledby="tab-android-tv" data-device-panel="android-tv">
-              <h3 class="device-name">Android TV</h3>
-              <div class="device-stage frame-tv">
-                <figure data-shot="home"><img src="assets/cedar-home.webp" srcset="assets/cedar-home-960.webp 960w, assets/cedar-home.webp 1920w" sizes="(max-width: 820px) calc(100vw - 32px), (max-width: 1260px) 56vw, 712px" alt="Кинематографичный главный экран Cedar с подробными сведениями и обложками" width="1920" height="1080" loading="lazy"><figcaption>Главная на Android TV: ряды с крупными обложками, оценками и подробностями.</figcaption></figure>
-                <figure data-shot="detail"><img src="assets/cedar-detail.webp" srcset="assets/cedar-detail-960.webp 960w, assets/cedar-detail.webp 1920w" sizes="(max-width: 820px) calc(100vw - 32px), (max-width: 1260px) 56vw, 712px" alt="Страница фильма в Cedar: обложки, сведения и кнопки воспроизведения" width="1920" height="1080" loading="lazy"><figcaption>У каждого названия есть всё нужное: обложки, оценки, актёры, сезоны и источники.</figcaption></figure>
-              </div>
-            </div>
-          </div>
-          <div class="gallery-controls">
-            <div class="device-tabs" role="tablist" aria-label="Устройство" data-device-tabs hidden>
-              <button type="button" role="tab" id="tab-apple-tv" aria-controls="device-apple-tv" aria-selected="true" data-device="apple-tv">Apple TV</button>
-              <button type="button" role="tab" id="tab-mac" aria-controls="device-mac" aria-selected="false" data-device="mac">Mac</button>
-              <button type="button" role="tab" id="tab-ipad" aria-controls="device-ipad" aria-selected="false" data-device="ipad">iPad</button>
-              <button type="button" role="tab" id="tab-iphone" aria-controls="device-iphone" aria-selected="false" data-device="iphone">iPhone</button>
-              <button type="button" role="tab" id="tab-android-tv" aria-controls="device-android-tv" aria-selected="false" data-device="android-tv">Android TV</button>
-            </div>
-            <div class="shot-tabs" role="group" aria-label="Экран" data-shot-tabs hidden>
-              <button type="button" aria-pressed="true" data-shot="home">Главная</button>
-              <button type="button" aria-pressed="false" data-shot="detail">Сведения о фильме или сериале</button>
-              <button type="button" aria-pressed="false" data-shot="guide">Телепрограмма</button>
-              <button type="button" aria-pressed="false" data-shot="search">Поиск</button>
-              <button type="button" aria-pressed="false" data-shot="branches">Ветки</button>
-            </div>
-          </div>
-          <p class="shot-caption" aria-live="polite" data-shot-caption></p>
-        </div>
-
-        <p class="compatibility">Android TV · Google TV · Fire TV · iPhone · iPad · Apple TV · Mac</p>
-      </section>
-
-      <section class="band" id="whats-on" aria-labelledby="whats-on-title">
-        <div class="row-head">
-          <h2 class="row-title" id="whats-on-title">В эфире</h2>
-          <p class="row-sub">Всё, что умеет Cedar, в виде собственной телепрограммы. Выберите передачу, чтобы прочитать о ней.</p>
-          <p class="row-sub"><a href="/cedar-tv-updates/ru/features/">Все возможности ›</a></p>
-        </div>
-        <div class="epg" data-epg>
-          <ol class="epg-source">
-            <li data-tint="green" data-icon="home">
-              <h3>Главная</h3>
-              <p>Ветки и баннер</p>
-              <ol>
-                <li data-span="3"><h4>Ветки на ваш вкус</h4><p>Главная состоит из Веток, которыми вы управляете. Добавляйте, переименовывайте, меняйте порядок, скрывайте и восстанавливайте их, а также выбирайте ряды с постерами, широкие ряды или баннер.</p></li>
-                <li data-span="2"><h4>Баннер</h4><p>Выберите стиль и сведения баннера, показываемые источники оценок и то, запускать ли трейлер спустя мгновение.</p></li>
-                <li data-span="2"><h4>Готовые главные экраны</h4><p>Просматривайте подобранные наборы и группы Веток в Cedar Creator, добавляйте фото профиля и открывайте их в Cedar.</p><a href="creator/">Открыть Cedar Creator</a></li>
-              </ol>
-            </li>
-            <li data-tint="red" data-icon="tv">
-              <h3>Прямой эфир</h3>
-              <p>Программа передач, архив, DVR</p>
-              <ol>
-                <li data-span="2"><h4>Программа передач</h4><p>Порядок плейлиста, данные программы XMLTV, удобная сетка программы передач и плеер предпросмотра прямо в ней делают просмотр каналов быстрым.</p></li>
-                <li data-span="1"><h4>Архив передач</h4><p>Воспроизводите уже прошедшие передачи в пределах срока, в течение которого ваш провайдер хранит архив.</p></li>
-                <li data-span="2"><h4>Мультиэкран и DVR</h4><p>Прямой эфир Jellyfin и Emby входит в раздел «Прямой эфир» на устройствах Apple: со списками каналов, мультиэкраном и Cedar DVR.</p><a href="apple/releases/">Примечания к выпускам для Apple</a></li>
-                <li data-span="2"><h4>Настройка раздела «Прямой эфир»</h4><p>Расположите страницу «Прямой эфир» на iPhone в виде полок, со страницами передач, где видно, когда и на каком канале идёт шоу.</p></li>
-              </ol>
-            </li>
-            <li data-tint="amber" data-icon="play">
-              <h3>Воспроизведение</h3>
-              <p>Изображение и звук</p>
-              <ol>
-                <li data-span="2"><h4>Ваши языки</h4><p>Аудио на системном языке, субтитры по умолчанию выключены, предпочитаемые языки аудио и субтитров, включая принудительные дорожки и SDH.</p></li>
-                <li data-span="2"><h4>Пропуск интро и «Далее»</h4><p>Пропускайте интро там, где есть данные о сегментах, и при желании показывайте карточку «Далее» с обратным отсчётом перед следующим эпизодом.</p></li>
-                <li data-span="3"><h4>Dolby Vision</h4><p>При желании преобразуйте поддерживаемые материалы Dolby Vision Profile 7 в Profile 8.1 прямо во время воспроизведения.</p></li>
-              </ol>
-            </li>
-            <li data-tint="blue" data-icon="search">
-              <h3>Открывайте новое</h3>
-              <p>Поиск и подборки</p>
-              <ol>
-                <li data-span="2"><h4>Что посмотреть</h4><p>Ранжированные подборки в поиске на устройствах Apple, которые можно сохранить как ряд на главном экране.</p></li>
-                <li data-span="2"><h4>Топ-10</h4><p>Чарты Топ-10 и публичные списки MDBList прямо на главном экране.</p></li>
-                <li data-span="3"><h4>Спортивный бар</h4><p>Счёт матчей на главном экране, с той детализацией, какую позволяют данные каждого соревнования.</p></li>
-              </ol>
-            </li>
-            <li data-tint="slate" data-icon="server">
-              <h3>Источники</h3>
-              <p>Серверы и общие папки</p>
-              <ol>
-                <li data-span="3"><h4>Plex, Emby и Jellyfin</h4><p>Подключите свои медиасерверы и просматривайте их фильмы, сериалы, сезоны и эпизоды с их собственными обложками.</p></li>
-                <li data-span="2"><h4>Общие папки WebDAV</h4><p>Просматривайте и воспроизводите папки, к которым у вас есть доступ, с рядами фильмов и сериалов, собранными по именам файлов.</p></li>
-                <li data-span="2"><h4>Плейлисты и программы передач</h4><p>Добавьте удалённый плейлист M3U и программу XMLTV или выберите локальные файлы на iPhone и iPad.</p><a href="setup/">Открыть настройку в браузере</a></li>
-              </ol>
-            </li>
-            <li data-tint="plum" data-icon="sparkle">
-              <h3>Дополнительно</h3>
-              <p>И многое другое</p>
-              <ol>
-                <li data-span="3"><h4>Cedar Radio</h4><p>Радиостанции по странам и жанрам, с синхронизированными текстами песен и Shazam.</p><a href="/cedar-tv-updates/ru/radio/">О Cedar Radio</a></li>
-                <li data-span="2"><h4>Файлы .cedar</h4><p>Делитесь файлами настроек .cedar и импортируйте их; пароли защищены парольной фразой.</p><a href="creator/">Открыть Cedar Creator</a></li>
-                <li data-span="2"><h4>Отметить сегменты</h4><p>Отправляйте время интро, титров и краткого пересказа в IntroDB и SkipDB с устройств Apple.</p></li>
-              </ol>
-            </li>
-          </ol>
+        <div class="hero-stage">
+          <img class="screen hero-tv" src="assets/screens/apple-tv-home.webp" srcset="assets/screens/apple-tv-home-960.webp 960w, assets/screens/apple-tv-home.webp 1920w, assets/screens/apple-tv-home-2560.webp 2560w" sizes="(max-width: 760px) 135vw, 1100px" alt="Главный экран Cedar на Apple TV: баннер и ряд постеров" width="1920" height="1080" decoding="async">
+          <img class="phone hero-phone" src="assets/screens/iphone-home.webp" alt="Главный экран Cedar на iPhone" width="660" height="1434" decoding="async">
+          <img class="poster hero-poster-a" src="assets/posters/the-paper-atlas.webp" alt="" width="400" height="600" decoding="async">
+          <img class="poster hero-poster-b" src="assets/posters/last-light-motel.webp" alt="" width="400" height="600" decoding="async">
+          <img class="poster hero-poster-c" src="assets/posters/the-glass-harbor.webp" alt="" width="400" height="600" decoding="async">
         </div>
       </section>
 
-      <section class="band" id="download" aria-labelledby="download-title">
-        <div class="row-head">
-          <p class="eyebrow">Выберите свой экран</p>
-          <h2 class="row-title" id="download-title">Один Cedar. Для каждого устройства.</h2>
-          <p class="row-sub">Android TV — ранняя бета, а не готовый выпуск; приложение распространяется как подписанная прямая загрузка. Cedar для iPhone, iPad, Apple TV и Mac находится в публичной бете в TestFlight.</p>
-        </div>
+      <section class="act" id="live-tv" aria-labelledby="live-tv-title">
+        <h2 class="stepped" id="live-tv-title">Прямой эфир с настоящей программой передач</h2>
+        <p class="lede">Удобная сетка программы передач, архив передач там, где его предлагает провайдер, и предпросмотр прямо в программе.</p>
+        <div class="bleed bleed-end"><img class="screen" src="assets/screens/apple-tv-guide.webp" srcset="assets/screens/apple-tv-guide-960.webp 960w, assets/screens/apple-tv-guide.webp 1920w, assets/screens/apple-tv-guide-2560.webp 2560w" sizes="(max-width: 760px) 170vw, 1400px" alt="Телегид Cedar на Apple TV" width="1920" height="1080" loading="lazy" decoding="async"></div>
+      </section>
 
+      <section class="act" id="personalize" aria-labelledby="personalize-title">
+        <h2 class="stepped" id="personalize-title">Готовые главные экраны. Под себя.</h2>
+        <p class="lede">Главная состоит из Веток, которыми вы управляете. Добавляйте, переименовывайте, меняйте порядок, скрывайте и восстанавливайте их, а также выбирайте ряды с постерами, широкие ряды или баннер.</p>
+        <p class="act-link"><a href="creator/">Смотреть наборы ›</a></p>
+        <div class="phones" tabindex="0" role="group" aria-label="В приложении">
+          <figure class="phone-a"><img class="phone " src="assets/screens/iphone-branches.webp" alt="Редактирование Ветки на главном экране Cedar на iPhone" width="660" height="1434" loading="lazy" decoding="async"><figcaption>Ветки</figcaption></figure>
+          <figure class="phone-b"><img class="phone " src="assets/screens/iphone-home.webp" alt="Главный экран Cedar на iPhone" width="660" height="1434" loading="lazy" decoding="async"><figcaption>Главная</figcaption></figure>
+          <figure class="phone-c"><img class="phone " src="assets/screens/iphone-search.webp" alt="Поиск Cedar на iPhone" width="660" height="1434" loading="lazy" decoding="async"><figcaption>Поиск</figcaption></figure>
+          <figure class="phone-d"><img class="phone " src="assets/screens/iphone-guide.webp" alt="Телегид Cedar на iPhone" width="660" height="1434" loading="lazy" decoding="async"><figcaption>Телепрограмма</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="act act-end" id="sources" aria-labelledby="sources-title">
+        <h2 class="stepped" id="sources-title">Plex, Emby и Jellyfin</h2>
+        <p class="lede">Подключите свои медиасерверы и просматривайте их фильмы, сериалы, сезоны и эпизоды с их собственными обложками.</p>
+        <div class="bleed bleed-start"><img class="screen" src="assets/screens/apple-tv-detail.webp" srcset="assets/screens/apple-tv-detail-960.webp 960w, assets/screens/apple-tv-detail.webp 1920w, assets/screens/apple-tv-detail-2560.webp 2560w" sizes="(max-width: 760px) 170vw, 1400px" alt="Страница сериала в Cedar на Apple TV" width="1920" height="1080" loading="lazy" decoding="async"></div>
+      </section>
+
+      <section class="act" id="screens" aria-labelledby="screens-title">
+        <h2 class="stepped" id="screens-title">Один Cedar. Для каждого устройства.</h2>
+        <p class="lede">Android TV · Google TV · Fire TV · iPhone · iPad · Apple TV · Mac</p>
+        <p class="act-link"><a href="/cedar-tv-updates/ru/features/">Все возможности ›</a></p>
+        <div class="devices">
+          <img class="screen device-mac" src="assets/screens/mac-home.webp" srcset="assets/screens/mac-home-800.webp 800w, assets/screens/mac-home.webp 1280w" sizes="(max-width: 760px) 90vw, 860px" alt="Главный экран Cedar в окне на Mac" width="1280" height="820" loading="lazy" decoding="async">
+          <img class="screen device-ipad" src="assets/screens/ipad-home.webp" srcset="assets/screens/ipad-home-760.webp 760w, assets/screens/ipad-home.webp 1032w" sizes="(max-width: 760px) 45vw, 420px" alt="Главный экран Cedar на iPad" width="1032" height="1376" loading="lazy" decoding="async">
+          <img class="phone device-phone" src="assets/screens/iphone-home.webp" alt="Главный экран Cedar на iPhone" width="660" height="1434" loading="lazy" decoding="async">
+        </div>
+      </section>
+
+      <section class="act" aria-labelledby="privacy-title">
+        <h2 class="statement" id="privacy-title">Никакого отслеживания между приложениями и никакого аккаунта Cedar, который нужно создавать.</h2>
+        <p class="act-link"><a href="/cedar-tv-updates/ru/features/#privacy">Конфиденциальность в основе</a></p>
+      </section>
+
+      <section class="act download" id="download" aria-labelledby="download-title">
+        <h2 id="download-title">Получить Cedar</h2>
+        <p class="lede">Android TV — ранняя бета, а не готовый выпуск; приложение распространяется как подписанная прямая загрузка. Cedar для iPhone, iPad, Apple TV и Mac находится в публичной бете в TestFlight.</p>
         <div class="get-grid">
-          <article class="get-card">
+          <article class="get-option" id="apple">
+            <p class="platform-device">iPhone · iPad · Apple TV · Mac</p>
+            <h3>Устройства Apple</h3>
+            <p>Нативные приложения для каждого экрана: Siri Remote на Apple TV, сенсорное управление на iPhone и iPad и окна на Mac.</p>
+            <a class="button button-primary" href="https://testflight.apple.com/join/4A7sZ4q2" data-beta-link="iphone">Присоединиться к бете для Apple ›</a>
+            <p class="download-hint">Сначала установите бесплатное приложение Apple TestFlight, затем откройте ссылку на нужном устройстве.</p>
+            <ul class="get-devices">
+              <li><a href="apple/releases/apple-tv/"><strong>Apple TV</strong><span class="status-pill" data-status="testflight" data-platform-status="apple-tv">Публичная бета</span><span data-platform-version="apple-tv"></span><span data-platform-date="apple-tv"></span></a></li>
+              <li><a href="apple/releases/iphone/"><strong>iPhone</strong><span class="status-pill" data-status="testflight" data-platform-status="iphone">Публичная бета</span><span data-platform-version="iphone"></span><span data-platform-date="iphone"></span></a></li>
+              <li><a href="apple/releases/ipad/"><strong>iPad</strong><span class="status-pill" data-status="testflight" data-platform-status="ipad">Публичная бета</span><span data-platform-version="ipad"></span><span data-platform-date="ipad"></span></a></li>
+              <li><a href="apple/releases/mac/"><strong>Mac</strong><span class="status-pill" data-status="testflight" data-platform-status="mac">Публичная бета</span><span data-platform-version="mac"></span><span data-platform-date="mac"></span></a></li>
+            </ul>
+          </article>
+
+          <article class="get-option" id="android-tv">
             <p class="platform-device">Android TV · Google TV · Fire TV</p>
             <h3>Android TV</h3>
-            <p class="get-desc">Гостиная, управляемая пультом: кинематографичный просмотр, навигация по программе передач в прямом эфире и подписанные прямые обновления.</p>
-            <div class="release-meta" aria-live="polite">
-              <span><span class="status-pill" data-status="preview" data-platform-status="android-tv">Ранняя бета</span></span>
-              <span data-platform-version="android-tv">Версия 1.4.0 · Сборка 10</span>
-              <span data-file-size>73,6 МБ</span>
-              <span data-platform-date="android-tv">Обновлено <time datetime="2026-10-21">21 окт. 2026 г.</time></span>
-            </div>
-            <div class="option-actions">
-              <a class="button button-primary" data-download-link href="https://github.com/CedarTV/cedar-tv-updates/releases/latest/download/Cedar-TV.apk">Скачать для Android TV</a>
-              <a class="button button-secondary" href="releases/android-tv/">Примечания к выпуску ›</a>
-            </div>
+            <p>Гостиная, управляемая пультом: кинематографичный просмотр, навигация по программе передач в прямом эфире и подписанные прямые обновления.</p>
+            <a class="button button-primary" data-download-link href="https://github.com/CedarTV/cedar-tv-updates/releases/latest/download/Cedar-TV.apk">Скачать для Android TV</a>
+            <p class="download-hint release-meta" aria-live="polite">
+              <span class="status-pill" data-status="preview" data-platform-status="android-tv">Ранняя бета</span>
+              <span data-platform-version="android-tv"></span>
+              <span data-file-size></span>
+              <span data-platform-date="android-tv"></span>
+            </p>
             <details class="install-help">
               <summary>Как установить на телевизор</summary>
               <ol>
@@ -293,120 +169,25 @@
               </ol>
               <p>Уже установили? Откройте <a href="setup/">настройку в браузере</a>, чтобы добавить источники и расположить Главную со своего телефона или компьютера.</p>
             </details>
-          </article>
-
-          <article class="get-card">
-            <p class="platform-device">iPhone · iPad · Apple TV · Mac</p>
-            <h3>Устройства Apple</h3>
-            <p class="get-desc">Нативные приложения для каждого экрана: Siri Remote на Apple TV, сенсорное управление на iPhone и iPad и окна на Mac.</p>
-            <div class="release-meta">
-              <span><span class="status-pill" data-status="testflight" data-platform-status="iphone">Публичная бета</span></span>
-            </div>
-            <ul class="get-devices">
-              <li><a href="apple/releases/apple-tv/"><strong>Apple TV</strong><span class="status-pill" data-status="testflight" data-platform-status="apple-tv">Публичная бета</span><span data-platform-version="apple-tv">Версия 1.0.0 · Сборка 68</span><span data-platform-date="apple-tv">Обновлено <time datetime="2026-10-13">13 окт. 2026 г.</time></span></a></li>
-              <li><a href="apple/releases/iphone/"><strong>iPhone</strong><span class="status-pill" data-status="testflight" data-platform-status="iphone">Публичная бета</span><span data-platform-version="iphone">Версия 1.0.0 · Сборка 68</span><span data-platform-date="iphone">Обновлено <time datetime="2026-10-13">13 окт. 2026 г.</time></span></a></li>
-              <li><a href="apple/releases/ipad/"><strong>iPad</strong><span class="status-pill" data-status="testflight" data-platform-status="ipad">Публичная бета</span><span data-platform-version="ipad">Версия 1.0.0 · Сборка 68</span><span data-platform-date="ipad">Обновлено <time datetime="2026-10-13">13 окт. 2026 г.</time></span></a></li>
-              <li><a href="apple/releases/mac/"><strong>Mac</strong><span class="status-pill" data-status="testflight" data-platform-status="mac">Публичная бета</span><span data-platform-version="mac">Версия 1.0.0 · Сборка 68</span><span data-platform-date="mac">Обновлено <time datetime="2026-10-13">13 окт. 2026 г.</time></span></a></li>
-            </ul>
-            <div class="option-actions">
-              <a class="button button-primary" href="https://testflight.apple.com/join/4A7sZ4q2" data-beta-link="iphone">Присоединиться к бете для Apple ›</a>
-            </div>
-            <p class="download-hint">Сначала установите бесплатное приложение Apple TestFlight, затем откройте ссылку на нужном устройстве.</p>
+            <p class="act-link"><a href="releases/android-tv/">Примечания к выпуску ›</a></p>
           </article>
         </div>
         <p class="install-note">Android TV — ранняя бета: некоторых функций пока нет, возможны ошибки. Приложение распространяется напрямую от Cedar и проверяется перед установкой каждого обновления. Сборки для Apple остаются бета-версиями, пока не выйдут в App Store.</p>
-        <p class="install-note"><a href="releases/">Выпуски для всех платформ ›</a></p>
-      </section>
-
-      <section class="band" id="personalize" aria-labelledby="personalize-title">
-        <div class="creator-band">
-          <div>
-            <p class="eyebrow">Cedar Creator</p>
-            <h2 class="row-title" id="personalize-title">Готовые главные экраны. Под себя.</h2>
-            <p class="row-sub">Просматривайте подобранные наборы и группы Веток, добавляйте фото профиля и расставляйте их в нужном порядке. Затем откройте свою корзину в Cedar, скопируйте ссылку на неё или скачайте её как файл .cedar.</p>
-          </div>
-          <div class="creator-actions">
-            <a class="button button-primary" href="creator/">Смотреть наборы ›</a>
-            <a class="button button-secondary" href="creator/?tab=avatars">Выбрать фото профиля ›</a>
-            <a class="button button-secondary" href="creator/?tab=badges">Выбрать значки источников ›</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="band" id="pricing" aria-labelledby="pricing-title">
-        <div class="pricing-card">
-          <div class="pricing-copy">
-            <img class="pricing-icon" src="assets/cedar-app-icon.png" alt="" width="72" height="72">
-            <p class="eyebrow">Cedar Pro</p>
-            <h2 id="pricing-title">Попробуйте Cedar бесплатно 7 дней. А потом — всю оставшуюся жизнь.</h2>
-            <p class="pricing-lede">Всё, что у вас уже есть, на каждом экране. Никакого Cedar Pro нет. Это и есть весь продукт.</p>
-            <ul class="pricing-perks">
-              <li><span class="perk-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM9 20h6"/></svg></span><strong>Вся ваша библиотека</strong><span>Медиасерверы, общие папки и плейлисты, которыми вам разрешено пользоваться, с обложками и сведениями.</span></li>
-              <li><span class="perk-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><strong>Прямой эфир с настоящей программой передач</strong><span>Удобная сетка программы передач, архив передач там, где его предлагает провайдер, и предпросмотр прямо в программе.</span></li>
-              <li><span class="perk-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM8 20h8"/></svg></span><strong>На каждом экране</strong><span>Android TV, Google TV, Fire TV, iPhone, iPad, Apple TV и Mac.</span></li>
-              <li><span class="perk-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span><strong>Без рекламы и слежки</strong><span>Никакого отслеживания между приложениями и никакого аккаунта Cedar, который нужно создавать.</span></li>
-            </ul>
-          </div>
-          <div class="pricing-plans">
-            <div class="plan-list" role="group" aria-label="Тарифы" data-plans>
-              <button type="button" class="plan" aria-pressed="true">
-                <span class="plan-name">Год <span class="plan-save">Экономия 100%</span></span>
-                <span class="plan-note">Всего 0,00 $ в месяц, оплата никогда</span>
-                <span class="plan-price">0 $ в год</span>
-                <span class="plan-trial">Бесплатно навсегда</span>
-              </button>
-              <button type="button" class="plan" aria-pressed="false">
-                <span class="plan-name">Месяц</span>
-                <span class="plan-note">Оплата ежемесячно — в самом широком смысле</span>
-                <span class="plan-price">0 $ в месяц</span>
-                <span class="plan-trial">Бесплатно навсегда</span>
-              </button>
-              <button type="button" class="plan" aria-pressed="false">
-                <span class="plan-name">Навсегда</span>
-                <span class="plan-note">Оплатите один раз (не надо) · Семейный доступ для кого угодно</span>
-                <span class="plan-price">0 $ один раз</span>
-              </button>
-            </div>
-            <p class="pricing-fine">Цены указаны в долларах США, хотя 0 отлично конвертируется в любую валюту. Ничего не продлевается, потому что ничего не списывалось. Отменить можно в любой момент — просто не платите. Cedar не продаёт медиаконтент; у любого подключаемого вами сервиса или сервера могут быть свои цены.</p>
-            <div class="pricing-links">
-              <a class="button button-primary" href="/cedar-tv-updates/ru/#download">Получить Cedar · 0 $</a>
-              <details class="restore-purchase">
-                <summary>Восстановление покупки</summary>
-                <p>Вы ничего не покупали, так что всё уже восстановлено. Приятного просмотра.</p>
-              </details>
-              <a class="button button-secondary" href="/cedar-tv-updates/ru/privacy/">Политика конфиденциальности</a>
-              <a class="button button-secondary" href="/cedar-tv-updates/ru/content-policy/">Правила в отношении контента</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="band" id="help" aria-labelledby="help-title">
-        <div class="row-head">
-          <h2 class="row-title" id="help-title">Помощь и обратная связь</h2>
-          <p class="row-sub">Cedar поддерживается сообществом. Начните здесь, а потом спросите сообщество.</p>
-        </div>
-        <div class="hub-grid">
-          <ul class="hub-list">
-            <li><a href="/cedar-tv-updates/ru/support/"><span class="hub-icon tint-amber"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.5V14M12 17h.01"/></svg></span><span class="hub-text"><strong>Поддержка</strong><span>Что проверить и как попросить о помощи</span></span></a></li>
-            <li><a href="releases/"><span class="hub-icon tint-green"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span class="hub-text"><strong>Что нового</strong><span>Примечания к выпускам для всех платформ</span></span></a></li>
-            <li><a href="setup/"><span class="hub-icon tint-teal"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM9 20h6M8 10h8"/></svg></span><span class="hub-text"><strong>Настройка в браузере</strong><span>Добавляйте источники и расставляйте Главную с другого экрана</span></span></a></li>
-            <li><a href="/cedar-tv-updates/ru/accessibility/"><span class="hub-icon tint-blue"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM5 8l7 1.5L19 8M12 9.5V14l-3 6M12 14l3 6"/></svg></span><span class="hub-text"><strong>Универсальный доступ</strong><span>Как Cedar работает со вспомогательными технологиями</span></span></a></li>
-          </ul>
-          <ul class="hub-list">
-            <li><a href="/cedar-tv-updates/ru/feedback/?kind=bug"><span class="hub-icon tint-red"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9a4 4 0 0 1 8 0v5a4 4 0 0 1-8 0zM12 9v9M4 13h4M16 13h4M5 7l3 2M19 7l-3 2M5 19l3-2M19 19l-3-2"/></svg></span><span class="hub-text"><strong>Сообщить об ошибке</strong><span>Расскажите, что сломалось</span></span></a></li>
-            <li><a href="/cedar-tv-updates/ru/feedback/?kind=feature"><span class="hub-icon tint-plum"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg></span><span class="hub-text"><strong>Предложить функцию</strong><span>Подскажите, что ещё мог бы делать Cedar</span></span></a></li>
-            <li><a href="https://www.reddit.com/r/CedarApp/"><span class="hub-icon tint-amber"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8z"/></svg></span><span class="hub-text"><strong>Reddit</strong><span>Присоединяйтесь к обсуждению на r/CedarApp</span></span></a></li>
-            <li><a href="https://discord.gg/FDjx57bjdE"><span class="hub-icon tint-indigo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8zM9 10h.01M15 10h.01"/></svg></span><span class="hub-text"><strong>Discord</strong><span>Задавайте вопросы и предлагайте функции</span></span></a></li>
-          </ul>
-        </div>
-        <div class="discord-card">
-          <span class="hub-icon tint-indigo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8zM9 10h.01M15 10h.01"/></svg></span>
-          <div>
-            <h3>Cedar в Discord</h3>
-            <p>Попросите о помощи, сообщите об ошибке или предложите улучшение. Никогда не публикуйте учётные данные провайдера, адреса личных плейлистов и необработанные журналы.</p>
-          </div>
-          <a class="button button-indigo" href="https://discord.gg/FDjx57bjdE">Присоединиться к серверу</a>
+        <ul class="after-links" aria-label="Помощь и обратная связь">
+          <li><a href="releases/">Выпуски для всех платформ ›</a></li>
+          <li><a href="setup/">Настройка в браузере</a></li>
+          <li><a href="/cedar-tv-updates/ru/support/">Поддержка</a></li>
+          <li><a href="/cedar-tv-updates/ru/feedback/?kind=bug">Сообщить об ошибке</a></li>
+          <li><a href="/cedar-tv-updates/ru/feedback/?kind=feature">Предложить функцию</a></li>
+          <li><a href="https://discord.gg/FDjx57bjdE">Discord</a></li>
+        </ul>
+        <div class="poster-pile" aria-hidden="true">
+          <img class="poster pile-a" src="assets/posters/aster-vale.webp" alt="" width="400" height="600" loading="lazy" decoding="async">
+          <img class="poster pile-b" src="assets/posters/the-last-signal.webp" alt="" width="400" height="600" loading="lazy" decoding="async">
+          <img class="poster pile-c" src="assets/posters/one-more-sunday.webp" alt="" width="400" height="600" loading="lazy" decoding="async">
+          <img class="poster pile-d" src="assets/posters/pip-and-the-moon-engine.webp" alt="" width="400" height="600" loading="lazy" decoding="async">
+          <img class="poster pile-e" src="assets/posters/after-the-orchard.webp" alt="" width="400" height="600" loading="lazy" decoding="async">
+          <img class="poster pile-f" src="assets/posters/the-paper-atlas.webp" alt="" width="400" height="600" loading="lazy" decoding="async">
         </div>
       </section>
     </main>
@@ -453,13 +234,33 @@
           </section>
         </nav>
 
-        <p class="site-footer-meta">
-          <span>© 2026 Cedar</span>
-          <span>Cedar не предоставляет, не размещает и не продаёт медиаконтент.</span>
-        </p>
+        <div class="site-footer-end">
+          <p class="site-footer-meta">
+            <span>© 2026 Cedar</span>
+            <span>Cedar не предоставляет, не размещает и не продаёт медиаконтент.</span>
+          </p>
+          <div class="site-footer-tools">
+            <details class="cedar-language" data-i18n-skip>
+              <summary aria-label="Язык: Русский"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.6 9h16.8M3.6 15h16.8M12 3c-2.4 2.5-3.6 5.5-3.6 9s1.2 6.5 3.6 9c2.4-2.5 3.6-5.5 3.6-9S14.4 5.5 12 3z"/></svg><span lang="ru" dir="ltr">Русский</span></summary>
+              <ul class="cedar-language-menu" translate="no">
+                <li><a href="/cedar-tv-updates/" hreflang="en" lang="en" dir="ltr" data-available>English</a></li>
+                <li><a href="/cedar-tv-updates/de/" hreflang="de" lang="de" dir="ltr" data-available data-offer="Diese Seite auf Deutsch lesen" data-dismiss="Schließen">Deutsch</a></li>
+                <li><a href="/cedar-tv-updates/es/" hreflang="es" lang="es" dir="ltr" data-available data-offer="Leer esta página en español" data-dismiss="Cerrar">Español (España)</a></li>
+                <li><a href="/cedar-tv-updates/es-419/" hreflang="es-419" lang="es-419" dir="ltr" data-available data-offer="Leer esta página en español" data-dismiss="Cerrar">Español (Latinoamérica)</a></li>
+                <li><a href="/cedar-tv-updates/fr/" hreflang="fr" lang="fr" dir="ltr" data-available data-offer="Lire cette page en français" data-dismiss="Fermer">Français</a></li>
+                <li><a href="/cedar-tv-updates/it/" hreflang="it" lang="it" dir="ltr" data-available data-offer="Leggi questa pagina in italiano" data-dismiss="Chiudi">Italiano</a></li>
+                <li><a href="/cedar-tv-updates/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr" data-available data-offer="Ler esta página em português" data-dismiss="Fechar">Português (Brasil)</a></li>
+                <li><a href="/cedar-tv-updates/pl/" hreflang="pl" lang="pl" dir="ltr" data-available data-offer="Przeczytaj tę stronę po polsku" data-dismiss="Zamknij">Polski</a></li>
+                <li><a href="/cedar-tv-updates/tr/" hreflang="tr" lang="tr" dir="ltr" data-available data-offer="Bu sayfayı Türkçe okuyun" data-dismiss="Kapat">Türkçe</a></li>
+                <li><a href="/cedar-tv-updates/ru/" hreflang="ru" lang="ru" dir="ltr" aria-current="true" data-available data-offer="Читать эту страницу на русском" data-dismiss="Закрыть">Русский</a></li>
+                <li><a href="/cedar-tv-updates/ar/" hreflang="ar" lang="ar" dir="rtl" data-available data-offer="اقرأ هذه الصفحة بالعربية" data-dismiss="إغلاق">العربية</a></li>
+                <li><a href="/cedar-tv-updates/ja/" hreflang="ja" lang="ja" dir="ltr" data-available data-offer="このページを日本語で読む" data-dismiss="閉じる">日本語</a></li>
+              </ul>
+            </details>
+          </div>
+        </div>
       </footer>
 
     <script src="site.js" defer></script>
-    <script src="home.js" defer></script>
   </body>
 </html>

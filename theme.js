@@ -12,10 +12,6 @@
     return values ? translated.replace(/\{(\w+)\}/g, (match, name) => (name in values ? String(values[name]) : match)) : translated;
   };
   window.cedarLocale = document.documentElement.lang || 'en';
-  const key = 'cedar-color-theme';
-  const valid = value => ['light', 'dark', 'system'].includes(value);
-  const system = window.matchMedia('(prefers-color-scheme: dark)');
-  let preference = 'system';
   // Seasonal accent: October 1 – November 1 (site visitor's local date). ?halloween=on|off overrides and is remembered.
   const seasonKey = 'cedar-season';
   const season = (() => {
@@ -31,28 +27,7 @@
     return now.getMonth() === 9 || (now.getMonth() === 10 && now.getDate() === 1);
   })();
   if (season) document.documentElement.dataset.season = 'halloween';
-  try { const saved = localStorage.getItem(key); if (valid(saved)) preference = saved; } catch {}
-  function apply() {
-    const theme = preference === 'system' ? (system.matches ? 'dark' : 'light') : preference;
-    document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#08090b' : '#f4f1eb');
-    document.querySelectorAll('[data-theme-select]').forEach(select => { select.value = preference; });
-  }
-  apply();
-  system.addEventListener('change', () => { if (preference === 'system') apply(); });
-  window.addEventListener('storage', event => {
-    if (event.key !== key && event.key !== null) return;
-    preference = valid(event.newValue) ? event.newValue : 'system';
-    apply();
-  });
   document.addEventListener('DOMContentLoaded', () => {
-    apply();
-    document.querySelectorAll('[data-theme-select]').forEach(select => select.addEventListener('change', () => {
-      if (!valid(select.value)) return;
-      preference = select.value;
-      try { localStorage.setItem(key, preference); } catch {}
-      apply();
-    }));
     document.querySelectorAll('.cedar-header').forEach(header => {
       const toggle = header.querySelector('.cedar-menu-toggle');
       const menu = header.querySelector('.cedar-menu');

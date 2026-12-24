@@ -6,17 +6,10 @@
   --note-known: #c4c4ca;
   --note-tint: 0.14;
   --note-card: var(--surface);
-  max-width: 980px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: clamp(32px, 5vw, 56px) 0 96px;
+  padding: clamp(24px, 3vw, 40px) 0 clamp(72px, 9vw, 120px);
   color: var(--text);
-}
-:root[data-theme="light"] .build-notes {
-  --note-new: #3b6a26;
-  --note-improved: #93501f;
-  --note-fixed: #1f5f9e;
-  --note-known: #5c5c63;
-  --note-tint: 0.1;
 }
 .build-notes .release-back { margin-bottom: 28px; }
 .note-new { --note-color: var(--note-new); }
@@ -24,13 +17,15 @@
 .note-fixed { --note-color: var(--note-fixed); }
 .note-known { --note-color: var(--note-known); }
 
-/* Cover: Cedar's own showcase posters fade into the title; dark in both themes. */
+/* Cover: Cedar's own showcase posters fade into the title. */
 .note-cover {
   position: relative;
   overflow: hidden;
-  border-radius: 24px;
-  background: #0c100b;
-  color: #f2efe8;
+  border-radius: 20px;
+  outline: 1px solid rgba(255, 255, 255, 0.12);
+  outline-offset: -1px;
+  background: #000;
+  color: #f5f5f5;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -40,49 +35,48 @@
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(180deg, rgba(12, 16, 11, 0.15) 0, rgba(12, 16, 11, 0.7) 210px, #0c100b 340px),
-    radial-gradient(ellipse 80% 40% at 0% 100%, rgba(126, 168, 105, 0.16), transparent 70%);
+    linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0, rgba(0, 0, 0, 0.7) 210px, #000 340px);
 }
-.note-cover-content { position: relative; z-index: 2; padding: clamp(28px, 5vw, 48px); padding-top: clamp(200px, 26vw, 260px); }
+.note-cover-content { position: relative; z-index: 2; padding: clamp(28px, 5vw, 64px); padding-top: clamp(200px, 24vw, 300px); }
 .note-brand { display: flex; align-items: center; gap: 12px; margin: 0 0 26px; font-size: 1.3rem; font-weight: 720; letter-spacing: -0.02em; }
 .note-brand img { width: 40px; height: 40px; border-radius: 10px; }
-.note-brand-label { padding-inline-start: 12px; border-inline-start: 1px solid rgba(242, 239, 232, 0.25); color: rgba(242, 239, 232, 0.65); font-size: 1rem; font-weight: 560; letter-spacing: 0; }
-.note-cover-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 14px; color: rgba(242, 239, 232, 0.72); font-size: 0.85rem; font-weight: 600; }
-.note-cover h1 { margin: 0; font-size: clamp(3.4rem, 10vw, 6.4rem); font-weight: 780; letter-spacing: -0.05em; line-height: 0.95; }
-.note-version { display: block; margin-bottom: 10px; color: #b9dd98; font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 650; letter-spacing: 0; }
-.note-intro { max-width: 700px; margin: 22px 0 0; color: rgba(242, 239, 232, 0.8); font-size: clamp(1rem, 1.6vw, 1.1rem); line-height: 1.65; }
+.note-brand-label { padding-inline-start: 12px; border-inline-start: 1px solid rgba(245, 245, 245, 0.25); color: rgba(245, 245, 245, 0.65); font-size: 1rem; font-weight: 560; letter-spacing: 0; }
+.note-cover-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 14px; color: rgba(245, 245, 245, 0.72); font-size: 0.85rem; font-weight: 600; }
+.note-cover h1 { margin: 0; font-size: clamp(3.6rem, 11vw, 9.5rem); font-weight: 600; letter-spacing: -0.055em; line-height: 0.92; }
+.note-version { display: block; margin-bottom: 10px; color: rgba(245, 245, 245, 0.72); font-size: clamp(1rem, 1.6vw, 1.25rem); font-weight: 500; letter-spacing: 0; }
+.note-intro { max-width: 700px; margin: 22px 0 0; color: rgba(245, 245, 245, 0.8); font-size: clamp(1rem, 1.6vw, 1.1rem); line-height: 1.65; }
 .note-glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin: 30px 0 0; padding: 0; list-style: none; }
-.note-glance li { padding: 14px 16px; border: 1px solid rgba(242, 239, 232, 0.12); border-radius: 12px; background: rgba(255, 255, 255, 0.04); }
-.note-glance strong { display: block; font-size: 2rem; font-weight: 760; letter-spacing: -0.03em; line-height: 1; }
-.note-glance span { display: block; margin-top: 6px; color: rgba(242, 239, 232, 0.65); font-size: 0.8rem; font-weight: 600; }
+.note-glance li { padding: 16px 0 0; border-top: 1px solid rgba(245, 245, 245, 0.16); }
+.note-glance strong { display: block; font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+.note-glance span { display: block; margin-top: 6px; color: rgba(245, 245, 245, 0.65); font-size: 0.8rem; font-weight: 600; }
 .note-glance-new strong { color: #b9dd98; }
 .note-glance-improved strong { color: #e9b276; }
 .note-glance-fixed strong { color: #8fc7ff; }
-.note-cover-devices { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 18px 0 0; padding: 0; list-style: none; color: rgba(242, 239, 232, 0.7); font-size: 0.82rem; font-weight: 600; }
+.note-cover-devices { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 18px 0 0; padding: 0; list-style: none; color: rgba(245, 245, 245, 0.7); font-size: 0.82rem; font-weight: 600; }
 .note-cover .note-device { color: inherit; }
-.note-contents { margin-top: 30px; padding-top: 18px; border-top: 1px solid rgba(242, 239, 232, 0.14); }
+.note-contents { margin-top: 30px; padding-top: 18px; border-top: 1px solid rgba(245, 245, 245, 0.14); }
 .note-contents ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 0; padding: 0; list-style: none; }
-.note-contents a { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: baseline; gap: 8px; padding: 9px 0; border-bottom: 1px solid rgba(242, 239, 232, 0.08); color: #f2efe8; text-decoration: none; }
-.note-contents-number { color: #b9dd98; font-size: 0.78rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.note-contents a { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: baseline; gap: 8px; padding: 9px 0; border-bottom: 1px solid rgba(245, 245, 245, 0.08); color: #f5f5f5; text-decoration: none; }
+.note-contents-number { color: rgba(245, 245, 245, 0.55); font-size: 0.78rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .note-contents-title { font-size: 0.95rem; font-weight: 620; }
-.note-contents-count { color: rgba(242, 239, 232, 0.55); font-size: 0.78rem; font-weight: 560; white-space: nowrap; }
+.note-contents-count { color: rgba(245, 245, 245, 0.55); font-size: 0.78rem; font-weight: 560; white-space: nowrap; }
 .note-contents a:hover .note-contents-title { text-decoration: underline; text-underline-offset: 4px; }
 .note-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
 .note-actions:empty { display: none; }
-.note-action { display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border: 1px solid rgba(242, 239, 232, 0.2); border-radius: 999px; color: #f2efe8; font-size: 0.82rem; font-weight: 620; text-decoration: none; }
-.note-action:hover { border-color: rgba(242, 239, 232, 0.5); }
-.note-action-primary { border-color: transparent; background: #b9dd98; color: #13200c; }
+.note-action { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border: 1px solid rgba(245, 245, 245, 0.18); border-radius: 10px; color: #f5f5f5; font-size: 0.9375rem; font-weight: 500; text-decoration: none; }
+.note-action:hover { border-color: rgba(245, 245, 245, 0.5); }
+.note-action-primary { border-color: transparent; background: #f2e4d1; color: #1c130b; font-weight: 600; }
 .note-action-primary:hover { opacity: 0.88; }
 .note-print-url { display: none; }
 
 /* Sections: a numbered header over a strong rule. */
 .note-section { margin-top: clamp(52px, 7vw, 76px); }
-.note-section-header { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 0 14px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 2px solid var(--text); }
-.note-section-number { color: var(--note-new); font-size: 0.95rem; font-weight: 760; font-variant-numeric: tabular-nums; }
-.note-section-header h2 { margin: 0; font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 750; letter-spacing: -0.03em; line-height: 1.1; }
+.note-section-header { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 0 14px; margin-bottom: 20px; padding-top: 28px; border-top: 1px solid var(--line); }
+.note-section-number { color: var(--muted); font-size: 0.95rem; font-weight: 760; font-variant-numeric: tabular-nums; }
+.note-section-header h2 { margin: 0; font-size: clamp(2rem, 4.2vw, 3.75rem); font-weight: 600; letter-spacing: var(--tight); line-height: var(--leading); }
 .note-section-header p { grid-column: 2; margin: 4px 0 0; color: var(--muted); font-size: 0.86rem; }
 
-.note-tag { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 6px; background: color-mix(in srgb, var(--note-color) calc(var(--note-tint) * 100%), transparent); color: var(--note-color); font-size: 0.68rem; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.note-tag { display: inline-flex; align-items: center; gap: 5px; height: 22px; color: var(--note-color); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
 .note-tag .note-icon { width: 12px; height: 12px; }
 .note-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; }
 .note-devices { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; }
@@ -93,22 +87,23 @@
 a.note-credit:hover strong { text-decoration: underline; }
 
 /* Highlights: cards, with screenshot cards taking a full row. */
-.note-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.note-card { display: grid; gap: 20px; padding: 22px; border: 1px solid var(--line); border-top: 3px solid var(--note-color); border-radius: 12px; background: var(--note-card); }
+.note-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.note-card { display: grid; gap: 20px; padding: 24px 0 40px; border-top: 1px solid var(--line); }
 .note-card { align-content: start; }
 .note-card-wide { grid-column: 1 / -1; }
-.note-card .note-aside { justify-self: center; width: min(100%, 230px); margin-bottom: -22px; }
+.note-card .note-aside { justify-self: center; width: min(100%, 260px); margin-bottom: 0; }
 .note-card .note-aside img { max-height: 300px; object-fit: cover; object-position: top; border-bottom: 0; border-radius: 18px 18px 0 0; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
 .note-card .note-aside figcaption { display: none; }
-.note-card h3 { margin: 12px 0 6px; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
+.note-card h3 { margin: 10px 0 8px; font-size: clamp(1.35rem, 2vw, 1.75rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.12; }
 .note-card p { margin: 0; color: var(--muted); font-size: 0.96rem; line-height: 1.6; }
 
-/* Topic rows: a coloured rule on the left marks the change type. */
-.note-row { display: grid; gap: 18px 28px; padding-block: 4px; padding-inline-start: 18px; border-inline-start: 3px solid var(--note-color); }
-.note-row + .note-row { margin-top: 22px; }
+/* Topic rows: hairlines between rows; the tag carries the change type. */
+.note-row { display: grid; gap: 18px 48px; padding-block: 22px; border-top: 1px solid var(--line); }
+.note-section-header + .note-row { border-top: 0; }
+.note-row > div { max-width: 52em; }
 .note-has-aside { grid-template-columns: minmax(0, 1fr) minmax(150px, 200px); align-items: start; }
 .note-row-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
-.note-row h3 { margin: 0; font-size: 1.08rem; font-weight: 700; letter-spacing: -0.01em; }
+.note-row h3 { margin: 0; font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.02em; }
 .note-row p { margin: 6px 0 0; color: var(--muted); font-size: 0.98rem; line-height: 1.6; }
 
 /* Fixes and known issues: a checklist. */
@@ -118,7 +113,7 @@ a.note-credit:hover strong { text-decoration: underline; }
 .note-check .note-icon { margin-top: 4px; color: var(--note-color); }
 .note-check strong { color: var(--text); }
 .note-check-devices { display: inline-block; margin-inline-start: 4px; padding: 0 6px; border-radius: 5px; background: var(--pill, rgba(255, 255, 255, 0.07)); color: var(--text); font-size: 0.74rem; font-weight: 620; white-space: nowrap; }
-.note-checklist-known { padding: 8px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--note-card); }
+.note-checklist-known { padding: 0; }
 
 /* Screenshots. */
 .note-figure { position: relative; margin: 0; }
@@ -161,8 +156,8 @@ a.note-credit:hover strong { text-decoration: underline; }
   @bottom-right { content: none; }
 }
 @media print {
-  :root, :root[data-theme] { color-scheme: light !important; }
-  html, body, :root[data-theme] body { background: #ffffff !important; }
+  :root, :root:root { color-scheme: light !important; }
+  html, body, :root:root body { background: #ffffff !important; }
   .build-notes {
     --line: rgba(0, 0, 0, 0.12); --text: #1d1d1f; --muted: #48484e; --bg: #ffffff; --pill: rgba(0, 0, 0, 0.05);
     --note-new: #3b6a26; --note-improved: #93501f; --note-fixed: #1f5f9e; --note-known: #5c5c63;
@@ -174,14 +169,15 @@ a.note-credit:hover strong { text-decoration: underline; }
   .note-cover { display: flex; flex-direction: column; justify-content: flex-end; height: 297mm; border-radius: 0; break-after: page; }
   .note-wall { inset: -40px -60px auto; }
   .note-wall img { width: 150px; height: 225px; }
-  .note-cover::before { background: linear-gradient(180deg, rgba(12, 16, 11, 0.1) 0, rgba(12, 16, 11, 0.75) 330px, #0c100b 470px), radial-gradient(ellipse 80% 40% at 0% 100%, rgba(126, 168, 105, 0.16), transparent 70%); }
+  .note-cover::before { background: linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0, rgba(0, 0, 0, 0.75) 330px, #000 470px); }
   .note-cover-content { padding: 0 18mm 18mm; }
-  .note-print-url { display: block; margin: 18px 0 0; color: rgba(242, 239, 232, 0.5); font-size: 8pt; }
+  .note-print-url { display: block; margin: 18px 0 0; color: rgba(245, 245, 245, 0.5); font-size: 8pt; }
   .note-contents a { padding: 6px 0; }
   .note-contents-title { font-size: 10pt; }
   .note-section { margin-top: 26pt; }
   .note-section-header { break-inside: avoid; break-after: avoid; }
   .note-card, .note-row, .note-check, .note-checklist-known { break-inside: avoid; }
+  .note-cover { border-radius: 0; outline: 0; }
   .note-card p, .note-row p, .note-check { font-size: 10pt; }
   .note-has-aside { grid-template-columns: minmax(0, 1fr) 150px; }
   .note-card .note-aside { width: 180px; }

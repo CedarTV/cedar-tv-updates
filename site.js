@@ -12,6 +12,9 @@ const visitorDevice = (() => {
   return null;
 })();
 
+// The hero hides the button for the device its main button already covers.
+if (visitorDevice) document.documentElement.dataset.visitor = visitorDevice;
+
 const deviceNames = new Map([["iphone", "iPhone"], ["ipad", "iPad"], ["mac", "Mac"]]);
 
 const formatDate = (value) => {

@@ -8,7 +8,7 @@
   color: var(--text); background: var(--control-bg); font: inherit;
 }
 .button { cursor: pointer; font-family: inherit; color: var(--text); border: 0; text-decoration: none; }
-.button-primary { color: #0b0c0e; }
+.button-primary { background: var(--cta); color: var(--cta-ink); }
 .button:disabled { cursor: default; opacity: .72; }
 .text-button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--cedar); font: inherit; font-weight: 650; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
 .icon-button {
@@ -152,7 +152,7 @@
   .artwork-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .artwork-choice { padding: 10px 6px; gap: 8px; border-radius: 12px; font-size: .8rem; overflow-wrap: anywhere; }
   .artwork-choice img { width: 64px; height: 64px; border-radius: 10px; }
-  .artwork-choice small { font-size: .7rem; }
+  .artwork-choice small { font-size: .75rem; }
 }
 @media (max-width: 350px) { .artwork-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { .creator-toast { transition: none; } }

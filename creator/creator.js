@@ -51,11 +51,11 @@ const plural = (count, word) => `${count} ${count === 1 ? word : /(?:ch|sh|s|x)$
 function describe(entry) {
   if (entry.type === "setup") {
     const setup = setupsByID.get(entry.id);
-    return setup && { title: setup.title, byline: byline(setup), detail: `Setup · ${plural(setup.groupCount, "group")} · ${plural(setup.branchCount, "branch")}`, covers: setup.covers };
+    return setup && { title: setup.title, byline: byline(setup), detail: `Setup · ${plural(setup.groupCount, "group")} · ${plural(setup.branchCount, "row")}`, covers: setup.covers };
   }
   const group = groupsByID.get(entry.id);
   const setup = setupsByID.get(setupOf(entry.id));
-  return group && setup && { title: group.title, byline: byline(setup), detail: `Branch group from ${setup.title} · ${plural(group.branchCount, "branch")}`, covers: group.covers };
+  return group && setup && { title: group.title, byline: byline(setup), detail: `Group from ${setup.title} · ${plural(group.branchCount, "row")}`, covers: group.covers };
 }
 const knownItemIDs = () => new Set([...setupsByID.keys(), ...groupsByID.keys()]);
 
@@ -196,7 +196,7 @@ function renderSetups() {
   const options = setupOptions(setups, { query: $("setup-search").value, tag: $("setup-tag").value, shape: $("setup-shape").value, sort: $("setup-sort").value });
   const filtered = $("setup-search").value || $("setup-tag").value || $("setup-shape").value;
   $("setup-status").textContent = setups.length
-    ? `${plural(options.length, "setup")}${filtered ? " found" : ""} · Preview shows one on the screen before you add it.`
+    ? `${plural(options.length, "setup")}${filtered ? " found" : ""}. Preview one before you add it.`
     : $("setup-status").textContent;
   $("setup-grid").removeAttribute("aria-busy");
   const sections = setupSectionsOf(options);
@@ -229,7 +229,7 @@ function renderSetupDialog(id) {
   $("setup-dialog-credit").replaceChildren(...creditDetails(setup));
   $("setup-dialog-title").textContent = setup.title;
   $("setup-dialog-description").textContent = setup.description;
-  $("setup-dialog-meta").textContent = `${plural(setup.groupCount, "group")} · ${plural(setup.branchCount, "branch")}`;
+  $("setup-dialog-meta").textContent = `${plural(setup.groupCount, "group")} · ${plural(setup.branchCount, "row")}`;
   $("setup-dialog-add").replaceWith(Object.assign(addButton({ type: "setup", id }, { add: "Add whole setup" }), { id: "setup-dialog-add" }));
   $("setup-dialog-groups").replaceChildren(...setup.groups.map(group => {
     const rows = group.rows.length
@@ -243,7 +243,7 @@ function renderSetupDialog(id) {
       strip,
       element("div", { class: "group-body" }, [
         element("h4", { text: group.title }),
-        element("p", { class: "group-kind", text: group.kind === "group" ? `Branch group · ${plural(group.branchCount, "branch")}${group.focusArt ? ` · ${group.focusArt} change on focus` : ""}` : "Single branch" }),
+        element("p", { class: "group-kind", text: group.kind === "group" ? `Group · ${plural(group.branchCount, "row")}${group.focusArt ? ` · ${group.focusArt} change on focus` : ""}` : "Single row" }),
         rows,
       ]),
       addButton({ type: "group", id: group.id }, { add: "Add group" }),
@@ -283,6 +283,7 @@ function selectArtwork(option, { apply = true } = {}) {
   $("selection-title").textContent = name;
   $("selection-url").value = source;
   $("open-cedar").href = appURL(source, gallery.kind);
+  $("open-cedar").textContent = isAvatar ? "Use only this photo in Cedar" : "Use only these badges in Cedar";
   $("manual-help").textContent = isAvatar
     ? "It travels in your .cedar file. A new profile made from it uses this photo; others are offered it."
     : "Cedar installs these badges with your Home and draws them on each source of a title.";

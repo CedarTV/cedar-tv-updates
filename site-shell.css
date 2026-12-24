@@ -1,142 +1,80 @@
 /* Shared navigation and semantic colors, loaded after each page's styles. */
 :root { --control-bg: #1c1c1e; --control-border: #48484a; --on-accent: #172016; }
-:root[data-theme="dark"] {
+:root:root {
   color-scheme: dark;
   --bg: #000000;
-  --surface: #1c1c1e;
-  --surface-raised: #2c2c2e;
+  --surface: #111111;
+  --surface-raised: #1d1d1f;
   --control-bg: #1c1c1e;
   --control-border: #545458;
   --line: rgba(255, 255, 255, 0.1);
-  --text: #f5f5f7;
-  --muted: #a1a1a6;
+  --text: #f5f5f5;
+  --muted: #a3a3a3;
   --pill: rgba(255, 255, 255, 0.07);
-  --header-bg: rgba(0, 0, 0, 0.72);
-}
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f5f5f7;
-  --surface: #ffffff;
-  --surface-raised: #e8e8ed;
-  --control-bg: #ffffff;
-  --control-border: #86868b;
-  --line: rgba(0, 0, 0, 0.1);
-  --text: #1d1d1f;
-  --muted: #6e6e73;
-  --cedar: #39552d;
-  --cedar-bright: #29451e;
-  --warm: #8e4b24;
-  --on-accent: #ffffff;
-  --pill: rgba(0, 0, 0, 0.05);
-  --header-bg: rgba(245, 245, 247, 0.78);
-}
+  }
 html { scroll-padding-top: 84px; }
 html, body { overflow-x: clip; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-:root[data-theme] body { background: var(--bg); }
+:root:root body { background: var(--bg); }
 
-/* Header: brand, a capsule of page links, then theme and Get Cedar. */
+/* Shared type: large, tight, semibold headlines on one plain surface. */
+:root { --cta: var(--text); --cta-ink: var(--bg); --page: 1240px; --gutter: max(20px, calc((100% - var(--page)) / 2)); --tight: -0.045em; --leading: 1; }
+:root:root { --cta: #f2e4d1; --cta-ink: #1c130b; }
+/* Arabic joins its letters and Japanese has no word spaces, so neither takes tight tracking or solid leading. */
+:root:is([lang="ar"], [lang="ja"]) { --tight: normal; --leading: 1.2; }
+:root[lang="ja"] :is(h1, h2, h3) { word-break: auto-phrase; }
+:root:is([lang="de"], [lang="pl"], [lang="ru"], [lang="tr"]) :is(h1, h2) { overflow-wrap: break-word; hyphens: auto; }
+
+/* Header: brand on one side, plain links on the other. The hairline appears once the page scrolls. */
 .cedar-header {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px 20px;
-  position: sticky; top: 0; z-index: 50; width: min(1200px, calc(100% - 40px));
-  margin: 0 auto; padding: 12px 0; color: var(--text);
-  font: 500 14px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  display: flex; align-items: center; gap: 12px 28px;
+  position: sticky; top: 0; z-index: 50; width: min(1240px, calc(100% - 40px)); max-width: none;
+  margin: 0 auto; padding: 8px 0; border: 0; color: var(--text);
+  font: 500 13px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
 }
 .cedar-header::before {
   content: ""; position: absolute; inset: 0 -100vmax; z-index: -1;
-  border-bottom: 1px solid var(--line); background: var(--header-bg, var(--bg));
-  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--line); background: var(--bg);
 }
-.site-frame > .cedar-header, .page-shell > .cedar-header { width: 100%; }
-.cedar-brand { display: inline-flex; align-items: center; gap: 10px; justify-self: start; min-height: 44px; color: var(--text); text-decoration: none; font-size: 17px; font-weight: 650; letter-spacing: -0.01em; }
-.cedar-brand img { display: block; width: 28px; height: 28px; border-radius: 7px; }
-.cedar-menu { display: contents; }
-.cedar-header .cedar-nav {
-  display: flex; align-items: center; gap: 2px; padding: 4px;
-  border: 1px solid var(--line); border-radius: 999px; background: var(--pill, var(--surface));
+@supports (animation-timeline: scroll()) {
+  .cedar-header::before { animation: header-line linear both; animation-timeline: scroll(root); animation-range: 0 40px; }
+  @keyframes header-line { from { border-bottom-color: transparent; } }
 }
+:is(.site-frame, .page-shell) > :is(.cedar-header, .site-footer) { width: 100%; }
+.cedar-brand { display: inline-flex; align-items: center; gap: 10px; margin-inline-end: auto; min-height: 44px; color: var(--text); text-decoration: none; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+.cedar-header .cedar-brand img { display: block; width: 24px; height: 24px; border-radius: 6px; }
+.cedar-header .cedar-nav { display: flex; align-items: center; gap: 28px; }
 .cedar-header .cedar-nav a {
-  display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: 999px;
-  color: var(--muted); font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap;
-  transition: background-color 140ms ease, color 140ms ease;
+  display: inline-flex; align-items: center; min-height: 44px; color: var(--muted);
+  font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: color 140ms ease;
 }
-.cedar-header .cedar-nav a:hover { color: var(--text); background: var(--pill, var(--surface-raised)); }
-.cedar-header .cedar-nav a[aria-current] { color: var(--bg); background: var(--text); }
-.cedar-header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
-.cedar-header .cedar-download {
-  display: inline-flex; align-items: center; min-height: 36px; padding: 0 16px; border-radius: 999px;
-  background: var(--text); color: var(--bg); font-size: 13px; font-weight: 650; text-decoration: none; white-space: nowrap;
-}
-.cedar-header .cedar-download:hover { opacity: 0.86; }
-.cedar-header .cedar-download-compact, header.cedar-header button.cedar-menu-toggle { display: none; }
-header.cedar-header button.cedar-menu-toggle { align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--pill, var(--control-bg)); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
-.cedar-menu-toggle::before { content: ""; width: 14px; height: 10px; background: linear-gradient(currentColor 0 0) top / 100% 2px no-repeat, linear-gradient(currentColor 0 0) center / 100% 2px no-repeat, linear-gradient(currentColor 0 0) bottom / 100% 2px no-repeat; }
-.is-menu-open .cedar-menu-toggle::before { height: 14px; background: linear-gradient(45deg, transparent 45%, currentColor 45% 55%, transparent 55%), linear-gradient(-45deg, transparent 45%, currentColor 45% 55%, transparent 55%); }
-.cedar-theme { display: flex; align-items: center; margin: 0; color: var(--muted); font-size: 0; }
-.cedar-theme select { min-height: 36px; width: auto; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--pill, var(--control-bg)); color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
-.cedar-header .skip-link { position: absolute; top: 8px; inset-inline-start: 0; z-index: 2; padding: 10px 16px; border-radius: 12px; background: var(--cedar); color: var(--on-accent); font-weight: 700; text-decoration: none; transform: translateY(-200%); }
+.cedar-header .cedar-nav a:hover, .cedar-header .cedar-nav a[aria-current], .cedar-header .cedar-nav .cedar-download { color: var(--text); }
+.cedar-header .cedar-nav .cedar-download { font-weight: 600; }
+.cedar-header .cedar-download-compact, header.cedar-header button.cedar-menu-toggle { display: none; align-items: center; min-height: 44px; color: var(--text); font: inherit; text-decoration: none; }
+.cedar-header .cedar-download-compact { font-weight: 600; }
+header.cedar-header button.cedar-menu-toggle { gap: 8px; margin: 0; padding: 0; border: 0; border-radius: 4px; background: none; cursor: pointer; }
+.cedar-menu-toggle::before { content: ""; width: 16px; height: 8px; border-block: 1.5px solid currentColor; transition: height 160ms ease; }
+.is-menu-open .cedar-menu-toggle::before { height: 2px; }
+.cedar-header .skip-link { position: absolute; top: 8px; inset-inline-start: 0; z-index: 2; padding: 10px 16px; border-radius: 10px; background: var(--cta); color: var(--cta-ink); font-weight: 600; text-decoration: none; transform: translateY(-200%); }
 .cedar-header .skip-link:focus { transform: none; }
-.cedar-header :focus-visible { outline: 3px solid var(--cedar); outline-offset: 3px; }
-.site-footer-intro > p, .site-footer-group a, .site-footer-meta { color: var(--muted); }
-.site-footer-group h2 { color: var(--text); }
-/* Below this width equal side columns can't hold the theme and Get Cedar
-   controls, so the capsule takes the space between them instead of centring. */
-@media (max-width: 1180px) {
-  .cedar-header { grid-template-columns: auto minmax(0, 1fr) auto; }
-  .cedar-header .cedar-nav { justify-self: center; }
-}
-@media (max-width: 1080px) {
-  .cedar-header .cedar-nav a { padding: 0 10px; }
-}
-@media (max-width: 1024px) {
-  .cedar-header { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px 0; }
-  .cedar-header .cedar-nav { flex-wrap: wrap; justify-content: center; }
-  .cedar-js .cedar-header .cedar-brand { margin-inline-end: auto; }
+.cedar-header :focus-visible { outline: 3px solid var(--cedar); outline-offset: 3px; border-radius: 4px; }
+@media (max-width: 760px) {
+  .cedar-header { flex-wrap: wrap; gap: 0 20px; }
   .cedar-js .cedar-header .cedar-download-compact, .cedar-js header.cedar-header button.cedar-menu-toggle { display: inline-flex; }
-  .cedar-menu { display: flex; flex-basis: 100%; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-  .cedar-js .cedar-header .cedar-menu { display: none; }
-  .cedar-js .cedar-header.is-menu-open .cedar-menu { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding: 6px 0 12px; }
-  .cedar-js .cedar-header .cedar-nav { flex-direction: column; align-items: stretch; gap: 2px; padding: 6px; border-radius: 16px; }
-  .cedar-js .cedar-header .cedar-nav a { min-height: 46px; padding: 0 14px; border-radius: 12px; font-size: 16px; }
-  .cedar-js .cedar-header .cedar-header-actions { justify-content: space-between; }
-  .cedar-js .cedar-header .cedar-header-actions .cedar-download { display: none; }
-  .cedar-js .cedar-header .cedar-theme { flex: 1; justify-content: space-between; font-size: 14px; }
+  .cedar-header .cedar-nav { flex-wrap: wrap; gap: 0 20px; }
+  .cedar-js .cedar-header .cedar-menu { display: none; flex-basis: 100%; }
+  .cedar-js .cedar-header.is-menu-open .cedar-menu { display: block; }
+  .cedar-js .cedar-header .cedar-nav { display: grid; padding: 8px 0 16px; }
+  .cedar-js .cedar-header .cedar-nav a { min-height: 52px; color: var(--text); font-size: 26px; font-weight: 600; letter-spacing: -0.03em; }
+  .cedar-js .cedar-header .cedar-nav .cedar-download { display: none; }
 }
-@media (max-width: 680px) {
-  .cedar-header { width: calc(100% - 32px); }
-}
+@media (prefers-reduced-motion: reduce) { .cedar-header * { transition: none; } }
 
-/* Light surfaces keep original screenshots and media artwork untouched. */
-[data-theme="light"] .button-primary, [data-theme="light"] .inline-action { color: var(--bg); }
-[data-theme="light"] .button-primary:hover { color: #fff; }
-[data-theme="light"] :is(.compatibility, .proof-strip a, .proof-strip span, .platform-release, .caption-number, .feature-index, .release-meta, .install-note) { color: var(--muted); }
-[data-theme="light"] :is(.orbit-tv, .orbit-profile, .release-card) { background: var(--surface); }
-[data-theme="light"] .release-status-testflight { color: #334d88; }
-[data-theme="light"] .release-status-preview { color: #7a4a0c; }
-[data-theme="light"] .release-card :is(p, time), [data-theme="light"] .release-metadata { color: var(--muted); }
-[data-theme="light"] .creator-shell :is(input, select, .artwork-choice) { color: var(--text); background: var(--surface); border-color: var(--control-border); }
-[data-theme="light"] .artwork-choice[aria-pressed="true"], [data-theme="light"] .selection { background: #e3eadc; border-color: var(--cedar); }
-[data-theme="light"] :is(.artwork-choice small, .full-set-grid figcaption) { color: var(--muted); }
-[data-theme="light"] #full-set summary { color: var(--cedar); }
-[data-theme="light"] .creator { background: var(--surface); }
-[data-theme="light"] :is(.address-input, #tie-code) { background: var(--bg); border-color: var(--control-border); color: var(--text); }
-[data-theme="light"] .create-button { color: #fff; }
-[data-theme="light"] .create-button:hover { background: #29451e; }
-[data-theme="light"] :is(.preview-badge, .clear-input, .address-label, .field-meta p, .local-note p, .local-note p span, .prototype-note, .how-it-works span, .how-it-works p, .about-ties summary, .about-ties p, .copy-button:disabled) { color: var(--muted); }
-[data-theme="light"] :is(.address-input, #tie-code)::placeholder { color: var(--muted); }
-[data-theme="light"] .field-error { color: #a12c23; }
-[data-theme="light"] .release-entry, [data-theme="light"] .privacy-points p { background: var(--surface); }
-[data-theme="light"] .privacy-points p { color: var(--text); }
-[data-theme="light"] .inline-action:hover { color: #fff; }
-[data-theme="light"] .release-spotlight .inline-action { color: #0c100b; }
-[data-theme="light"] .release-spotlight .inline-action:hover { color: #0c100b; background: #ffffff; }
-
-/* Readable secondary copy and distinguishable controls in either theme. */
+/* Readable secondary copy and distinguishable controls. */
 :is(.compatibility, .proof-strip a, .proof-strip span, .platform-release, .caption-number, .feature-index, .release-meta, .install-note) { color: var(--muted); }
-.cedar-theme select, .cedar-header .cedar-nav .cedar-download,
 .button-secondary, .creator-shell :is(input, select, .artwork-choice),
 .address-input, #tie-code, .copy-button { border-color: var(--control-border); }
 :root .creator-shell :focus-visible, :root .address-input:focus,
@@ -144,17 +82,6 @@ header.cedar-header button.cedar-menu-toggle { align-items: center; gap: 8px; mi
   outline: 3px solid var(--cedar); outline-offset: 4px;
 }
 :root :is(input, textarea)::placeholder { color: var(--muted); opacity: 1; }
-[data-theme="light"] .download-card { background: var(--surface); border-color: var(--line); }
-[data-theme="light"] .skip-link { color: var(--on-accent); }
-[data-theme="light"] .about-ties summary span { color: var(--muted); }
-[data-theme="light"] .noscript-note { color: #a12c23; }
-[data-theme="light"] :is(.button-secondary, .platform-card):hover { border-color: var(--cedar); }
-[data-theme="light"] .status-pill { color: #2f5a1f; background: #e3eedb; border-color: #a9c49a; }
-[data-theme="light"] .status-pill[data-status="testflight"],
-[data-theme="light"] .status-pill[data-status="preview"] { color: #7a4a0c; background: #f8ead2; border-color: #dcb57a; }
-[data-theme="light"] .status-pill[data-status="release-candidate"] { color: var(--muted); background: var(--surface-raised); border-color: var(--line); }
-[data-theme="light"] .install-help code { background: var(--surface-raised); }
-[data-theme="light"] .platform-action { background: var(--surface); }
 
 /* Halloween accent (October 1 – November 1, or ?halloween=on). Colours only; layout and copy are untouched. */
 :root[data-season="halloween"] {
@@ -164,43 +91,29 @@ header.cedar-header button.cedar-menu-toggle { align-items: center; gap: 8px; mi
   --green: #ff9d42;
   --on-accent: #1a0e04;
 }
-:root[data-season="halloween"][data-theme="light"] {
-  --cedar: #a8480c;
-  --cedar-bright: #823508;
-  --warm: #5b3a99;
-  --green: #a8480c;
-  --on-accent: #ffffff;
-}
-:root[data-season="halloween"][data-theme="dark"] body {
+:root:root[data-season="halloween"] body {
   background:
     radial-gradient(circle at 84% 10%, rgba(255, 122, 24, 0.16), transparent 30rem),
     radial-gradient(circle at 16% 52%, rgba(120, 70, 200, 0.14), transparent 30rem),
     var(--bg);
 }
-:root[data-season="halloween"][data-theme="light"] body {
-  background:
-    radial-gradient(circle at 84% 10%, rgba(255, 140, 50, 0.14), transparent 30rem),
-    radial-gradient(circle at 16% 52%, rgba(120, 80, 200, 0.08), transparent 30rem),
-    var(--bg);
-}
-:root[data-season="halloween"] .cedar-header { border-bottom-color: color-mix(in srgb, var(--cedar) 45%, var(--line)); }
+:root[data-season="halloween"] .cedar-header::before { border-bottom-color: color-mix(in srgb, var(--cedar) 45%, var(--line)); }
+:root[data-season="halloween"] { --cta: var(--cedar); --cta-ink: var(--on-accent); }
 :root[data-season="halloween"] :focus-visible { outline-color: var(--cedar-bright); }
 
-/* Language menu, the offer of a matching translation, and the notice on translated policies. */
+/* Theme and language live in the footer, so the language menu opens upwards. */
+.cedar-language summary { width: auto; min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--text); font: 500 13px/1.4 inherit; font-family: inherit; font-size: 13px; cursor: pointer; }
 .cedar-language { position: relative; }
-.cedar-language summary { display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 1px solid var(--control-border); border-radius: 999px; background: var(--pill, var(--control-bg)); color: var(--text); font-size: 13px; cursor: pointer; list-style: none; white-space: nowrap; }
+.cedar-language summary { display: flex; align-items: center; gap: 6px; list-style: none; white-space: nowrap; }
 .cedar-language summary::-webkit-details-marker { display: none; }
 .cedar-language summary svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; }
-.cedar-language-menu { position: absolute; inset-inline-end: 0; top: calc(100% + 8px); z-index: 20; min-width: 220px; max-height: min(70vh, 480px); overflow-y: auto; margin: 0; padding: 6px; list-style: none; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28); }
-.cedar-language-menu a { display: block; padding: 9px 12px; border-radius: 10px; color: var(--text); font-size: 14px; text-decoration: none; text-align: start; }
+.cedar-language-menu { position: absolute; inset-inline-end: 0; bottom: calc(100% + 8px); z-index: 20; min-width: 220px; max-height: min(60vh, 460px); overflow-y: auto; margin: 0; padding: 6px; list-style: none; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28); }
+.cedar-language-menu a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--text); font-size: 14px; text-decoration: none; text-align: start; }
 .cedar-language-menu a:hover { background: var(--pill); }
-.cedar-language-menu a[aria-current] { color: var(--cedar-bright, var(--cedar)); font-weight: 700; }
-@media (max-width: 1080px) {
-  .cedar-js .cedar-header .cedar-language summary { font-size: 14px; }
-  .cedar-js .cedar-header .cedar-language-menu { max-height: min(50vh, 420px); }
-}
-.language-offer { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: min(1180px, calc(100% - 32px)); margin: 12px auto 20px; padding-block: 10px; padding-inline: 18px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; }
+.cedar-language-menu a[aria-current] { color: var(--cedar-bright, var(--cedar)); font-weight: 600; }
+@media (max-width: 560px) { .cedar-language-menu { inset-inline: 0 auto; } }
+.language-offer { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: min(1240px, calc(100% - 40px)); margin: 12px auto 20px; padding-block: 10px; padding-inline: 18px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 14px; }
 .language-offer a { color: var(--text); font-weight: 700; }
 .language-offer button { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--pill); color: var(--muted); font: inherit; font-size: 18px; line-height: 1; cursor: pointer; }
-.translation-notice { width: min(1180px, calc(100% - 32px)); margin: 16px auto; padding: 12px 16px; border-inline-start: 3px solid var(--cedar); border-radius: 8px; background: var(--pill); color: var(--muted); font-size: 14px; }
+.translation-notice { width: min(1240px, calc(100% - 40px)); margin: 16px auto; padding: 12px 16px; border-inline-start: 3px solid var(--cedar); border-radius: 8px; background: var(--pill); color: var(--muted); font-size: 14px; }
 .translation-notice a { color: var(--text); }
