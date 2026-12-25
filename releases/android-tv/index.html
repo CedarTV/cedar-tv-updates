@@ -52,41 +52,53 @@
             <p>Cedar for Android TV is an early beta. Some features from the Apple apps are still missing, and you may run into bugs. Please <a href="/cedar-tv-updates/feedback/?kind=bug">report them</a> so they can be fixed.</p>
           </aside>
           <p>The new Cedar app installs alongside the original Cedar app. Existing users of the new app, including Cedar Preview installs, can update from Settings → Software Update. The original Cedar stable release remains available below.</p>
-          <article class="release-entry" id="version-1-0-0-build-95">
+          <article class="release-entry" id="version-1-0-0-build-98">
     <header>
       <p class="eyebrow">Current build</p>
-      <h2>Cedar Android TV 1.0.0 · build 95</h2>
-      <p class="release-summary">Early beta. Protect one-connection playlists, hear another channel&#39;s sound, report playback problems and show artwork behind logo cards.</p>
+      <h2>Cedar Android TV 1.0.0 · build 98</h2>
+      <p class="release-summary">Early beta. Pause screen over artwork, Auto Sync subtitles, Skip Intro from chapters, automatic background updates and full channel-button navigation.</p>
       <div class="release-metadata">
               <span class="release-status release-status-preview">Early beta</span>
               <span>Version 1.0.0</span>
-              <span>Build 95</span>
-              <time datetime="2026-12-19">December 19, 2026</time>
+              <span>Build 98</span>
+              <time datetime="2026-12-25">December 25, 2026</time>
             </div>
       <div class="apple-actions">
-        <a class="inline-action" href="https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-95/Cedar-TV-1.0.0-build-95.apk">Download Cedar 1.0.0 (build 95)</a>
-        <a class="secondary-action" href="https://github.com/CedarTV/cedar-tv-updates/releases/tag/android-tv-1.0.0-build-95">GitHub release notes</a>
+        <a class="inline-action" href="https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-98/Cedar-TV-1.0.0-build-98.apk">Download Cedar 1.0.0 (build 98)</a>
+        <a class="secondary-action" href="https://github.com/CedarTV/cedar-tv-updates/releases/tag/android-tv-1.0.0-build-98">GitHub release notes</a>
+        <a class="secondary-action" href="/cedar-tv-updates/apple/releases/1.0.0-build-98/">Visual release notes</a>
         <a class="secondary-action" href="/cedar-tv-updates/setup/">Browser setup</a>
       </div>
     </header>
-    <div class="release-notes-body"><p>December 19, 2026 · Early beta for Android TV and Google TV.</p>
+    <div class="release-notes-body"><p>December 25, 2026 · Early beta for Android TV and Google TV.</p>
 <h3>Highlights</h3>
 <ul>
-<li>Single Connection Protection — Turn it on in a playlist&#39;s settings to keep a one-connection playlist from opening extra streams while you watch.</li>
-<li>External Audio — Choose another live channel&#39;s sound from the Audio Track picker, then step Audio Sync until it lines up.</li>
-<li>Playback problem reports — Playing Poorly or Freezing? now asks what you noticed and keeps your previous play for ten minutes so a report can include it.</li>
-<li>Logo Card Artwork — Turn it on in Home Screen &amp; Branches to show darkened backdrops behind Branch logos.</li>
+<li>Pause screen — Pause a movie or episode for eight seconds to see its logo, synopsis, time left and finish time over artwork. Press Play to carry on, or anything else to return to the paused frame. After five minutes it dims to protect your screen; turn it off in Playback settings.</li>
+<li>Auto Sync subtitles — Fix a downloaded subtitle that’s out of time from the subtitle menu. Cedar matches it to a subtitle inside the video, in any language, and you can undo it.</li>
+<li>Automatic background updates — Cedar can download a new version while closed, then ask you once on Home to install. On Android 12 and later it can finish without a second prompt, with download progress and build numbers. Turn off Download Updates Automatically in Notifications settings to check manually.</li>
 </ul>
-<h3>Fixes</h3>
+<h3>Playback and Live TV</h3>
 <ul>
-<li>Bundled Branches — Rows that used to load empty now fill. FX leads with Drama Series instead of an empty On the Air row.</li>
+<li>Skip Intro from chapters — If a file has chapters named Opening, Recap or End Credits, Cedar now uses them for Skip Intro, Skip Recap and Up Next when no other timing is available.</li>
+<li>Interlaced Match Frame Rate — Interlaced live channels ask for 50 or 60 Hz so sports keep their full motion.</li>
+<li>Channel up and down — Changing channels in the player now works when you opened the channel from Home, Search or Sports, or when a guide filter hides it. The channel buttons on your remote work too.</li>
+</ul>
+<h3>Listen and Audiobooks</h3>
+<ul>
+<li>Smart audiobook rewind — Pick up a book after a break and Cedar steps back 10 seconds after a minute, 20 after ten minutes, or 30 after an hour — now working even after Cedar has been closed.</li>
+<li>Media controls after video or Radio — Skipping songs after watching a video or listening to Radio takes the media controls back reliably.</li>
+</ul>
+<h3>Fixes and performance</h3>
+<ul>
+<li>Faster Home, Library and Sports — Reduced hot-path work across Continue Watching, watched history sync, source picking, DVR planning, Sports matching, guide search and library loading.</li>
+<li>Screensaver Remove Animations — With Remove Animations turned on, screensaver artwork stays still.</li>
 </ul>
 <h3>Known issues</h3>
 <ul>
 <li>Google Drive — Google Drive is not available on Android TV in this build. You can still connect a Dropbox folder.</li>
 <li>Cedar’s audio decoder doesn’t support DTS:X or DTS Express. Try another audio track if you hear no sound.</li>
 </ul>
-<p><a href="https://github.com/CedarTV/cedar-tv-updates/releases/latest/download/Cedar-TV.apk">Install on Android TV</a></p></div>
+<p><a href="https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-98/">Full release notes</a> · <a href="https://github.com/CedarTV/cedar-tv-updates/releases/latest/download/Cedar-TV.apk">Install on Android TV</a></p></div>
   </article>
           <div class="release-history-heading">
           <h2>Earlier builds</h2>
@@ -95,7 +107,47 @@
             <button type="button" data-release-expand="close">Collapse all</button>
           </div>
         </div>
-          <article class="release-entry release-entry-collapsed" id="version-1-0-0-build-93">
+          <article class="release-entry release-entry-collapsed" id="version-1-0-0-build-95">
+          <details>
+            <summary>
+              <p class="eyebrow">Earlier build</p>
+              <h2>Cedar Android TV 1.0.0 · build 95</h2>
+              <p class="release-summary">Early beta. Protect one-connection playlists, hear another channel&#39;s sound, report playback problems and show artwork behind logo cards.</p>
+              <div class="release-metadata">
+              <span class="release-status release-status-preview">Early beta</span>
+              <span>Version 1.0.0</span>
+              <span>Build 95</span>
+              <time datetime="2026-12-19">December 19, 2026</time>
+            </div>
+            </summary>
+            <div class="release-entry-actions"><div class="apple-actions">
+        <a class="inline-action" href="https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-95/Cedar-TV-1.0.0-build-95.apk">Download Cedar 1.0.0 (build 95)</a>
+        <a class="secondary-action" href="https://github.com/CedarTV/cedar-tv-updates/releases/tag/android-tv-1.0.0-build-95">GitHub release notes</a>
+        <a class="secondary-action" href="/cedar-tv-updates/setup/">Browser setup</a>
+      </div></div>
+            <div class="release-notes-body">
+              <p>December 19, 2026 · Early beta for Android TV and Google TV.</p>
+              <h3>Highlights</h3>
+              <ul>
+              <li>Single Connection Protection — Turn it on in a playlist&#39;s settings to keep a one-connection playlist from opening extra streams while you watch.</li>
+              <li>External Audio — Choose another live channel&#39;s sound from the Audio Track picker, then step Audio Sync until it lines up.</li>
+              <li>Playback problem reports — Playing Poorly or Freezing? now asks what you noticed and keeps your previous play for ten minutes so a report can include it.</li>
+              <li>Logo Card Artwork — Turn it on in Home Screen &amp; Branches to show darkened backdrops behind Branch logos.</li>
+              </ul>
+              <h3>Fixes</h3>
+              <ul>
+              <li>Bundled Branches — Rows that used to load empty now fill. FX leads with Drama Series instead of an empty On the Air row.</li>
+              </ul>
+              <h3>Known issues</h3>
+              <ul>
+              <li>Google Drive — Google Drive is not available on Android TV in this build. You can still connect a Dropbox folder.</li>
+              <li>Cedar’s audio decoder doesn’t support DTS:X or DTS Express. Try another audio track if you hear no sound.</li>
+              </ul>
+              <p><a href="https://github.com/CedarTV/cedar-tv-updates/releases/latest/download/Cedar-TV.apk">Install on Android TV</a></p>
+            </div>
+          </details>
+        </article>
+<article class="release-entry release-entry-collapsed" id="version-1-0-0-build-93">
           <details>
             <summary>
               <p class="eyebrow">Earlier build</p>

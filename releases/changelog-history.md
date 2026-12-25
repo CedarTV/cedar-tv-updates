@@ -6870,6 +6870,34 @@ This is the version 1.0.0 build 1 release candidate. It is not yet an App Store 
 
 ## Android TV, Google TV and Fire TV
 
+### 1.0.0 · build 98 · 2026-12-25
+
+December 25, 2026 · Early beta for Android TV and Google TV.
+
+#### Highlights
+
+- Pause screen — Pause a movie or episode for eight seconds to see its logo, synopsis, time left and finish time over artwork. Press Play to carry on, or anything else to return to the frame you paused on. After five minutes it dims to protect your screen; turn it off in Playback settings.
+- Auto Sync subtitles — Fix a downloaded subtitle that’s out of time from the subtitle menu. Cedar matches it to a subtitle inside the video, in any language, and you can undo it.
+- Skip Intro from chapters — Files with chapters named Opening, Recap or End Credits now power Skip Intro, Skip Recap and Up Next when no other timing is available.
+- Automatic updates — Cedar can download a new version while closed, then ask you once on Home to install. On Android 12 and later it can finish without a second prompt, with download progress and build numbers. Turn off Download Updates Automatically in Notifications settings to check manually.
+
+#### Live TV and playback
+
+- Channel up and down — Changing channels in the player now works when you opened the channel from Home, Search or Sports, or when a guide filter hides it. The channel buttons on your remote work too.
+- Match Frame Rate — Interlaced channels ask for 50 or 60 Hz so sports keep their full motion.
+- Audiobooks — Pick up a book after a break and Cedar steps back 10 seconds after a minute, 20 after ten minutes, or 30 after an hour, even after Cedar has been closed.
+
+#### Fixes
+
+- Screensaver — With Remove Animations turned on, screensaver artwork stays still.
+- Media controls — Skipping songs after watching a video or listening to Radio takes the media controls back reliably.
+- Performance — Reduced hot-path work across guide search, library loading and tracking writes.
+
+#### Known issues
+
+- Google Drive — Google Drive is not available on Android TV in this build. You can still connect a Dropbox folder.
+- Cedar’s audio decoder doesn’t support DTS:X or DTS Express. Try another audio track if you hear no sound.
+
 ### 1.0.0 · build 95 · 2026-12-19
 
 December 19, 2026 · Early beta for Android TV and Google TV.

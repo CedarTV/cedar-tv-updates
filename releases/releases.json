@@ -6,12 +6,12 @@
       "platform": "android-tv",
       "name": "New Cedar app for Android TV",
       "version": "1.0.0",
-      "build": "95",
-      "date": "2026-12-19",
+      "build": "98",
+      "date": "2026-12-25",
       "status": "preview",
-      "summary": "Early beta. Protect one-connection playlists, hear another channel's sound, report playback problems and show artwork behind logo cards.",
-      "notesURL": "https://cedartv.github.io/cedar-tv-updates/releases/android-tv/#version-1-0-0-build-95",
-      "downloadURL": "https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-95/Cedar-TV-1.0.0-build-95.apk"
+      "summary": "Early beta. Pause screen over artwork, Auto Sync subtitles, Skip Intro from chapters, automatic background updates and full channel-button navigation.",
+      "notesURL": "https://cedartv.github.io/cedar-tv-updates/releases/android-tv/#version-1-0-0-build-98",
+      "downloadURL": "https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-98/Cedar-TV-1.0.0-build-98.apk"
     }
   ],
   "platforms": [
@@ -30,40 +30,40 @@
       "id": "iphone",
       "name": "Cedar for iPhone",
       "version": "1.0.0",
-      "build": "93",
-      "date": "2026-12-13",
+      "build": "98",
+      "date": "2026-12-25",
       "status": "testflight",
-      "summary": "External TestFlight. Try the Minimal guide, choose an app font and browse decades. Listen reuses cover art when you start a song.",
+      "summary": "External TestFlight. Pause screen, Movie Haptics, Auto Sync subtitles with on-device dialogue listening, built-in WireGuard VPN, Download Locations and CarPlay Now Playing fixes.",
       "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/iphone/"
     },
     {
       "id": "ipad",
       "name": "Cedar for iPad",
       "version": "1.0.0",
-      "build": "93",
-      "date": "2026-12-13",
+      "build": "98",
+      "date": "2026-12-25",
       "status": "testflight",
-      "summary": "External TestFlight. Try the Minimal guide, browse decades and find teams in Search. Listen shows saved music while shelves load.",
+      "summary": "External TestFlight. Pause screen, Auto Sync subtitles with on-device dialogue listening, built-in WireGuard VPN, Download Locations and keyboard arrow-key skipping.",
       "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/ipad/"
     },
     {
       "id": "apple-tv",
       "name": "Cedar for Apple TV",
       "version": "1.0.0",
-      "build": "93",
-      "date": "2026-12-13",
+      "build": "98",
+      "date": "2026-12-25",
       "status": "testflight",
-      "summary": "External TestFlight. Watch a larger preview above eight channels in Minimal. Browse Search by decade and return to the top of Branch Groups.",
+      "summary": "External TestFlight. Pause screen over artwork, Auto Sync subtitles, built-in WireGuard VPN, Skip Intro from chapters, improved Match Frame Rate and smart audiobook rewind.",
       "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/apple-tv/"
     },
     {
       "id": "mac",
       "name": "Cedar for Mac",
       "version": "1.0.0",
-      "build": "93",
-      "date": "2026-12-13",
+      "build": "98",
+      "date": "2026-12-25",
       "status": "testflight",
-      "summary": "External TestFlight. Try the Minimal guide, choose an app font and search for teams. Jellyfin wide cards prefer your selected artwork language.",
+      "summary": "External TestFlight. Auto Sync subtitles with on-device dialogue listening, built-in WireGuard VPN, Download Locations, Skip Intro from chapters and keyboard arrow-key skipping.",
       "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/mac/"
     }
   ]
