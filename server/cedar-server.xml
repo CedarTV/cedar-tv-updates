@@ -9,7 +9,7 @@
   <Privileged>false</Privileged>
   <Support>https://cedartv.github.io/cedar-tv-updates/support/</Support>
   <Project>https://cedartv.github.io/cedar-tv-updates/server/</Project>
-  <Overview>Cedar Server is the Cedar Home DVR without a Mac. Pair Cedar on iPhone, iPad or Apple TV with it to record Live TV from your M3U, Xtream or Stalker sources and watch the recordings on any paired device. The pairing code is in the container log.</Overview>
+  <Overview>Record Live TV on Unraid. Pair Cedar on iPhone, iPad, Apple TV or Android TV. Open the container console and run cedar-admin pair for a single-use code. Enter the LAN address and code in Home DVR settings, then approve your sources. Keep port 8984 private.</Overview>
   <Category>MediaServer:Video</Category>
   <WebUI>http://[IP]:[PORT:8984]/</WebUI>
   <Icon>https://cedartv.github.io/cedar-tv-updates/assets/cedar-app-icon.png</Icon>

@@ -6,7 +6,7 @@
     <script type="application/json" id="cedar-strings">{"Download for Android TV":"Scarica per Android TV","Coming soon":"Prossimamente","Public beta":"Beta pubblica","Available now":"Disponibile ora","Early beta":"Beta iniziale","Version {version} · Build {build}":"Versione {version} · Build {build}","Updated {date}":"Aggiornato il {date}","Join the {device} beta":"Unisciti alla beta per {device}"}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#000000">
-    <meta name="description" content="Cedar Server registra la TV in diretta su un NAS, un mini PC, un Raspberry Pi o un VPS, così Cedar su iPhone, iPad e Apple TV può registrare senza un Mac.">
+    <meta name="description" content="Cedar Server registra la TV in diretta su un VPS, NAS, mini PC o Raspberry Pi, così Cedar su iPhone, iPad, Apple TV e Android TV può registrare da casa o fuori casa.">
     <meta name="robots" content="index,follow">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'self'; form-action 'none'">
     <title>Registra la TV in diretta senza un Mac — Cedar Server</title>
@@ -58,16 +58,16 @@
         <header class="document-header">
           <p class="eyebrow">CEDAR SERVER</p>
           <h1>Registra la TV in diretta senza un Mac.</h1>
-          <p class="apple-lede">Cedar Server è il DVR domestico Cedar come container Docker gratuito. Eseguilo su un NAS, un mini PC, un Raspberry Pi o un VPS, abbina Cedar su iPhone, iPad o Apple TV e pianifica registrazioni che proseguono anche con tutte le app chiuse.</p>
+          <p class="apple-lede">Cedar Server è il Home DVR di Cedar in un container Docker gratuito. Eseguilo su un VPS, NAS, mini PC o Raspberry Pi, abbina Cedar su iPhone, iPad, Apple TV o Android TV da casa o fuori casa e registra anche con tutte le app chiuse.</p>
           <div class="apple-actions">
-            <a class="inline-action" href="/cedar-tv-updates/it/server/#install">Installa Cedar Server</a>
-            <a class="secondary-action" href="/cedar-tv-updates/it/server/#need">Cosa ti serve</a>
+            <a class="inline-action" href="/cedar-tv-updates/it/server/#vps">Installa su VPS o Linux</a>
+            <a class="secondary-action" href="/cedar-tv-updates/it/server/#install">Docker Compose</a>
           </div>
           <dl class="server-facts">
             <div><dt>Prezzo</dt><dd>Gratis</dd></div>
             <div><dt>Immagine</dt><dd><code>ghcr.io/cedartv/cedar-server</code></dd></div>
             <div><dt>Funziona su</dt><dd>Intel, AMD o ARM a 64 bit</dd></div>
-            <div><dt>Compatibile con</dt><dd>Cedar su iPhone, iPad e Apple TV, build 80 o successiva</dd></div>
+            <div><dt>Compatibile con</dt><dd>Cedar su iPhone, iPad, Apple TV e Android TV</dd></div>
           </dl>
         </header>
 
@@ -75,27 +75,28 @@
           <h2 id="how-it-works">Come funziona</h2>
           <ol>
             <li>
-              <h3>Avvia il container</h3>
-              <p>Avvia Cedar Server con Docker su un computer che resta acceso, come un NAS o un mini PC.</p>
+              <h3>Installa Cedar Server</h3>
+              <p>Esegui il programma di installazione Linux su un VPS, mini PC o Raspberry Pi oppure importa Docker Compose su un NAS.</p>
             </li>
             <li>
-              <h3>Abbina Cedar</h3>
-              <p>In Impostazioni › TV in diretta e DVR › DVR domestico inserisci l’indirizzo del server e il codice che trovi nel suo log.</p>
+              <h3>Scansiona o abbina via HTTPS</h3>
+              <p>Apri la dashboard web <code>/admin</code>, scansiona il codice QR su iPhone o iPad oppure inserisci l’indirizzo del server e il codice a sei cifre su Apple TV o Android TV.</p>
             </li>
             <li>
-              <h3>Registra</h3>
-              <p>Cedar invia le tue sorgenti e guide della TV in diretta. Le regole per registrazioni, serie, titoli e canali continuano a funzionare anche con tutte le app Cedar chiuse.</p>
+              <h3>Registra da qualsiasi luogo</h3>
+              <p>Approva quali sorgenti TV in diretta sincronizzare, esegui una rapida registrazione di prova e programma o avvia le registrazioni da Cedar o dalla dashboard web. Tutto si sincronizza con ogni dispositivo abbinato.</p>
             </li>
           </ol>
         </section>
 
         <nav class="server-toc" aria-label="In questa pagina">
           <a href="/cedar-tv-updates/it/server/#need">Cosa ti serve</a>
+          <a href="/cedar-tv-updates/it/server/#vps">VPS &amp; programma di installazione Linux</a>
           <a href="/cedar-tv-updates/it/server/#install">Docker Compose</a>
           <a href="/cedar-tv-updates/it/server/#synology">Synology</a>
           <a href="/cedar-tv-updates/it/server/#unraid">Unraid</a>
-          <a href="/cedar-tv-updates/it/server/#pair">Abbina Cedar</a>
-          <a href="/cedar-tv-updates/it/server/#away">Fuori casa</a>
+          <a href="/cedar-tv-updates/it/server/#pair">Abbinamento &amp; dashboard web</a>
+          <a href="/cedar-tv-updates/it/server/#away">Uso su VPS o fuori casa</a>
           <a href="/cedar-tv-updates/it/server/#settings">Impostazioni</a>
           <a href="/cedar-tv-updates/it/server/#updates">Aggiornamenti e backup</a>
           <a href="/cedar-tv-updates/it/server/#privacy">Privacy</a>
@@ -106,12 +107,30 @@
           <section id="need">
             <h2>Cosa ti serve</h2>
             <ul>
-              <li>Un computer Linux con Docker e un processore Intel, AMD o ARM (64 bit). Funzionano Synology, Unraid, TrueNAS, un Raspberry Pi 4 o 5 e la maggior parte dei mini PC.</li>
-              <li>Cedar su iPhone, iPad o Apple TV, build 80 o successiva. L’app per Mac può ospitare un proprio DVR domestico ma non può ancora usare Cedar Server.</li>
+              <li>Un server o computer Linux a 64 bit (Intel, AMD o ARM) su cui gira Docker — inclusi VPS, Synology, Unraid, TrueNAS, Raspberry Pi 4 o 5 o un mini PC. Su Ubuntu e Debian il programma di installazione può configurare Docker al posto tuo.</li>
+              <li>Cedar su iPhone, iPad, Apple TV o Android TV. L’app per Mac ospita il proprio Home DVR locale.</li>
               <li>Una sorgente M3U, Xtream o Stalker in Cedar che sei autorizzato a usare. La sua guida TV permette alle regole di serie, titoli e canali di registrare in autonomia.</li>
-              <li>Spazio per le registrazioni: un’ora in HD occupa circa 3–6 GB.</li>
+              <li>Spazio per le registrazioni: un’ora di video HD occupa circa 3–6 GB.</li>
             </ul>
-            <p>Un computer in casa funziona meglio. Molti fornitori bloccano gli indirizzi dei data center o limitano da quanti luoghi si può guardare contemporaneamente, quindi un VPS potrebbe non registrare.</p>
+            <p>Su un VPS verifica le condizioni del fornitore, la banda in uscita inclusa e se il tuo fornitore IPTV consente indirizzi IP di data center. Se il tuo fornitore blocca le connessioni dai data center, esegui invece Cedar Server su un computer domestico o un NAS.</p>
+          </section>
+
+          <section id="vps">
+            <h2>Installa su VPS o Linux</h2>
+            <p>Il programma di installazione Linux verifica architettura, spazio su disco, porte e fuso orario, mantiene privata la porta 8984 e prepara cartelle persistenti per configurazione e registrazioni. Scaricalo e scegli la modalità adatta al tuo host:</p>
+            <pre><code>curl -fsSLO https://cedartv.github.io/cedar-tv-updates/server/install.sh</code></pre>
+            <h3>VPS con il tuo dominio (HTTPS automatico)</h3>
+            <p>Punta un record DNS verso il tuo VPS, consenti il traffico TCP in ingresso sulle porte 80 e 443 per Caddy e mantieni chiusa pubblicamente la porta 8984:</p>
+            <pre><code>sudo bash install.sh --mode caddy --domain dvr.example.net --timezone America/New_York</code></pre>
+            <p>Caddy ottiene automaticamente il certificato TLS e inoltra il traffico verso Cedar Server su localhost. Quando è pronto, apri <code>https://dvr.example.net/admin</code> da qualsiasi luogo.</p>
+            <h3>VPS o server domestico con Tailscale (HTTPS privato)</h3>
+            <p>Installa e accedi a Tailscale sul server e sui tuoi dispositivi Cedar, poi esegui:</p>
+            <pre><code>sudo bash install.sh --mode tailscale --timezone America/New_York</code></pre>
+            <p>Non servono porte pubbliche né un nome di dominio. Usa l’indirizzo <code>https://…ts.net</code> mostrato da Tailscale Serve.</p>
+            <h3>Server Linux domestico (LAN) o reverse proxy esistente</h3>
+            <pre><code>sudo bash install.sh --mode lan --lan-ip 192.168.1.20
+sudo bash install.sh --mode private</code></pre>
+            <p>Usa <code>lan</code> per una rete domestica affidabile (registra il rilevamento automatico quando è installato Avahi), oppure <code>private</code> per restare in ascolto solo su <code>127.0.0.1:8984</code> dietro un reverse proxy esistente o un tunnel SSH.</p>
           </section>
 
           <section id="install">
@@ -124,7 +143,7 @@
     container_name: cedar-server
     restart: unless-stopped
     ports:
-      - "8984:8984"
+      - "127.0.0.1:8984:8984"
     environment:
       TZ: America/New_York
       PUID: "1000"
@@ -132,10 +151,10 @@
     volumes:
       - ./config:/config
       - ./recordings:/recordings</code></pre>
-            <p>Imposta <code>TZ</code> sul tuo fuso orario, e <code>PUID</code> e <code>PGID</code> sull’utente e sul gruppo proprietari della cartella delle registrazioni (<code>id</code> mostra i tuoi). Poi avvialo e controlla il log:</p>
+            <p>Per un accesso su rete domestica affidabile senza reverse proxy, sostituisci <code>127.0.0.1</code> con l’IP privato nella LAN del tuo server (ad esempio <code>192.168.1.20:8984:8984</code>). Non inoltrare mai la porta 8984 sul router. Imposta <code>TZ</code>, <code>PUID</code> e <code>PGID</code> (<code>id</code> mostra i tuoi), poi avvia il container e genera un codice di abbinamento:</p>
             <pre><code>docker compose up -d
-docker compose logs -f</code></pre>
-            <p>Poi <a href="/cedar-tv-updates/it/server/#pair">abbina Cedar</a> con il codice che trovi nel log.</p>
+docker exec cedar-server cedar-admin pair</code></pre>
+            <p>Poi <a href="/cedar-tv-updates/it/server/#pair">abbina Cedar</a> usando il codice o la dashboard web.</p>
           </section>
 
           <section id="synology">
@@ -143,9 +162,9 @@ docker compose logs -f</code></pre>
             <ol>
               <li>Installa Container Manager da Centro pacchetti.</li>
               <li>In File Station crea <code>docker/cedar-server</code> con al suo interno le cartelle <code>config</code> e <code>recordings</code>.</li>
-              <li>In Container Manager apri Progetto › Crea, scegli quella cartella, seleziona Crea docker-compose.yml e incolla il file qui sopra.</li>
+              <li>In Container Manager apri Project › Create, scegli quella cartella, seleziona Create docker-compose.yml e incolla il file qui sopra (usando l’IP privato nella LAN del tuo NAS o un reverse proxy Synology).</li>
               <li>Imposta <code>PUID</code> e <code>PGID</code> sugli ID del tuo utente DSM. Di solito il primo utente è 1026 e il gruppo users è 100; <code>id</code> via SSH lo conferma.</li>
-              <li>Completa la procedura guidata, poi apri la scheda Log del container per il codice di abbinamento e <a href="/cedar-tv-updates/it/server/#pair">abbina Cedar</a>.</li>
+              <li>Avvia il progetto, apri il terminale del container per eseguire <code>cedar-admin pair</code> (o recupera il token di amministrazione per <code>/admin</code>) e <a href="/cedar-tv-updates/it/server/#pair">abbina Cedar</a>.</li>
             </ol>
           </section>
 
@@ -155,33 +174,36 @@ docker compose logs -f</code></pre>
               <li>Salva <a href="/cedar-tv-updates/server/cedar-server.xml" download>cedar-server.xml</a> in <code>/boot/config/plugins/dockerMan/templates-user/</code> sull’unità flash.</li>
               <li>Nella scheda Docker scegli Add Container e seleziona cedar-server dall’elenco Template.</li>
               <li>Controlla i percorsi Config e Recordings e scegli Apply. Il template viene eseguito come nobody:users (99:100), come la maggior parte dei container Unraid.</li>
-              <li>Apri il log del container per il codice di abbinamento e <a href="/cedar-tv-updates/it/server/#pair">abbina Cedar</a>.</li>
+              <li>Apri la console del container, esegui <code>cedar-admin pair</code> (o accedi a <code>/admin</code>) e <a href="/cedar-tv-updates/it/server/#pair">abbina Cedar</a>.</li>
             </ol>
           </section>
 
           <section id="pair">
-            <h2>Abbina Cedar</h2>
+            <h2>Abbina Cedar &amp; dashboard web</h2>
+            <p>Cedar Server include una dashboard web autenticata su <code>/admin</code> (via HTTPS o tunnel SSH su localhost) e una pagina pubblica di stato in sola lettura su <code>/setup</code>. Recupera sul server il tuo token privato della dashboard:</p>
+            <pre><code>docker exec cedar-server cat /config/server-admin-token</code></pre>
             <ol>
-              <li>Trova nel log il codice di abbinamento a sei cifre. Ne compare uno nuovo a ogni avvio e ogni 10 minuti finché un dispositivo non si abbina.</li>
-              <li>In Cedar apri Impostazioni › TV in diretta e DVR › DVR domestico.</li>
-              <li>Inserisci l’indirizzo del server (ad esempio <code>192.168.1.20</code>), la porta 8984 e il codice, poi scegli Abbina al DVR domestico.</li>
+              <li>Apri <code>https://your-server/admin</code> e accedi con il token, oppure esegui <code>docker exec cedar-server cedar-admin pair</code> in un terminale. Ogni codice è monouso e vale dieci minuti senza riavviare il server né interrompere le registrazioni.</li>
+              <li>Su iPhone o iPad inquadra il codice QR della dashboard con la fotocamera per aprire Cedar direttamente sulla schermata di conferma — oppure apri Impostazioni › TV in diretta &amp; DVR › Home DVR › Configura Home DVR su iPhone, iPad, Apple TV o Android TV e inserisci l’indirizzo del server e il codice a sei cifre.</li>
+              <li>Se hai aperto <code>/admin</code> su <code>localhost</code> o tramite un tunnel SSH senza <code>CEDAR_REMOTE_URL</code> impostato, inserisci l’indirizzo raggiungibile del server prima di fare clic su Crea invito così che il codice QR lo includa.</li>
+              <li>Controlla le sorgenti registrabili e approva la sincronizzazione. Una volta importati i canali, avvia Registrazione di prova per verificare da inizio a fine un campione di 20 secondi.</li>
             </ol>
             <figure class="server-shot">
-              <img src="/cedar-tv-updates/apple/releases/1.0.0-build-80/media/cedar-server.webp" alt="Le impostazioni del DVR domestico di Cedar su iPhone, con i campi Host, Porta e Codice di abbinamento e un pulsante Abbina al DVR domestico" width="600" height="697" loading="lazy" decoding="async">
+              <img src="/cedar-tv-updates/apple/releases/1.0.0-build-80/media/cedar-server.webp" alt="Impostazioni Home DVR di Cedar su iPhone, con indirizzo e opzioni di abbinamento" width="600" height="697" loading="lazy" decoding="async">
               <figcaption>Impostazioni del DVR domestico in Cedar su iPhone.</figcaption>
             </figure>
-            <p>Cedar invia quindi al server le sorgenti e le guide della TV in diretta del tuo nucleo familiare. Scegli quali registrare da Fonti registrabili. Per abbinare un altro dispositivo in seguito, riavvia il container e usa il nuovo codice.</p>
-            <p>Apri <code>http://&lt;indirizzo&gt;:8984/</code> in un browser per una pagina di stato con versione, spazio, sorgenti e dispositivi abbinati. Non mostra mai il codice di abbinamento.</p>
+            <p>Dalla dashboard <code>/admin</code> puoi anche cercare canali e avviare, programmare o interrompere registrazioni direttamente: ogni registrazione avviata dal web si sincronizza automaticamente con tutti i dispositivi abbinati su iPhone, iPad, Apple TV e Android TV. Per abbinare un’altra TV in seguito, genera un nuovo invito dal primo dispositivo abbinato, dalla dashboard o con <code>cedar-admin pair</code> senza alcun riavvio.</p>
           </section>
 
           <section id="away">
-            <h2>Fuori casa</h2>
-            <p>Cedar usa il server sulla tua rete domestica. Per guardare e pianificare da altrove, dai al server un indirizzo <code>https://</code> e impostalo come <code>CEDAR_REMOTE_URL</code>:</p>
+            <h2>Uso su VPS o fuori casa</h2>
+            <p>Non devi essere su una rete domestica per abbinare o usare Cedar Server. Su un VPS (o su qualsiasi server raggiungibile via HTTPS), inserisci il tuo indirizzo <code>https://</code> durante la configurazione e Cedar userà la stessa connessione cifrata sia a casa sia fuori casa:</p>
             <ul>
-              <li><strong>Tailscale</strong>: esegui <code>tailscale serve --bg 8984</code> sul server e usa il nome <code>https://…ts.net</code> che stampa. Anche i dispositivi con Cedar hanno bisogno di Tailscale.</li>
-              <li><strong>Reverse proxy</strong>: Caddy, Nginx Proxy Manager o il reverse proxy di Synology con un certificato TLS davanti alla porta 8984.</li>
+              <li><strong>VPS con dominio (Caddy)</strong>: il programma di installazione configura HTTPS automatico per <code>https://your-domain</code> e imposta <code>CEDAR_REMOTE_URL</code> al posto tuo. Abbina direttamente da qualsiasi luogo.</li>
+              <li><strong>Tailscale</strong>: installa con <code>--mode tailscale</code> (oppure esegui <code>tailscale serve --bg http://127.0.0.1:8984</code>) e abbina con l’indirizzo <code>https://…ts.net</code> su qualsiasi dispositivo connesso alla tua tailnet.</li>
+              <li><strong>Server domestico o NAS con accesso remoto</strong>: metti Caddy, Nginx Proxy Manager o il reverse proxy di Synology con un certificato TLS attendibile davanti alla porta 8984 e imposta <code>CEDAR_REMOTE_URL</code> sul tuo indirizzo <code>https://</code>.</li>
             </ul>
-            <p>Cedar si connette a un indirizzo remoto solo tramite HTTPS. Non inoltrare la porta 8984 sul router.</p>
+            <p>Cedar richiede HTTPS per qualsiasi indirizzo non locale e verifica il certificato TLS. Non inoltrare mai la porta 8984 direttamente su Internet.</p>
           </section>
 
           <section id="settings">
@@ -194,7 +216,7 @@ docker compose logs -f</code></pre>
                   <tr><td><code>PUID</code>, <code>PGID</code></td><td data-label="Predefinito">1000</td><td data-label="Cosa fa">L’utente e il gruppo con cui viene eseguito il server. Devono poter scrivere nella cartella delle registrazioni.</td></tr>
                   <tr><td><code>CEDAR_SERVER_NAME</code></td><td data-label="Predefinito">Cedar Server</td><td data-label="Cosa fa">Il nome che Cedar mostra.</td></tr>
                   <tr><td><code>CEDAR_MAX_RECORDINGS</code></td><td data-label="Predefinito">2</td><td data-label="Cosa fa">Quante registrazioni contemporanee, da 1 a 8. Resta entro il limite di connessioni del tuo fornitore.</td></tr>
-                  <tr><td><code>CEDAR_REMOTE_URL</code></td><td data-label="Predefinito">Nessuno</td><td data-label="Cosa fa">Un indirizzo <code>https://</code> da usare fuori casa.</td></tr>
+                  <tr><td><code>CEDAR_REMOTE_URL</code></td><td data-label="Predefinito">Nessuno</td><td data-label="Cosa fa">Il tuo indirizzo <code>https://</code> per l’accesso su VPS o da fuori casa.</td></tr>
                   <tr><td><code>CEDAR_PORT</code></td><td data-label="Predefinito">8984</td><td data-label="Cosa fa">La porta all’interno del container.</td></tr>
                 </tbody>
               </table>
@@ -203,22 +225,26 @@ docker compose logs -f</code></pre>
 
           <section id="updates">
             <h2>Aggiornamenti e backup</h2>
-            <p>Aggiorna con <code>docker compose pull</code> e poi <code>docker compose up -d</code>, oppure con Check for Updates su Unraid. Il tag <code>1</code> segue ogni versione 1.x; fissa una versione come <code>1.0.0</code> per aggiornare solo quando decidi tu.</p>
+            <p>Se hai usato il programma di installazione Linux, esegui la manutenzione tra una registrazione e l’altra:</p>
+            <pre><code>sudo /opt/cedar-server/install.sh status
+sudo /opt/cedar-server/install.sh backup
+sudo /opt/cedar-server/install.sh update
+sudo /opt/cedar-server/install.sh restore /path/to/backup.tar.gz</code></pre>
+            <p>Con Docker Compose manuale, aggiorna usando <code>docker compose pull &amp;&amp; docker compose up -d</code> oppure Check for Updates su Unraid. Il tag <code>1</code> segue ogni versione 1.x; fissa una versione come <code>1.0.0</code> per aggiornare solo quando decidi tu.</p>
             <p>Fai il backup della cartella <code>config</code>. Contiene l’identità del server, i dispositivi abbinati, le pianificazioni, le regole e la guida. Le registrazioni sono file video nella cartella delle registrazioni; copiali dove vuoi.</p>
           </section>
 
           <section id="privacy">
             <h2>Privacy</h2>
-            <p>Cedar Server gira sul tuo computer e parla solo con i tuoi dispositivi abbinati e con i tuoi fornitori. Cedar non riceve le tue registrazioni, le tue sorgenti né ciò che guardi.</p>
-            <p>Gli indirizzi dei fornitori e gli accessi che Cedar invia sono conservati nella cartella <code>config</code>, leggibili solo dall’utente del server, e non vengono mai scritti nel log. Chiunque possa leggere quella cartella può leggerli, quindi tienila privata. La pagina di stato mostra solo conteggi, mai nomi di sorgenti, indirizzi o codici.</p>
+            <p>Cedar Server gira sul tuo host e comunica solo con i tuoi dispositivi abbinati e i tuoi fornitori. Cedar non riceve le tue registrazioni, sorgenti o visualizzazioni.</p>
+            <p>Approvi esplicitamente quali sorgenti TV in diretta sincronizzare con il server. Gli indirizzi e le credenziali dei fornitori restano nella cartella privata <code>config</code>, leggibile solo dall’utente del server, e non vengono mai scritti nei log né nei report di supporto esportati. La pagina pubblica di stato <code>/setup</code> mostra soltanto i conteggi, mai nomi di sorgenti, nomi di canali, indirizzi, token o codici di abbinamento.</p>
           </section>
 
           <section id="not-yet">
             <h2>Non ancora disponibile</h2>
             <ul>
               <li>Sorgenti TV in diretta di Jellyfin ed Emby. Registrale con un DVR domestico su un Mac.</li>
-              <li>Trovare il server in automatico e abbinarlo senza codice tramite il tuo Apple Account.</li>
-              <li>Cedar per Mac e Android TV come client di Cedar Server.</li>
+              <li>Cedar per Mac come client remoto di Cedar Server (il Mac ospita il proprio Home DVR locale).</li>
             </ul>
             <p>Domande? Chiedi su <a href="https://discord.gg/FDjx57bjdE">Discord</a> o visita il <a href="/cedar-tv-updates/it/support/">Supporto</a>.</p>
           </section>

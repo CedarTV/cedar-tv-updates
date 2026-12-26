@@ -6,7 +6,7 @@
     <script type="application/json" id="cedar-strings">{"Download for Android TV":"نزّل لـ Android TV","Coming soon":"قريبًا","Public beta":"بيتا عامة","Available now":"متاح الآن","Early beta":"نسخة بيتا مبكرة","Version {version} · Build {build}":"الإصدار {version} · البناء {build}","Updated {date}":"حُدّث في {date}","Join the {device} beta":"انضم إلى بيتا {device}"}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#000000">
-    <meta name="description" content="يسجّل Cedar Server البث التلفزيوني المباشر على NAS أو حاسوب مصغّر أو Raspberry Pi أو VPS، ليتمكن Cedar على iPhone وiPad وApple TV من التسجيل دون Mac.">
+    <meta name="description" content="يسجّل Cedar Server البث التلفزيوني المباشر على VPS أو NAS أو حاسوب مصغّر أو Raspberry Pi، ليتمكن Cedar على iPhone وiPad وApple TV وAndroid TV من التسجيل من المنزل أو خارجه.">
     <meta name="robots" content="index,follow">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self'; style-src 'self'; base-uri 'self'; form-action 'none'">
     <title>سجّل البث التلفزيوني المباشر دون Mac — Cedar Server</title>
@@ -58,16 +58,16 @@
         <header class="document-header">
           <p class="eyebrow">CEDAR SERVER</p>
           <h1>سجّل البث التلفزيوني المباشر دون Mac.</h1>
-          <p class="apple-lede">Cedar Server هو DVR المنزل في Cedar كحاوية Docker مجانية. شغّله على NAS أو حاسوب مصغّر أو Raspberry Pi أو VPS، واقرنه مع Cedar على iPhone أو iPad أو Apple TV، وجدوِل تسجيلات تستمر مع إغلاق كل التطبيقات.</p>
+          <p class="apple-lede">Cedar Server هو Cedar Home DVR في صورة حاوية Docker مجانية. شغّله على VPS أو NAS أو حاسوب مصغّر أو Raspberry Pi، واقرن Cedar على iPhone أو iPad أو Apple TV أو Android TV من المنزل أو خارجه، وسجّل حتى عندما تكون جميع التطبيقات مغلقة.</p>
           <div class="apple-actions">
-            <a class="inline-action" href="/cedar-tv-updates/ar/server/#install">ثبّت Cedar Server</a>
-            <a class="secondary-action" href="/cedar-tv-updates/ar/server/#need">ما تحتاج إليه</a>
+            <a class="inline-action" href="/cedar-tv-updates/ar/server/#vps">التثبيت على VPS أو Linux</a>
+            <a class="secondary-action" href="/cedar-tv-updates/ar/server/#install">Docker Compose</a>
           </div>
           <dl class="server-facts">
             <div><dt>السعر</dt><dd>مجاني</dd></div>
             <div><dt>الصورة</dt><dd><code>ghcr.io/cedartv/cedar-server</code></dd></div>
             <div><dt>يعمل على</dt><dd>معالج 64 بت من Intel أو AMD أو ARM</dd></div>
-            <div><dt>يعمل مع</dt><dd>Cedar على iPhone وiPad وApple TV، البناء 80 أو أحدث</dd></div>
+            <div><dt>يعمل مع</dt><dd>Cedar على iPhone وiPad وApple TV وAndroid TV</dd></div>
           </dl>
         </header>
 
@@ -75,27 +75,28 @@
           <h2 id="how-it-works">كيف يعمل</h2>
           <ol>
             <li>
-              <h3>شغّل الحاوية</h3>
-              <p>شغّل Cedar Server بواسطة Docker على حاسوب يبقى قيد التشغيل، مثل NAS أو حاسوب مصغّر.</p>
+              <h3>ثبّت Cedar Server</h3>
+              <p>شغّل مثبّت Linux على VPS أو حاسوب مصغّر أو Raspberry Pi، أو استورد Docker Compose على جهاز NAS.</p>
             </li>
             <li>
-              <h3>اقرن Cedar</h3>
-              <p>في الإعدادات › البث المباشر وDVR › DVR المنزل، أدخل عنوان الخادم والرمز من سجلّه.</p>
+              <h3>امسح الرمز أو اقرن عبر HTTPS</h3>
+              <p>افتح لوحة تحكم الويب <code>/admin</code>، وامسح رمز QR على iPhone أو iPad، أو أدخل عنوان الخادم والرمز المكوّن من ستة أرقام على Apple TV أو Android TV.</p>
             </li>
             <li>
-              <h3>سجّل</h3>
-              <p>يرسل Cedar مصادر البث التلفزيوني المباشر وأدلتك. تستمر التسجيلات والمسلسلات وقواعد العناوين والقنوات في العمل مع إغلاق كل تطبيقات Cedar.</p>
+              <h3>سجّل من أي مكان</h3>
+              <p>وافق على مصادر البث التلفزيوني المباشر التي تريد مزامنتها، وأجرِ تسجيلًا تجريبيًا سريعًا، وجدوِل التسجيلات أو ابدأها من Cedar أو من لوحة تحكم الويب. يتزامن كل شيء مع جميع الأجهزة المقترنة.</p>
             </li>
           </ol>
         </section>
 
         <nav class="server-toc" aria-label="في هذه الصفحة">
           <a href="/cedar-tv-updates/ar/server/#need">ما تحتاج إليه</a>
+          <a href="/cedar-tv-updates/ar/server/#vps">مثبّت VPS &amp; Linux</a>
           <a href="/cedar-tv-updates/ar/server/#install">Docker Compose</a>
           <a href="/cedar-tv-updates/ar/server/#synology">Synology</a>
           <a href="/cedar-tv-updates/ar/server/#unraid">Unraid</a>
-          <a href="/cedar-tv-updates/ar/server/#pair">اقرن Cedar</a>
-          <a href="/cedar-tv-updates/ar/server/#away">بعيدًا عن المنزل</a>
+          <a href="/cedar-tv-updates/ar/server/#pair">الإقران &amp; لوحة تحكم الويب</a>
+          <a href="/cedar-tv-updates/ar/server/#away">الاستخدام على VPS أو خارج المنزل</a>
           <a href="/cedar-tv-updates/ar/server/#settings">الإعدادات</a>
           <a href="/cedar-tv-updates/ar/server/#updates">التحديثات والنسخ الاحتياطية</a>
           <a href="/cedar-tv-updates/ar/server/#privacy">الخصوصية</a>
@@ -106,12 +107,30 @@
           <section id="need">
             <h2>ما تحتاج إليه</h2>
             <ul>
-              <li>حاسوب Linux يشغّل Docker، بمعالج Intel أو AMD أو ARM (64 بت). تعمل أجهزة Synology وUnraid وTrueNAS وRaspberry Pi 4 أو 5 ومعظم الحواسيب المصغّرة.</li>
-              <li>Cedar على iPhone أو iPad أو Apple TV، البناء 80 أو أحدث. يمكن لتطبيق Mac استضافة DVR المنزل الخاص به لكنه لا يستطيع استخدام Cedar Server بعد.</li>
+              <li>خادم أو حاسوب Linux بمعمارية 64 بت (Intel أو AMD أو ARM) يشغّل Docker — بما في ذلك VPS أو Synology أو Unraid أو TrueNAS أو Raspberry Pi 4 أو 5 أو حاسوب مصغّر. على Ubuntu وDebian، يستطيع المثبّت إعداد Docker نيابةً عنك.</li>
+              <li>Cedar على iPhone أو iPad أو Apple TV أو Android TV. يستضيف تطبيق Mac خدمة Home DVR محلية خاصة به.</li>
               <li>مصدر M3U أو Xtream أو Stalker في Cedar مصرّح لك باستخدامه. يتيح دليله التلفزيوني لقواعد المسلسلات والعناوين والقنوات التسجيل تلقائيًا.</li>
-              <li>مساحة للتسجيلات: ساعة بجودة HD تشغل نحو 3–6 GB.</li>
+              <li>مساحة للتسجيلات: تستغرق ساعة واحدة من فيديو HD نحو 3–6 غيغابايت تقريبًا.</li>
             </ul>
-            <p>الحاسوب المنزلي هو الأفضل. يحظر كثير من المزوّدين عناوين مراكز البيانات أو يحدّون عدد الأماكن التي تبث في آن واحد، لذا قد لا يسجّل VPS.</p>
+            <p>على VPS، تحقّق من شروط مزوّد الخدمة وحدّ النطاق الترددي الصادر وما إذا كان مزوّد IPTV يسمح بعناوين IP الخاصة بمراكز البيانات. إذا كان مزوّدك يحظر الاتصالات من مراكز البيانات، فشغّل Cedar Server على حاسوب منزلي أو NAS بدلًا من ذلك.</p>
+          </section>
+
+          <section id="vps">
+            <h2>التثبيت على VPS أو Linux</h2>
+            <p>يفحص مثبّت Linux المعمارية ومساحة القرص والمنافذ والمنطقة الزمنية، ويبقي المنفذ 8984 خاصًا، ويُعدّ مجلدات دائمة للإعدادات والتسجيلات. نزّله واختر الوضع المناسب لمضيفك:</p>
+            <pre><code>curl -fsSLO https://cedartv.github.io/cedar-tv-updates/server/install.sh</code></pre>
+            <h3>VPS مع نطاقك الخاص (HTTPS تلقائي)</h3>
+            <p>وجّه سجل DNS إلى خادم VPS، واسمح باتصالات TCP الواردة على المنفذين 80 و443 لـ Caddy، وأبقِ المنفذ 8984 مغلقًا أمام الإنترنت العام:</p>
+            <pre><code>sudo bash install.sh --mode caddy --domain dvr.example.net --timezone America/New_York</code></pre>
+            <p>يحصل Caddy على شهادة TLS تلقائيًا ويعمل كوكيل إلى Cedar Server عبر localhost. وعندما يصبح جاهزًا، افتح <code>https://dvr.example.net/admin</code> من أي مكان.</p>
+            <h3>VPS أو خادم منزلي مع Tailscale (HTTPS خاص)</h3>
+            <p>ثبّت Tailscale وسجّل الدخول إليه على الخادم وعلى أجهزتك التي تستخدم Cedar، ثم شغّل:</p>
+            <pre><code>sudo bash install.sh --mode tailscale --timezone America/New_York</code></pre>
+            <p>لا حاجة إلى منافذ عامة أو اسم نطاق. استخدم عنوان <code>https://…ts.net</code> الذي يعرضه Tailscale Serve.</p>
+            <h3>جهاز Linux منزلي (LAN) أو وكيل عكسي قائم</h3>
+            <pre><code>sudo bash install.sh --mode lan --lan-ip 192.168.1.20
+sudo bash install.sh --mode private</code></pre>
+            <p>استخدم <code>lan</code> لشبكة منزلية موثوقة (يسجّل الاكتشاف التلقائي عند تثبيت Avahi)، أو <code>private</code> للربط بعنوان <code>127.0.0.1:8984</code> فقط خلف وكيل عكسي قائم أو نفق SSH.</p>
           </section>
 
           <section id="install">
@@ -124,7 +143,7 @@
     container_name: cedar-server
     restart: unless-stopped
     ports:
-      - "8984:8984"
+      - "127.0.0.1:8984:8984"
     environment:
       TZ: America/New_York
       PUID: "1000"
@@ -132,10 +151,10 @@
     volumes:
       - ./config:/config
       - ./recordings:/recordings</code></pre>
-            <p>اضبط <code>TZ</code> على منطقتك الزمنية، و<code>PUID</code> و<code>PGID</code> على المستخدم والمجموعة اللذين يملكان مجلد التسجيلات (يعرض <code>id</code> قيمهما). ثم شغّله وراقب السجل:</p>
+            <p>للوصول عبر شبكة منزلية موثوقة دون وكيل عكسي، استبدل <code>127.0.0.1</code> بعنوان LAN الخاص بخادمك (مثل <code>192.168.1.20:8984:8984</code>). لا تقم أبدًا بتوجيه المنفذ 8984 على جهاز التوجيه. عيّن <code>TZ</code> و<code>PUID</code> و<code>PGID</code> (يعرض الأمر <code>id</code> القيم الخاصة بك)، ثم شغّله وأنشئ رمز إقران:</p>
             <pre><code>docker compose up -d
-docker compose logs -f</code></pre>
-            <p>بعد ذلك، <a href="/cedar-tv-updates/ar/server/#pair">اقرن Cedar</a> بالرمز من السجل.</p>
+docker exec cedar-server cedar-admin pair</code></pre>
+            <p>بعد ذلك، <a href="/cedar-tv-updates/ar/server/#pair">اقرن Cedar</a> باستخدام الرمز أو لوحة تحكم الويب.</p>
           </section>
 
           <section id="synology">
@@ -143,9 +162,9 @@ docker compose logs -f</code></pre>
             <ol>
               <li>ثبّت Container Manager من Package Center.</li>
               <li>في File Station، أنشئ <code>docker/cedar-server</code> وبداخله مجلدا <code>config</code> و<code>recordings</code>.</li>
-              <li>في Container Manager، افتح Project › Create، واختر ذلك المجلد، وحدّد Create docker-compose.yml والصق الملف أعلاه.</li>
+              <li>في Container Manager، افتح Project › Create، واختر ذلك المجلد، وحدّد Create docker-compose.yml والصق الملف أعلاه (باستخدام عنوان LAN الخاص بجهاز NAS أو وكيل Synology العكسي).</li>
               <li>اضبط <code>PUID</code> و<code>PGID</code> على معرّفات مستخدم DSM لديك. المستخدم الأول عادةً 1026 ومجموعة users هي 100؛ ويؤكد <code>id</code> عبر SSH ذلك.</li>
-              <li>أكمل المعالج، ثم افتح تبويب Log في الحاوية للحصول على رمز الاقتران، ثم <a href="/cedar-tv-updates/ar/server/#pair">اقرن Cedar</a>.</li>
+              <li>ابدأ المشروع، وافتح طرفية الحاوية لتشغيل <code>cedar-admin pair</code> (أو احصل على رمز المدير لـ <code>/admin</code>)، ثم <a href="/cedar-tv-updates/ar/server/#pair">اقرن Cedar</a>.</li>
             </ol>
           </section>
 
@@ -155,33 +174,36 @@ docker compose logs -f</code></pre>
               <li>احفظ <a href="/cedar-tv-updates/server/cedar-server.xml" download>cedar-server.xml</a> في <code>/boot/config/plugins/dockerMan/templates-user/</code> على قرص الفلاش.</li>
               <li>في تبويب Docker، اختر Add Container وحدّد cedar-server من قائمة Template.</li>
               <li>تحقق من مساري Config وRecordings واختر Apply. يعمل القالب بصفة nobody:users (99:100)، مثل معظم حاويات Unraid.</li>
-              <li>افتح سجل الحاوية للحصول على رمز الاقتران، ثم <a href="/cedar-tv-updates/ar/server/#pair">اقرن Cedar</a>.</li>
+              <li>افتح وحدة تحكم الحاوية، وشغّل <code>cedar-admin pair</code> (أو سجّل الدخول إلى <code>/admin</code>)، ثم <a href="/cedar-tv-updates/ar/server/#pair">اقرن Cedar</a>.</li>
             </ol>
           </section>
 
           <section id="pair">
-            <h2>اقرن Cedar</h2>
+            <h2>إقران Cedar &amp; لوحة تحكم الويب</h2>
+            <p>يتضمن Cedar Server لوحة تحكم ويب مصادَقًا عليها على <code>/admin</code> (عبر HTTPS أو نفق SSH عبر localhost) وصفحة حالة عامة للقراءة فقط على <code>/setup</code>. استرجع رمز لوحة التحكم الخاص بك على الخادم:</p>
+            <pre><code>docker exec cedar-server cat /config/server-admin-token</code></pre>
             <ol>
-              <li>ابحث عن رمز الاقتران المكوّن من ستة أرقام في السجل. يظهر رمز جديد عند كل تشغيل، وكل 10 دقائق إلى أن يقترن جهاز.</li>
-              <li>في Cedar، افتح الإعدادات › البث المباشر وDVR › DVR المنزل.</li>
-              <li>أدخل عنوان الخادم (مثل <code>192.168.1.20</code>) والمنفذ 8984 والرمز، ثم اختر اقتران مع DVR المنزل.</li>
+              <li>افتح <code>https://your-server/admin</code> وسجّل الدخول بالرمز، أو شغّل <code>docker exec cedar-server cedar-admin pair</code> في الطرفية. يعمل كل رمز مرة واحدة لمدة عشر دقائق دون إعادة تشغيل الخادم أو مقاطعة التسجيلات.</li>
+              <li>على iPhone أو iPad، امسح رمز QR في لوحة التحكم بالكاميرا لفتح Cedar مباشرةً على شاشة التأكيد — أو افتح Settings › Live TV &amp; DVR › Home DVR › Set Up Home DVR على iPhone أو iPad أو Apple TV أو Android TV وأدخل عنوان الخادم والرمز المكوّن من ستة أرقام.</li>
+              <li>إذا فتحت <code>/admin</code> عبر <code>localhost</code> أو نفق SSH دون تعيين <code>CEDAR_REMOTE_URL</code>، فأدخل عنوان الخادم القابل للوصول قبل النقر على إنشاء دعوة حتى يتضمنه رمز QR.</li>
+              <li>راجع المصادر القابلة للتسجيل ووافق على المزامنة. بعد استيراد القنوات، شغّل التسجيل التجريبي للتحقق من عينة مدتها 20 ثانية من البداية إلى النهاية.</li>
             </ol>
             <figure class="server-shot">
-              <img src="/cedar-tv-updates/apple/releases/1.0.0-build-80/media/cedar-server.webp" alt="إعدادات DVR المنزل في Cedar على iPhone، مع حقول المضيف والمنفذ ورمز الإقران وزر اقتران مع DVR المنزل" width="600" height="697" loading="lazy" decoding="async">
+              <img src="/cedar-tv-updates/apple/releases/1.0.0-build-80/media/cedar-server.webp" alt="إعدادات Home DVR في Cedar على iPhone، مع خيارات العنوان والإقران" width="600" height="697" loading="lazy" decoding="async">
               <figcaption>إعدادات DVR المنزل في Cedar على iPhone.</figcaption>
             </figure>
-            <p>يرسل Cedar بعد ذلك مصادر البث التلفزيوني المباشر وأدلة أسرتك إلى الخادم. اختر ما يسجّله منها من ضمن المصادر القابلة للتسجيل. لإقران جهاز آخر لاحقًا، أعد تشغيل الحاوية واستخدم الرمز الجديد.</p>
-            <p>افتح <code>http://&lt;address&gt;:8984/</code> في متصفح لتظهر صفحة حالة بالإصدار والتخزين والمصادر والأجهزة المقترنة. لا تعرض رمز الاقتران أبدًا.</p>
+            <p>من لوحة تحكم <code>/admin</code> يمكنك أيضًا البحث في القنوات وبدء التسجيلات أو جدولتها أو إيقافها مباشرةً — أي تسجيل يبدأ عبر الويب يتزامن تلقائيًا مع كل جهاز iPhone وiPad وApple TV وAndroid TV مقترن. ولإقران تلفزيون آخر لاحقًا، أنشئ دعوة جديدة من أول جهاز مقترن أو من لوحة التحكم أو عبر <code>cedar-admin pair</code> دون أي إعادة تشغيل.</p>
           </section>
 
           <section id="away">
-            <h2>بعيدًا عن المنزل</h2>
-            <p>يستخدم Cedar الخادم عبر شبكتك المنزلية. للمشاهدة والجدولة من مكان آخر، امنح الخادم عنوان <code>https://</code> واضبطه في <code>CEDAR_REMOTE_URL</code>:</p>
+            <h2>الاستخدام على VPS أو خارج المنزل</h2>
+            <p>لست بحاجة إلى أن تكون على شبكة منزلية لإقران Cedar Server أو استخدامه. على VPS (أو أي خادم يمكن الوصول إليه عبر HTTPS)، أدخل عنوان <code>https://</code> الخاص بك أثناء الإعداد وسيستخدم Cedar الاتصال المشفّر نفسه داخل المنزل وخارجه:</p>
             <ul>
-              <li><strong>Tailscale</strong>: شغّل <code>tailscale serve --bg 8984</code> على الخادم واستخدم الاسم <code>https://…ts.net</code> الذي يطبعه. تحتاج الأجهزة التي تشغّل Cedar إلى Tailscale أيضًا.</li>
-              <li><strong>الوكيل العكسي</strong>: Caddy أو Nginx Proxy Manager أو الوكيل العكسي في Synology مع شهادة TLS أمام المنفذ 8984.</li>
+              <li><strong>VPS مع نطاق (Caddy)</strong>: يهيّئ المثبّت HTTPS تلقائيًا لـ <code>https://your-domain</code> ويضبط <code>CEDAR_REMOTE_URL</code> نيابةً عنك. اقرن مباشرةً من أي مكان.</li>
+              <li><strong>Tailscale</strong>: ثبّت باستخدام <code>--mode tailscale</code> (أو شغّل <code>tailscale serve --bg http://127.0.0.1:8984</code>) واقرن باستخدام عنوان <code>https://…ts.net</code> على أي جهاز مسجّل الدخول في شبكة tailnet الخاصة بك.</li>
+              <li><strong>خادم منزلي أو NAS مع وصول عن بُعد</strong>: ضع Caddy أو Nginx Proxy Manager أو وكيل Synology العكسي مع شهادة TLS موثوقة أمام المنفذ 8984 واضبط <code>CEDAR_REMOTE_URL</code> على عنوان <code>https://</code> الخاص بك.</li>
             </ul>
-            <p>لا يتصل Cedar بعنوان بعيد إلا عبر HTTPS. لا تعيد توجيه المنفذ 8984 على جهاز التوجيه.</p>
+            <p>يتطلب Cedar اتصال HTTPS لأي عنوان غير محلي ويتحقق من شهادة TLS. لا تقم أبدًا بتوجيه المنفذ 8984 مباشرةً إلى الإنترنت.</p>
           </section>
 
           <section id="settings">
@@ -194,7 +216,7 @@ docker compose logs -f</code></pre>
                   <tr><td><code>PUID</code>، <code>PGID</code></td><td data-label="الافتراضي">1000</td><td data-label="ما يفعله">المستخدم والمجموعة اللذان يعمل الخادم بصفتهما. يجب أن يكون بإمكانهما الكتابة في مجلد التسجيلات.</td></tr>
                   <tr><td><code>CEDAR_SERVER_NAME</code></td><td data-label="الافتراضي">Cedar Server</td><td data-label="ما يفعله">الاسم الذي يعرضه Cedar.</td></tr>
                   <tr><td><code>CEDAR_MAX_RECORDINGS</code></td><td data-label="الافتراضي">2</td><td data-label="ما يفعله">عدد التسجيلات في آن واحد، من 1 إلى 8. التزم بحد اتصالات مزوّدك.</td></tr>
-                  <tr><td><code>CEDAR_REMOTE_URL</code></td><td data-label="الافتراضي">لا شيء</td><td data-label="ما يفعله">عنوان <code>https://</code> للاستخدام بعيدًا عن المنزل.</td></tr>
+                  <tr><td><code>CEDAR_REMOTE_URL</code></td><td data-label="الافتراضي">لا شيء</td><td data-label="ما يفعله">عنوان <code>https://</code> الخاص بك للوصول إلى VPS أو من خارج المنزل.</td></tr>
                   <tr><td><code>CEDAR_PORT</code></td><td data-label="الافتراضي">8984</td><td data-label="ما يفعله">المنفذ داخل الحاوية.</td></tr>
                 </tbody>
               </table>
@@ -203,22 +225,26 @@ docker compose logs -f</code></pre>
 
           <section id="updates">
             <h2>التحديثات والنسخ الاحتياطية</h2>
-            <p>حدّث بالأمر <code>docker compose pull</code> ثم <code>docker compose up -d</code>، أو Check for Updates على Unraid. الوسم <code>1</code> يتبع كل إصدار 1.x؛ ثبّت إصدارًا مثل <code>1.0.0</code> لتحدّث فقط عندما تختار.</p>
+            <p>إذا استخدمت مثبّت Linux، فشغّل الصيانة بين التسجيلات:</p>
+            <pre><code>sudo /opt/cedar-server/install.sh status
+sudo /opt/cedar-server/install.sh backup
+sudo /opt/cedar-server/install.sh update
+sudo /opt/cedar-server/install.sh restore /path/to/backup.tar.gz</code></pre>
+            <p>مع Docker Compose اليدوي، حدّث باستخدام <code>docker compose pull &amp;&amp; docker compose up -d</code>، أو عبر Check for Updates في Unraid. يتبع الوسم <code>1</code> كل إصدار 1.x؛ ثبّت إصدارًا محددًا مثل <code>1.0.0</code> للتحديث وقتما تشاء فقط.</p>
             <p>احتفظ بنسخة احتياطية من مجلد <code>config</code>. فهو يحتوي هوية الخادم والأجهزة المقترنة والجداول والقواعد والدليل. التسجيلات ملفات فيديو في مجلد التسجيلات؛ انسخها إلى أي مكان تشاء.</p>
           </section>
 
           <section id="privacy">
             <h2>الخصوصية</h2>
-            <p>يعمل Cedar Server على حاسوبك ولا يتحدث إلا مع أجهزتك المقترنة ومزوّديك الخاصين. لا يتلقى Cedar تسجيلاتك ولا مصادرك ولا مشاهداتك.</p>
-            <p>عناوين المزوّدين وبيانات تسجيل الدخول التي يرسلها Cedar تُحفَظ في مجلد <code>config</code>، ولا يقرؤها إلا مستخدم الخادم، ولا تُكتب أبدًا في السجل. يمكن لأي شخص يستطيع قراءة ذلك المجلد قراءتها، لذا أبقِه خاصًا. تعرض صفحة الحالة الأعداد فقط، ولا تعرض أبدًا أسماء المصادر أو العناوين أو الرموز.</p>
+            <p>يعمل Cedar Server على مضيفك ولا يتواصل إلا مع أجهزتك المقترنة ومزوّديك. لا يتلقى Cedar تسجيلاتك أو مصادرك أو مشاهداتك.</p>
+            <p>توافق صراحةً على مصادر البث التلفزيوني المباشر التي تتزامن مع الخادم. تُحفظ عناوين المزوّدين وبيانات تسجيل الدخول في مجلد <code>config</code> الخاص، ولا يقرأها سوى مستخدم الخادم، ولا تُكتب أبدًا في السجلات أو تقارير الدعم المصدَّرة. تعرض صفحة الحالة العامة <code>/setup</code> الأعداد فقط، ولا تعرض أبدًا أسماء المصادر أو أسماء القنوات أو العناوين أو الرموز المميزة أو رموز الإقران.</p>
           </section>
 
           <section id="not-yet">
             <h2>غير متوفر بعد</h2>
             <ul>
               <li>مصادر البث التلفزيوني المباشر من Jellyfin وEmby. سجّلها بواسطة DVR المنزل على Mac.</li>
-              <li>العثور على الخادم تلقائيًا، والاقتران دون رمز عبر حساب Apple.</li>
-              <li>Cedar لأجهزة Mac وAndroid TV كعملاء لـ Cedar Server.</li>
+              <li>Cedar لنظام Mac كعميل بعيد لـ Cedar Server (يستضيف Mac خدمة Home DVR محلية خاصة به).</li>
             </ul>
             <p>أسئلة؟ اسأل على <a href="https://discord.gg/FDjx57bjdE">Discord</a> أو زر <a href="/cedar-tv-updates/ar/support/">الدعم</a>.</p>
           </section>
