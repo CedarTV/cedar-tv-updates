@@ -58,8 +58,14 @@ const summaryEl = card.querySelector("[data-report-summary]");
 const stepsEl = card.querySelector("[data-report-steps]");
 const metaEl = card.querySelector("[data-report-meta]");
 const linksEl = card.querySelector("[data-report-links]");
+const responsesWrap = card.querySelector("[data-report-responses-wrap]");
+const responsesList = card.querySelector("[data-report-responses]");
+const followupForm = card.querySelector("[data-followup-form]");
+const followupStatus = card.querySelector("[data-followup-status]");
+let activeRef = "";
 
 const renderReport = (report) => {
+  activeRef = report.reference;
   titleEl.textContent = report.title;
   badgeEl.textContent = report.releasedIn && report.status === "released"
     ? `Shipped in ${report.releasedIn}`
@@ -83,6 +89,7 @@ const renderReport = (report) => {
   metaEl.textContent = "";
   const bits = [
     `Ref ${report.reference}`,
+    report.ticketID ? report.ticketID : null,
     report.kind === "feature" ? "Feature request" : "Bug report",
     PLATFORM_LABELS[report.platform] ?? report.platform,
     report.submittedAt ? `Sent ${report.submittedAt.slice(0, 10)}` : null,
@@ -95,9 +102,15 @@ const renderReport = (report) => {
   }
 
   linksEl.textContent = "";
+  const addToCedar = document.createElement("a");
+  addToCedar.className = "inline-action";
+  addToCedar.href = `cedar://feedback/track?ref=${encodeURIComponent(report.reference)}`;
+  addToCedar.textContent = "Add to Cedar";
+  linksEl.append(addToCedar);
+
   if (report.releaseURL && report.releaseURL.startsWith("https://cedartv.github.io/cedar-tv-updates/")) {
     const a = document.createElement("a");
-    a.className = "inline-action";
+    a.className = "secondary-action";
     a.href = report.releaseURL;
     a.textContent = report.releasedIn ? `See ${report.releasedIn} release notes` : "See release notes";
     linksEl.append(a);
@@ -115,6 +128,24 @@ const renderReport = (report) => {
     a.href = report.discordURL;
     a.textContent = "Open Discord thread";
     linksEl.append(a);
+  }
+
+  const responses = Array.isArray(report.responses) ? report.responses : [];
+  if (responsesWrap && responsesList) {
+    responsesList.textContent = "";
+    responsesWrap.hidden = responses.length === 0;
+    for (const item of responses) {
+      const li = document.createElement("li");
+      li.className = `status-response status-response-${item.from}`;
+      const who = document.createElement("span");
+      who.className = "status-response-who";
+      const label = item.from === "staff" ? "Cedar staff" : (item.from === "reporter" ? "Your follow-up" : "Status update");
+      who.textContent = `${label} · ${(item.at ?? "").slice(0, 10)}`;
+      const body = document.createElement("p");
+      body.textContent = item.text;
+      li.append(who, body);
+      responsesList.append(li);
+    }
   }
 
   card.hidden = false;
@@ -163,6 +194,44 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   lookup(input.value, true);
 });
+
+if (followupForm) {
+  followupForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!activeRef) return;
+    const text = followupForm.elements.message.value.trim();
+    if (text.length < 2) {
+      followupStatus.textContent = "Add a short follow-up note first.";
+      return;
+    }
+    const btn = followupForm.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    followupStatus.textContent = "Sending follow-up…";
+    try {
+      const response = await fetch(`${API_BASE}${encodeURIComponent(activeRef)}/followup`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ schemaVersion: 1, message: text }),
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.report) {
+        followupStatus.textContent = response.status === 429
+          ? "Wait a minute before sending another follow-up."
+          : "Couldn’t send that follow-up right now.";
+        return;
+      }
+      followupForm.reset();
+      followupStatus.textContent = "Follow-up added.";
+      renderReport(data.report);
+    } catch {
+      followupStatus.textContent = "Couldn’t reach the feedback service.";
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
 
 const initialRef = new URLSearchParams(location.search).get("ref");
 if (initialRef) {

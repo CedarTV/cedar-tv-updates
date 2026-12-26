@@ -142,9 +142,10 @@
 
         <section class="feedback-done" data-feedback-done hidden tabindex="-1">
           <h2>Спасибо, отправляем.</h2>
-          <p>Номер вашего отчёта: <strong data-feedback-reference></strong>. Сохраните ссылку на статус ниже — Cedar не собирает ваш email, поэтому по этой ссылке вы сможете в любой момент проверить ход работы.</p>
+          <p>Ваш номер обращения — <strong data-feedback-reference></strong><span data-feedback-ticket-wrap hidden> (тикет <strong data-feedback-ticket></strong>)</span>. Сохраните ссылку на статус ниже — Cedar не собирает ваш email, поэтому по этой ссылке можно в любой момент проверить прогресс.</p>
           <div class="feedback-done-actions">
-            <a class="inline-action" data-feedback-status-link href="/cedar-tv-updates/feedback/status/">Проверить статус отчёта</a>
+            <a class="inline-action" data-feedback-app-link href="cedar://feedback/track">Добавить в Cedar</a>
+            <a class="secondary-action" data-feedback-status-link href="/cedar-tv-updates/feedback/status/">Проверить статус отчёта</a>
             <button class="secondary-action" type="button" data-feedback-copy>Скопировать номер</button>
           </div>
           <p data-feedback-post hidden><a class="inline-document-link" data-feedback-post-link href="https://discord.gg/FDjx57bjdE">Посмотреть публикацию в Discord</a></p>

@@ -142,9 +142,10 @@
 
         <section class="feedback-done" data-feedback-done hidden tabindex="-1">
           <h2>Gracias, va de camino.</h2>
-          <p>Tu referencia es <strong data-feedback-reference></strong>. Guarda el enlace de estado de abajo — Cedar no recopila tu correo electrónico, así que con este enlace podrás comprobar el progreso en cualquier momento.</p>
+          <p>Tu referencia es <strong data-feedback-reference></strong><span data-feedback-ticket-wrap hidden> (ticket <strong data-feedback-ticket></strong>)</span>. Guarda el enlace de estado abajo — Cedar no recopila tu correo, así que con este enlace podrás comprobar el progreso en cualquier momento.</p>
           <div class="feedback-done-actions">
-            <a class="inline-action" data-feedback-status-link href="/cedar-tv-updates/feedback/status/">Comprobar estado del informe</a>
+            <a class="inline-action" data-feedback-app-link href="cedar://feedback/track">Añadir a Cedar</a>
+            <a class="secondary-action" data-feedback-status-link href="/cedar-tv-updates/feedback/status/">Comprobar estado del informe</a>
             <button class="secondary-action" type="button" data-feedback-copy>Copiar referencia</button>
           </div>
           <p data-feedback-post hidden><a class="inline-document-link" data-feedback-post-link href="https://discord.gg/FDjx57bjdE">Ver tu publicación en Discord</a></p>

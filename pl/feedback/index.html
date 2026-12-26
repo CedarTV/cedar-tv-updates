@@ -142,9 +142,10 @@
 
         <section class="feedback-done" data-feedback-done hidden tabindex="-1">
           <h2>Dzięki, już w drodze.</h2>
-          <p>Twój numer referencyjny to <strong data-feedback-reference></strong>. Zapisz poniższy link do statusu — Cedar nie zbiera Twojego adresu e-mail, więc dzięki temu linkowi możesz w każdej chwili sprawdzić postępy.</p>
+          <p>Twój numer referencyjny to <strong data-feedback-reference></strong><span data-feedback-ticket-wrap hidden> (zgłoszenie <strong data-feedback-ticket></strong>)</span>. Zapisz poniższy link statusu — Cedar nie zbiera adresów e-mail, więc ten link pozwala sprawdzić postęp w dowolnym momencie.</p>
           <div class="feedback-done-actions">
-            <a class="inline-action" data-feedback-status-link href="/cedar-tv-updates/feedback/status/">Sprawdź status zgłoszenia</a>
+            <a class="inline-action" data-feedback-app-link href="cedar://feedback/track">Dodaj do Cedar</a>
+            <a class="secondary-action" data-feedback-status-link href="/cedar-tv-updates/feedback/status/">Sprawdź status zgłoszenia</a>
             <button class="secondary-action" type="button" data-feedback-copy>Kopiuj numer referencyjny</button>
           </div>
           <p data-feedback-post hidden><a class="inline-document-link" data-feedback-post-link href="https://discord.gg/FDjx57bjdE">Zobacz swój wpis na Discordzie</a></p>

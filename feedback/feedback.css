@@ -212,3 +212,54 @@
   gap: 12px;
   align-items: center;
 }
+
+.status-responses {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.status-responses h3 {
+  margin: 0;
+  font-size: 0.96rem;
+}
+
+.status-response-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.status-response {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-raised);
+}
+
+.status-response-staff {
+  border-color: var(--cta);
+}
+
+.status-response-who {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.status-response p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.status-followup-form {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}

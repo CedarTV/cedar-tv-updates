@@ -70,6 +70,20 @@
           <ol class="status-steps" data-report-steps aria-label="Status progression"></ol>
           <div class="status-meta" data-report-meta></div>
           <div class="status-links" data-report-links></div>
+
+          <div class="status-responses" data-report-responses-wrap hidden>
+            <h3>Updates &amp; responses</h3>
+            <ul class="status-response-list" data-report-responses></ul>
+          </div>
+
+          <form class="status-followup-form" data-followup-form novalidate>
+            <label class="feedback-field">
+              <span>Add follow-up details</span>
+              <textarea name="message" rows="3" maxlength="4000" placeholder="Add steps, device details, or answer a staff question…"></textarea>
+            </label>
+            <p class="feedback-status" role="status" aria-live="polite" data-followup-status></p>
+            <button class="secondary-action" type="submit">Send follow-up</button>
+          </form>
         </section>
 
         <noscript><p>Checking a report requires JavaScript. You can also follow public reports in the <a class="inline-document-link" href="https://discord.gg/FDjx57bjdE">Cedar Discord</a>.</p></noscript>

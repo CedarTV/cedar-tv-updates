@@ -142,9 +142,10 @@
 
         <section class="feedback-done" data-feedback-done hidden tabindex="-1">
           <h2>ありがとうございます。送信中です。</h2>
-          <p>参照番号は <strong data-feedback-reference></strong> です。下のステータスリンクを保存してください — Cedar はメールアドレスを収集しないため、このリンクからいつでも進捗を確認できます。</p>
+          <p>参照番号は <strong data-feedback-reference></strong><span data-feedback-ticket-wrap hidden>（チケット <strong data-feedback-ticket></strong>）</span>です。下のステータスリンクを保存してください — Cedarはメールアドレスを収集しないため、いつでもこのリンクから進捗を確認できます。</p>
           <div class="feedback-done-actions">
-            <a class="inline-action" data-feedback-status-link href="/cedar-tv-updates/feedback/status/">レポートのステータスを確認</a>
+            <a class="inline-action" data-feedback-app-link href="cedar://feedback/track">Cedarに追加</a>
+            <a class="secondary-action" data-feedback-status-link href="/cedar-tv-updates/feedback/status/">レポートのステータスを確認</a>
             <button class="secondary-action" type="button" data-feedback-copy>参照番号をコピー</button>
           </div>
           <p data-feedback-post hidden><a class="inline-document-link" data-feedback-post-link href="https://discord.gg/FDjx57bjdE">Discord で投稿を見る</a></p>

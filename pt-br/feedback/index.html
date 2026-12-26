@@ -142,9 +142,10 @@
 
         <section class="feedback-done" data-feedback-done hidden tabindex="-1">
           <h2>Obrigado, já está a caminho.</h2>
-          <p>Sua referência é <strong data-feedback-reference></strong>. Salve o link de status abaixo — o Cedar não coleta seu e-mail, então é por esse link que você pode acompanhar o progresso a qualquer momento.</p>
+          <p>Sua referência é <strong data-feedback-reference></strong><span data-feedback-ticket-wrap hidden> (ticket <strong data-feedback-ticket></strong>)</span>. Salve o link de status abaixo — o Cedar não coleta seu e-mail, então este link permite acompanhar o progresso a qualquer momento.</p>
           <div class="feedback-done-actions">
-            <a class="inline-action" data-feedback-status-link href="/cedar-tv-updates/feedback/status/">Consultar status do relato</a>
+            <a class="inline-action" data-feedback-app-link href="cedar://feedback/track">Adicionar ao Cedar</a>
+            <a class="secondary-action" data-feedback-status-link href="/cedar-tv-updates/feedback/status/">Consultar status do relato</a>
             <button class="secondary-action" type="button" data-feedback-copy>Copiar referência</button>
           </div>
           <p data-feedback-post hidden><a class="inline-document-link" data-feedback-post-link href="https://discord.gg/FDjx57bjdE">Ver sua publicação no Discord</a></p>

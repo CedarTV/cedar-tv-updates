@@ -15,6 +15,9 @@ const fileInput = form.querySelector("[data-feedback-files]");
 const fileList = form.querySelector("[data-feedback-file-list]");
 const copyButton = done.querySelector("[data-feedback-copy]");
 const statusLink = done.querySelector("[data-feedback-status-link]");
+const appLink = done.querySelector("[data-feedback-app-link]");
+const ticketWrap = done.querySelector("[data-feedback-ticket-wrap]");
+const ticketEl = done.querySelector("[data-feedback-ticket]");
 const openedAt = Date.now();
 let selectedFiles = [];
 let lastReference = "";
@@ -173,8 +176,16 @@ form.addEventListener("submit", async (event) => {
     form.hidden = true;
     lastReference = result.reference ?? "";
     done.querySelector("[data-feedback-reference]").textContent = lastReference;
+    if (ticketWrap && ticketEl) {
+      const ticketID = typeof result.ticketID === "string" ? result.ticketID : "";
+      ticketEl.textContent = ticketID;
+      ticketWrap.hidden = !ticketID;
+    }
     if (statusLink && lastReference) {
       statusLink.href = `/cedar-tv-updates/feedback/status/?ref=${encodeURIComponent(lastReference)}`;
+    }
+    if (appLink && lastReference) {
+      appLink.href = `cedar://feedback/track?ref=${encodeURIComponent(lastReference)}`;
     }
     // Only a Discord link from the service is offered as the post.
     const post = typeof result.postURL === "string" && result.postURL.startsWith("https://discord.com/channels/") ? result.postURL : null;
