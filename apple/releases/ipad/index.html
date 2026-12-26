@@ -47,45 +47,36 @@
         </header>
 
         <div class="release-stack">
-        <article class="release-entry" id="version-1-0-0-build-98">
+        <article class="release-entry" id="version-1-0-0-build-99">
           <header>
             <p class="eyebrow">Latest iPad build</p>
-            <h2>Cedar iPad 1.0.0 · build 98</h2>
-            <p class="release-summary">External TestFlight. Pause screen, Auto Sync subtitles with on-device dialogue listening, built-in WireGuard VPN, Download Locations and keyboard arrow-key skipping.</p>
+            <h2>Cedar iPad 1.0.0 · build 99</h2>
+            <p class="release-summary">External TestFlight. Hardened Cedar Sync with large-profile compression, smart polling, error status and clean group leave, plus safer tracking token handling.</p>
             <div class="release-metadata">
               <span class="release-status release-status-testflight">TestFlight</span>
               <span>Version 1.0.0</span>
-              <span>Build 98</span>
-              <time datetime="2026-12-25">December 25, 2026</time>
+              <span>Build 99</span>
+              <time datetime="2026-12-26">December 26, 2026</time>
             </div>
-            <p class="release-visual-link"><a class="inline-document-link" href="/cedar-tv-updates/apple/releases/1.0.0-build-98/">Visual release notes</a></p>
+            <p class="release-visual-link"><a class="inline-document-link" href="/cedar-tv-updates/apple/releases/1.0.0-build-99/">Visual release notes</a></p>
           </header>
           <div class="release-notes-body">
-            <p>December 25, 2026 · Released to External TestFlight for iPad.</p>
+            <p>December 26, 2026 · Released to External TestFlight for iPad.</p>
             <h3>Highlights</h3>
             <ul>
-            <li>Pause screen — Pause a movie or episode for eight seconds to see its logo, synopsis, time left and finish time over artwork. Press Play to carry on, or anything else to return to the paused frame. After five minutes it dims to protect your screen; turn it off in Playback settings.</li>
-            <li>Auto Sync subtitles — Fix a downloaded subtitle that’s out of time from the subtitle menu. Cedar matches it to a subtitle inside the video, in any language, and you can undo it.</li>
-            <li>On-device dialogue Auto Sync — When a video has no subtitles of its own, keep watching for 5 to 10 minutes and Cedar listens for dialogue on your device to align the downloaded subtitle.</li>
-            <li>Built-in VPN — Cedar’s built-in WireGuard VPN is back under Settings › VPN. Any configuration you set up before is still on your device.</li>
-            <li>Download Locations — Save downloads to a folder or external drive again, organize them for Plex, Jellyfin and Emby, or choose Export a Copy on a finished download. Cedar asks where to save when you download.</li>
+            <li>More reliable Cedar Sync — Cross-device sync now compresses larger profiles automatically, avoids rate-limit interruptions across multi-device households, pulls before pushing so an oversized record never blocks updates, and cleanly leaves a group from Settings.</li>
             </ul>
-            <h3>Playback and Live TV</h3>
+            <h3>Cedar Sync</h3>
             <ul>
-            <li>Skip Intro from chapters — If a file has chapters named Opening, Recap or End Credits, Cedar now uses them for Skip Intro, Skip Recap and Up Next when no other timing is available.</li>
-            <li>Keyboard controls — In a movie or episode, the left and right arrow keys now skip back and forward. On Live TV they still change channels.</li>
+            <li>Smarter polling and backoff — Background sync now polls on a gentler schedule with jitter, coalesces playback progress checkpoints, and honors server cooldowns so households with several devices stay well within limits.</li>
+            <li>Clean Leave Group and clear status — Leaving a sync group removes the device on the relay before clearing local credentials, and sync errors or cooldowns now surface directly in Sync settings.</li>
             </ul>
-            <h3>Listen and Audiobooks</h3>
+            <h3>Fixes</h3>
             <ul>
-            <li>Smart audiobook rewind — Pick up a book after a break and Cedar steps back 10 seconds after a minute, 20 after ten minutes, or 30 after an hour — now working even after Cedar has been closed.</li>
-            <li>CarPlay and Lock Screen Now Playing — Songs in Listen no longer go missing from Now Playing, or show the last thing you played, after switching between Apple Music, your own sources, Radio, audiobooks and video.</li>
+            <li>Tracking account sign-in stability — Excluded personal Trakt, Simkl and MDBList OAuth tokens from profile transfers and sync so refresh-token rotation cannot sign other devices out, while keeping explicit shared tracking intact.</li>
+            <li>Cleaner sync conflict options — Removed the inactive Settings Priority picker from Cedar Sync setup.</li>
             </ul>
-            <h3>Fixes and performance</h3>
-            <ul>
-            <li>Faster Home, Library and Sports — Reduced hot-path work across Continue Watching, watched history sync, source picking, DVR planning, Sports matching, guide search and library loading.</li>
-            <li>Screensaver Reduce Motion — With Reduce Motion turned on, screensaver artwork stays still.</li>
-            </ul>
-            <p><a href="https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-98/">Full release notes</a> · <a href="https://testflight.apple.com/join/4A7sZ4q2">Join TestFlight</a></p>
+            <p><a href="https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-99/">Full release notes</a> · <a href="https://testflight.apple.com/join/4A7sZ4q2">Join TestFlight</a></p>
           </div>
         </article>
         <div class="release-history-heading">
@@ -95,6 +86,48 @@
             <button type="button" data-release-expand="close">Collapse all</button>
           </div>
         </div>
+        <article class="release-entry release-entry-collapsed" id="version-1-0-0-build-98">
+          <details>
+            <summary>
+              <h2>Cedar iPad 1.0.0 · build 98</h2>
+              <p class="release-summary">External TestFlight. Pause screen, Auto Sync subtitles with on-device dialogue listening, built-in WireGuard VPN, Download Locations and keyboard arrow-key skipping.</p>
+              <div class="release-metadata">
+              <span class="release-status release-status-testflight">TestFlight</span>
+              <span>Version 1.0.0</span>
+              <span>Build 98</span>
+              <time datetime="2026-12-25">December 25, 2026</time>
+            </div>
+            </summary>
+            <div class="release-entry-actions"><a class="inline-document-link" href="/cedar-tv-updates/apple/releases/1.0.0-build-98/">Visual release notes</a></div>
+            <div class="release-notes-body">
+              <p>December 25, 2026 · Released to External TestFlight for iPad.</p>
+              <h3>Highlights</h3>
+              <ul>
+              <li>Pause screen — Pause a movie or episode for eight seconds to see its logo, synopsis, time left and finish time over artwork. Press Play to carry on, or anything else to return to the paused frame. After five minutes it dims to protect your screen; turn it off in Playback settings.</li>
+              <li>Auto Sync subtitles — Fix a downloaded subtitle that’s out of time from the subtitle menu. Cedar matches it to a subtitle inside the video, in any language, and you can undo it.</li>
+              <li>On-device dialogue Auto Sync — When a video has no subtitles of its own, keep watching for 5 to 10 minutes and Cedar listens for dialogue on your device to align the downloaded subtitle.</li>
+              <li>Built-in VPN — Cedar’s built-in WireGuard VPN is back under Settings › VPN. Any configuration you set up before is still on your device.</li>
+              <li>Download Locations — Save downloads to a folder or external drive again, organize them for Plex, Jellyfin and Emby, or choose Export a Copy on a finished download. Cedar asks where to save when you download.</li>
+              </ul>
+              <h3>Playback and Live TV</h3>
+              <ul>
+              <li>Skip Intro from chapters — If a file has chapters named Opening, Recap or End Credits, Cedar now uses them for Skip Intro, Skip Recap and Up Next when no other timing is available.</li>
+              <li>Keyboard controls — In a movie or episode, the left and right arrow keys now skip back and forward. On Live TV they still change channels.</li>
+              </ul>
+              <h3>Listen and Audiobooks</h3>
+              <ul>
+              <li>Smart audiobook rewind — Pick up a book after a break and Cedar steps back 10 seconds after a minute, 20 after ten minutes, or 30 after an hour — now working even after Cedar has been closed.</li>
+              <li>CarPlay and Lock Screen Now Playing — Songs in Listen no longer go missing from Now Playing, or show the last thing you played, after switching between Apple Music, your own sources, Radio, audiobooks and video.</li>
+              </ul>
+              <h3>Fixes and performance</h3>
+              <ul>
+              <li>Faster Home, Library and Sports — Reduced hot-path work across Continue Watching, watched history sync, source picking, DVR planning, Sports matching, guide search and library loading.</li>
+              <li>Screensaver Reduce Motion — With Reduce Motion turned on, screensaver artwork stays still.</li>
+              </ul>
+              <p><a href="https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-98/">Full release notes</a> · <a href="https://testflight.apple.com/join/4A7sZ4q2">Join TestFlight</a></p>
+            </div>
+          </details>
+        </article>
         <article class="release-entry release-entry-collapsed" id="version-1-0-0-build-93">
           <details>
             <summary>

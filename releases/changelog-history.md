@@ -6870,6 +6870,33 @@ This is the version 1.0.0 build 1 release candidate. It is not yet an App Store 
 
 ## Android TV, Google TV and Fire TV
 
+### 1.0.0 · build 99 · 2026-12-26
+
+December 26, 2026 · Early beta for Android TV and Google TV.
+
+#### Highlights
+
+- Faster Live TV guide and EPG — Switching Live TV categories reuses cached channel indexes instead of rebuilding them from SQLite, slim grid queries load much faster, and unchanged XMLTV guides skip re-importing completely.
+- More reliable Cedar Sync — Cross-device sync now compresses larger profiles automatically, avoids rate-limit interruptions across multi-device households, pulls before pushing so an oversized record never blocks updates, and cleanly leaves a group from Settings.
+- Set Up with Your Phone — Scan a code to add a Live TV provider, Tobacco Tie, Jellyfin, Emby or WebDAV share by typing on your phone instead of the remote while on the same network.
+- Guide synopsis — The top of the Live TV guide now describes the programme you’re focused on, not just what’s airing now, so you can read about later shows without opening them.
+
+#### Cedar Sync
+
+- Smarter polling and backoff — Background sync now polls on a gentler schedule with jitter, coalesces playback progress checkpoints, and honors server cooldowns so households with several devices stay well within limits.
+- Clean Leave Group and clear status — Leaving a sync group removes the device on the relay before clearing local credentials, and sync errors or cooldowns now surface directly in Sync settings.
+- Pair with a QR link — Opening a Cedar Sync pairing link jumps straight to the Join screen with your 10-character code filled in.
+
+#### Fixes
+
+- Tracking account sign-in stability — Excluded personal Trakt, Simkl and MDBList OAuth tokens from profile transfers and sync so refresh-token rotation cannot sign other devices out, while keeping explicit shared tracking intact.
+- Cleaner sync conflict options — Removed the inactive Settings Priority picker from Cedar Sync setup.
+
+#### Known issues
+
+- Google Drive — Google Drive is not available on Android TV in this build. You can still connect a Dropbox folder.
+- Cedar’s audio decoder doesn’t support DTS:X or DTS Express. Try another audio track if you hear no sound.
+
 ### 1.0.0 · build 98 · 2026-12-25
 
 December 25, 2026 · Early beta for Android TV and Google TV.

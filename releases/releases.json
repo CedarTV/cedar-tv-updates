@@ -6,12 +6,12 @@
       "platform": "android-tv",
       "name": "New Cedar app for Android TV",
       "version": "1.0.0",
-      "build": "98",
-      "date": "2026-12-25",
+      "build": "99",
+      "date": "2026-12-26",
       "status": "preview",
-      "summary": "Early beta. Pause screen over artwork, Auto Sync subtitles, Skip Intro from chapters, automatic background updates and full channel-button navigation.",
-      "notesURL": "https://cedartv.github.io/cedar-tv-updates/releases/android-tv/#version-1-0-0-build-98",
-      "downloadURL": "https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-98/Cedar-TV-1.0.0-build-98.apk"
+      "summary": "Early beta. Much faster Live TV guide and EPG loading, hardened Cedar Sync with QR pairing links and clean group leave, Set Up with Your Phone and focused guide synopses.",
+      "notesURL": "https://cedartv.github.io/cedar-tv-updates/releases/android-tv/#version-1-0-0-build-99",
+      "downloadURL": "https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-99/Cedar-TV-1.0.0-build-99.apk"
     }
   ],
   "platforms": [
@@ -30,40 +30,40 @@
       "id": "iphone",
       "name": "Cedar for iPhone",
       "version": "1.0.0",
-      "build": "98",
-      "date": "2026-12-25",
+      "build": "99",
+      "date": "2026-12-26",
       "status": "testflight",
-      "summary": "External TestFlight. Pause screen, Movie Haptics, Auto Sync subtitles with on-device dialogue listening, built-in WireGuard VPN, Download Locations and CarPlay Now Playing fixes.",
+      "summary": "External TestFlight. Hardened Cedar Sync with large-profile compression, smart polling, error status and clean group leave, plus safer tracking token handling.",
       "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/iphone/"
     },
     {
       "id": "ipad",
       "name": "Cedar for iPad",
       "version": "1.0.0",
-      "build": "98",
-      "date": "2026-12-25",
+      "build": "99",
+      "date": "2026-12-26",
       "status": "testflight",
-      "summary": "External TestFlight. Pause screen, Auto Sync subtitles with on-device dialogue listening, built-in WireGuard VPN, Download Locations and keyboard arrow-key skipping.",
+      "summary": "External TestFlight. Hardened Cedar Sync with large-profile compression, smart polling, error status and clean group leave, plus safer tracking token handling.",
       "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/ipad/"
     },
     {
       "id": "apple-tv",
       "name": "Cedar for Apple TV",
       "version": "1.0.0",
-      "build": "98",
-      "date": "2026-12-25",
+      "build": "99",
+      "date": "2026-12-26",
       "status": "testflight",
-      "summary": "External TestFlight. Pause screen over artwork, Auto Sync subtitles, built-in WireGuard VPN, Skip Intro from chapters, improved Match Frame Rate and smart audiobook rewind.",
+      "summary": "External TestFlight. Hardened Cedar Sync with large-profile compression, smart polling and clean group leave, plus Set Up with Your Phone and focused guide synopses.",
       "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/apple-tv/"
     },
     {
       "id": "mac",
       "name": "Cedar for Mac",
       "version": "1.0.0",
-      "build": "98",
-      "date": "2026-12-25",
+      "build": "99",
+      "date": "2026-12-26",
       "status": "testflight",
-      "summary": "External TestFlight. Auto Sync subtitles with on-device dialogue listening, built-in WireGuard VPN, Download Locations, Skip Intro from chapters and keyboard arrow-key skipping.",
+      "summary": "External TestFlight. Hardened Cedar Sync with large-profile compression, smart polling, error status and clean group leave, plus safer tracking token handling.",
       "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/mac/"
     }
   ]

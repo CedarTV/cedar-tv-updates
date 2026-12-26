@@ -3,6 +3,171 @@
   "entries": [
     {
       "version": "1.0.0",
+      "build": "99",
+      "date": "2026-12-26",
+      "section": "Highlights",
+      "kind": "improved",
+      "name": "More reliable Cedar Sync",
+      "text": "Cross-device sync now compresses larger profiles automatically, avoids rate-limit interruptions across multi-device households, pulls before pushing so an oversized record never blocks updates, and cleanly leaves a group from Settings.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-99/#highlights"
+    },
+    {
+      "version": "1.0.0",
+      "build": "99",
+      "date": "2026-12-26",
+      "section": "Highlights",
+      "kind": "improved",
+      "name": "Faster Live TV guide and EPG",
+      "text": "Switching Live TV categories reuses cached channel indexes instead of rebuilding them from SQLite, slim grid queries load much faster, and unchanged XMLTV guides skip re-importing completely.",
+      "devices": [
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-99/#highlights"
+    },
+    {
+      "version": "1.0.0",
+      "build": "99",
+      "date": "2026-12-26",
+      "section": "Highlights",
+      "kind": "new",
+      "name": "Set Up with Your Phone",
+      "text": "Scan a code to add a Live TV provider, Tobacco Tie, Jellyfin, Emby or WebDAV share by typing on your phone instead of the remote while on the same network.",
+      "devices": [
+        "apple-tv",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-99/#highlights"
+    },
+    {
+      "version": "1.0.0",
+      "build": "99",
+      "date": "2026-12-26",
+      "section": "Highlights",
+      "kind": "improved",
+      "name": "Guide synopsis",
+      "text": "The top of the Live TV guide now describes the programme you’re focused on, not just what’s airing now, so you can read about later shows without opening them.",
+      "devices": [
+        "apple-tv",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-99/#highlights"
+    },
+    {
+      "version": "1.0.0",
+      "build": "99",
+      "date": "2026-12-26",
+      "section": "Cedar Sync",
+      "kind": "improved",
+      "name": "Smarter polling and backoff",
+      "text": "Background sync now polls on a gentler schedule with jitter, coalesces playback progress checkpoints, and honors server cooldowns so households with several devices stay well within limits.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-99/#cedar-sync"
+    },
+    {
+      "version": "1.0.0",
+      "build": "99",
+      "date": "2026-12-26",
+      "section": "Cedar Sync",
+      "kind": "improved",
+      "name": "Clean Leave Group and clear status",
+      "text": "Leaving a sync group removes the device on the relay before clearing local credentials, and sync errors or cooldowns now surface directly in Sync settings.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-99/#cedar-sync"
+    },
+    {
+      "version": "1.0.0",
+      "build": "99",
+      "date": "2026-12-26",
+      "section": "Cedar Sync",
+      "kind": "new",
+      "name": "Pair with a QR link",
+      "text": "Opening a Cedar Sync pairing link jumps straight to the Join screen with your 10-character code filled in.",
+      "devices": [
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-99/#cedar-sync"
+    },
+    {
+      "version": "1.0.0",
+      "build": "99",
+      "date": "2026-12-26",
+      "section": "Fixes",
+      "kind": "fixed",
+      "name": "Tracking account sign-in stability",
+      "text": "Excluded personal Trakt, Simkl and MDBList OAuth tokens from profile transfers and sync so refresh-token rotation cannot sign other devices out, while keeping explicit shared tracking intact.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-99/#fixes"
+    },
+    {
+      "version": "1.0.0",
+      "build": "99",
+      "date": "2026-12-26",
+      "section": "Fixes",
+      "kind": "fixed",
+      "name": "Cleaner sync conflict options",
+      "text": "Removed the inactive Settings Priority picker from Cedar Sync setup.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-99/#fixes"
+    },
+    {
+      "version": "1.0.0",
+      "build": "99",
+      "date": "2026-12-26",
+      "section": "Known issues",
+      "kind": "known",
+      "name": "Google Drive on Android TV",
+      "text": "Google Drive is not available on Android TV in this build. You can still connect a Dropbox folder.",
+      "devices": [
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-99/#known-issues"
+    },
+    {
+      "version": "1.0.0",
+      "build": "99",
+      "date": "2026-12-26",
+      "section": "Known issues",
+      "kind": "known",
+      "name": "DTS:X and DTS Express on Android TV",
+      "text": "Cedar’s audio decoder doesn’t support DTS:X or DTS Express. Try another audio track if you hear no sound.",
+      "devices": [
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-99/#known-issues"
+    },
+    {
+      "version": "1.0.0",
       "build": "98",
       "date": "2026-12-25",
       "section": "Highlights",
