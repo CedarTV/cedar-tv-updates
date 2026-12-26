@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <base href="/cedar-tv-updates/feedback/">
-    <script type="application/json" id="cedar-strings">{"Download for Android TV":"Descargar para Android TV","Coming soon":"Próximamente","Public beta":"Beta pública","Available now":"Disponible ahora","Early beta":"Beta temprana","Version {version} · Build {build}":"Versión {version} · Compilación {build}","Updated {date}":"Actualizado el {date}","Join the {device} beta":"Únete a la beta de {device}","Add a short summary (at least 3 characters).":"Agrega un resumen breve (al menos 3 caracteres).","Add a few more details (at least 10 characters).":"Agrega algunos detalles más (al menos 10 caracteres).","Choose which app this is about.":"Elige de qué app se trata.","The app version should look like 1.0.0 (81).":"La versión de la app debe verse así: 1.0.0 (81).","Shorten the staff-only details to 1,000 characters.":"Acorta los detalles solo para el personal a 1,000 caracteres.","That was quick. Wait a minute, then try again.":"Qué rápido. Espera un minuto y vuelve a intentarlo.","You’ve sent a lot today. Please try again tomorrow.":"Has enviado mucho hoy. Vuelve a intentarlo mañana.","Sending…":"Enviando…","That didn’t send. Please try again, or post it on Discord.":"No se envió. Vuelve a intentarlo o publícalo en Discord.","Couldn’t reach the feedback service. Check your connection and try again.":"No se pudo conectar con el servicio de comentarios. Revisa tu conexión y vuelve a intentarlo."}</script>
+    <script type="application/json" id="cedar-strings">{"Download for Android TV":"Descargar para Android TV","Coming soon":"Próximamente","Public beta":"Beta pública","Available now":"Disponible ahora","Early beta":"Beta temprana","Version {version} · Build {build}":"Versión {version} · Compilación {build}","Updated {date}":"Actualizado el {date}","Join the {device} beta":"Únete a la beta de {device}"}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#000000">
     <meta name="description" content="Reporta un error o solicita una función para Cedar.">
@@ -46,6 +46,7 @@
             <a href="/cedar-tv-updates/es-419/features/">Funciones</a>
             <a href="/cedar-tv-updates/creator/">Creator</a>
             <a href="/cedar-tv-updates/releases/">Novedades</a>
+            <a href="/cedar-tv-updates/es-419/feedback/">Comentarios</a>
             <a href="/cedar-tv-updates/es-419/support/">Soporte</a>
             <a class="cedar-download" href="/cedar-tv-updates/es-419/#download">Obtener Cedar</a>
           </nav>
@@ -57,6 +58,11 @@
           <p class="eyebrow">Enviar comentarios</p>
           <h1>Cuéntanos qué falló o qué te gustaría.</h1>
           <p>Se lee cada reporte y se publica, sin tu nombre, en el foro de errores o de solicitudes de funciones del <a class="inline-document-link" href="https://discord.gg/FDjx57bjdE">Discord de Cedar</a>, para que otros puedan sumarse y tú puedas seguirlo.</p>
+          <nav class="feedback-subnav" aria-label="Páginas de comentarios">
+            <a href="/cedar-tv-updates/es-419/feedback/" aria-current="page">Enviar comentarios</a>
+            <a href="/cedar-tv-updates/feedback/status/">Consultar un reporte</a>
+            <a href="/cedar-tv-updates/roadmap/">Hoja de ruta</a>
+          </nav>
         </header>
 
         <form class="feedback-form" data-feedback-form novalidate hidden>
@@ -75,6 +81,7 @@
               <option value="apple-tv">Apple TV</option>
               <option value="mac">Mac</option>
               <option value="android-tv">Android TV</option>
+              <option value="cedar-server">Cedar Server</option>
               <option value="radio">Cedar Radio</option>
               <option value="website">Este sitio web</option>
               <option value="other">Otra cosa</option>
@@ -93,15 +100,35 @@
           </label>
 
           <label class="feedback-field">
+            <span>Versión de la app <em>(opcional)</em></span>
+            <input name="appVersion" type="text" maxlength="32" autocomplete="off" placeholder="1.0.0 (98)">
+            <small>En Configuración › Acerca de. Puede aparecer en la publicación pública.</small>
+          </label>
+
+          <div class="feedback-private-group" data-bug-only>
+            <p class="feedback-private-title">Privado para el personal de Cedar</p>
+            <div class="feedback-device-grid">
+              <label class="feedback-field">
+                <span>Modelo de dispositivo <em>(opcional)</em></span>
+                <input name="deviceModel" type="text" maxlength="64" autocomplete="off" placeholder="Apple TV 4K (3.ª gen.), TCL Google TV">
+              </label>
+              <label class="feedback-field">
+                <span>Versión del SO <em>(opcional)</em></span>
+                <input name="osVersion" type="text" maxlength="64" autocomplete="off" placeholder="tvOS 26.1, Android TV 14">
+              </label>
+            </div>
+            <label class="feedback-field">
+              <span>Capturas de pantalla o videos cortos <em>(opcional, hasta 3 · 25 MB cada uno)</em></span>
+              <input name="attachments" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm" multiple data-feedback-files>
+              <small>Nunca se publica. Se guarda de forma privada para el personal de Cedar y se elimina automáticamente después de 30 días.</small>
+            </label>
+            <ul class="feedback-file-list" data-feedback-file-list hidden></ul>
+          </div>
+
+          <label class="feedback-field">
             <span>Detalles solo para el personal <em>(opcional)</em></span>
             <textarea name="staffOnly" rows="3" maxlength="1000"></textarea>
             <small>Solo los ve el personal de Cedar, nunca la publicación pública. Sin contraseñas, por favor.</small>
-          </label>
-
-          <label class="feedback-field">
-            <span>Versión de la app <em>(opcional)</em></span>
-            <input name="appVersion" type="text" maxlength="32" autocomplete="off" placeholder="1.0.0 (81)">
-            <small>En Configuración › Acerca de.</small>
           </label>
 
           <label class="feedback-trap" aria-hidden="true">Deja esto vacío <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
@@ -115,8 +142,12 @@
 
         <section class="feedback-done" data-feedback-done hidden tabindex="-1">
           <h2>Gracias, ya va en camino.</h2>
-          <p>Tu referencia es <strong data-feedback-reference></strong>. Menciónala si das seguimiento en Discord.</p>
-          <p data-feedback-post hidden><a class="inline-action" data-feedback-post-link href="https://discord.gg/FDjx57bjdE">Ver tu publicación en Discord</a></p>
+          <p>Tu referencia es <strong data-feedback-reference></strong>. Guarda el enlace de estado de abajo — Cedar no recopila tu correo electrónico, así que con este enlace podrás consultar el progreso en cualquier momento.</p>
+          <div class="feedback-done-actions">
+            <a class="inline-action" data-feedback-status-link href="/cedar-tv-updates/feedback/status/">Consultar estado del reporte</a>
+            <button class="secondary-action" type="button" data-feedback-copy>Copiar referencia</button>
+          </div>
+          <p data-feedback-post hidden><a class="inline-document-link" data-feedback-post-link href="https://discord.gg/FDjx57bjdE">Ver tu publicación en Discord</a></p>
           <p><button class="secondary-action" type="button" data-feedback-again>Enviar otra cosa</button></p>
         </section>
 
@@ -160,6 +191,7 @@
               <li><a href="https://discord.gg/FDjx57bjdE">Discord</a></li>
               <li><a href="https://www.reddit.com/r/CedarApp/">Reddit</a></li>
               <li><a href="/cedar-tv-updates/es-419/feedback/">Enviar comentarios</a></li>
+              <li><a href="/cedar-tv-updates/roadmap/">Hoja de ruta</a></li>
               <li><a href="https://github.com/CedarTV/cedar-tv-updates/releases">GitHub releases</a></li>
             </ul>
           </section>

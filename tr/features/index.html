@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <base href="/cedar-tv-updates/features/">
-    <script type="application/json" id="cedar-strings">{"Download for Android TV":"Android TV için indir","Coming soon":"Yakında","Public beta":"Herkese açık beta","Available now":"Şimdi mevcut","Early beta":"Erken beta","Version {version} · Build {build}":"Sürüm {version} · Derleme {build}","Updated {date}":"Güncellendi: {date}","Join the {device} beta":"{device} betasına katıl","Add a short summary (at least 3 characters).":"Kısa bir özet ekleyin (en az 3 karakter).","Add a few more details (at least 10 characters).":"Biraz daha ayrıntı ekleyin (en az 10 karakter).","Choose which app this is about.":"Bunun hangi uygulamayla ilgili olduğunu seçin.","The app version should look like 1.0.0 (81).":"Uygulama sürümü 1.0.0 (81) gibi görünmelidir.","Shorten the staff-only details to 1,000 characters.":"Yalnızca ekibe özel ayrıntıları 1.000 karaktere kısaltın.","That was quick. Wait a minute, then try again.":"Bu çok hızlıydı. Bir dakika bekleyin, sonra tekrar deneyin.","You’ve sent a lot today. Please try again tomorrow.":"Bugün çok fazla gönderdiniz. Lütfen yarın tekrar deneyin.","Sending…":"Gönderiliyor…","That didn’t send. Please try again, or post it on Discord.":"Gönderilemedi. Lütfen tekrar deneyin veya Discord’da paylaşın.","Couldn’t reach the feedback service. Check your connection and try again.":"Geri bildirim hizmetine ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin."}</script>
+    <script type="application/json" id="cedar-strings">{"Download for Android TV":"Android TV için indir","Coming soon":"Yakında","Public beta":"Herkese açık beta","Available now":"Şimdi mevcut","Early beta":"Erken beta","Version {version} · Build {build}":"Sürüm {version} · Derleme {build}","Updated {date}":"Güncellendi: {date}","Join the {device} beta":"{device} betasına katıl"}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#000000">
     <meta name="description" content="Cedar’ın Android TV, Google TV, Fire TV, iPhone, iPad, Apple TV ve Mac’te yaptıkları: ana ekran, canlı TV, oynatma, keşif, kaynaklar ve gizlilik.">
@@ -33,6 +33,7 @@
     <link rel="icon" type="image/png" href="../assets/cedar-app-icon.png">
     <link rel="apple-touch-icon" href="../assets/cedar-app-icon.png">
     <link rel="stylesheet" href="../home.css">
+    <link rel="stylesheet" href="matrix.css">
     <link rel="stylesheet" href="/cedar-tv-updates/footer.css">
     <script src="/cedar-tv-updates/theme.js"></script>
     <link rel="stylesheet" href="/cedar-tv-updates/site-shell.css">
@@ -51,6 +52,7 @@
             <a href="/cedar-tv-updates/tr/features/">Özellikler</a>
             <a href="/cedar-tv-updates/creator/">Creator</a>
             <a href="/cedar-tv-updates/releases/">Yenilikler</a>
+            <a href="/cedar-tv-updates/tr/feedback/">Geri bildirim</a>
             <a href="/cedar-tv-updates/tr/support/">Destek</a>
             <a class="cedar-download" href="/cedar-tv-updates/tr/#download">Cedar’ı edinin</a>
           </nav>
@@ -180,6 +182,150 @@
         </div>
       </section>
 
+      <section class="band" id="matrix" aria-labelledby="matrix-title">
+        <div class="row-head">
+          <h2 class="row-title" id="matrix-title">Platform karşılaştırması</h2>
+          <p class="row-sub">iPhone &amp; iPad, Apple TV, Mac, Android TV ve Cedar Server’da bugün nelerin mevcut olduğunu görün.</p>
+        </div>
+        <div class="matrix-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th scope="col">Özellik</th>
+                <th scope="col">iPhone &amp; iPad</th>
+                <th scope="col">Apple TV</th>
+                <th scope="col">Mac</th>
+                <th scope="col">Android TV</th>
+                <th scope="col">Cedar Server</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="matrix-group-row"><th scope="colgroup" colspan="6">Ana Sayfa &amp; Kütüphane</th></tr>
+              <tr>
+                <th scope="row">Özelleştirilebilir Ana Sayfa &amp; Cedar Creator</th>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Plex, Emby, Jellyfin &amp; WebDAV</th>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Çevrimdışı indirmeler &amp; İndirme Merkezi</th>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-na">—</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-na">—</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr class="matrix-group-row"><th scope="colgroup" colspan="6">Canlı TV &amp; DVR</th></tr>
+              <tr>
+                <th scope="row">M3U / Xtream / XMLTV rehberi &amp; catch-up</th>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Yardımcı</td>
+              </tr>
+              <tr>
+                <th scope="row">Multiview (çoklu kanal oynatma)</th>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-beta">◐ Erken beta</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Cedar DVR kayıtları</th>
+                <td class="matrix-yes">● Dahil<span class="matrix-note">Cedar Server veya Mac üzerinden</span></td>
+                <td class="matrix-yes">● Dahil<span class="matrix-note">Cedar Server veya Mac üzerinden</span></td>
+                <td class="matrix-yes">● Dahil<span class="matrix-note">Yerel veya Server</span></td>
+                <td class="matrix-na">Planlanan</td>
+                <td class="matrix-yes">● Host</td>
+              </tr>
+              <tr class="matrix-group-row"><th scope="colgroup" colspan="6">Oynatma &amp; Deneyim</th></tr>
+              <tr>
+                <th scope="row">Girişi / Özeti Atla &amp; Sıradaki</th>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Dolby Vision Profil 7 → 8.1 dönüştürme</th>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-beta">◐ Cihaza bağlı</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Resim içinde Resim &amp; AirPlay</th>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● PiP</td>
+                <td class="matrix-yes">● PiP</td>
+                <td class="matrix-na">—</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Cedar Radio &amp; CarPlay</th>
+                <td class="matrix-yes">● Dahil<span class="matrix-note">iPhone’da CarPlay</span></td>
+                <td class="matrix-yes">● Radyo</td>
+                <td class="matrix-yes">● Radyo</td>
+                <td class="matrix-na">—</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr class="matrix-group-row"><th scope="colgroup" colspan="6">Eşzamanlama, Profiller &amp; Gizlilik</th></tr>
+              <tr>
+                <th scope="row">Profiller &amp; Çocuklar içerik derecelendirmeleri</th>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr>
+                <th scope="row">iCloud / Cedar Household eşzamanlaması</th>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-na">—</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Şifreli Çapraz Platform Cedar Sync</th>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Yerleşik WireGuard VPN</th>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-yes">● Dahil</td>
+                <td class="matrix-na">—</td>
+                <td class="matrix-na">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="matrix-legend">
+          <span><strong class="matrix-yes">● Dahil</strong> — mevcut derlemelerde kullanılabilir</span>
+          <span><strong class="matrix-beta">◐ Erken beta / cihaza bağlı</strong> — etkin önizleme veya donanıma bağlı</span>
+          <span><strong class="matrix-na">—</strong> — o platformda geçerli değil</span>
+        </p>
+      </section>
+
       <section class="band" id="more" aria-labelledby="more-title">
         <div class="row-head">
           <h2 class="row-title" id="more-title">Yine Cedar’dan</h2>
@@ -271,6 +417,7 @@
               <li><a href="https://discord.gg/FDjx57bjdE">Discord</a></li>
               <li><a href="https://www.reddit.com/r/CedarApp/">Reddit</a></li>
               <li><a href="/cedar-tv-updates/tr/feedback/">Geri bildirim gönder</a></li>
+              <li><a href="/cedar-tv-updates/roadmap/">Yol haritası</a></li>
               <li><a href="https://github.com/CedarTV/cedar-tv-updates/releases">GitHub releases</a></li>
             </ul>
           </section>

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <base href="/cedar-tv-updates/feedback/">
-    <script type="application/json" id="cedar-strings">{"Download for Android TV":"Android TV 版をダウンロード","Coming soon":"近日公開","Public beta":"公開ベータ","Available now":"公開中","Early beta":"早期ベータ","Version {version} · Build {build}":"バージョン {version} · ビルド {build}","Updated {date}":"{date} 更新","Join the {device} beta":"{device} のベータに参加","Add a short summary (at least 3 characters).":"短い概要を入力してください(3文字以上)。","Add a few more details (at least 10 characters).":"もう少し詳しく入力してください(10文字以上)。","Choose which app this is about.":"どのアプリについてか選択してください。","The app version should look like 1.0.0 (81).":"アプリのバージョンは 1.0.0 (81) の形式で入力してください。","Shorten the staff-only details to 1,000 characters.":"スタッフ専用の詳細は1,000文字以内にしてください。","That was quick. Wait a minute, then try again.":"早すぎます。1分ほど待ってから、もう一度お試しください。","You’ve sent a lot today. Please try again tomorrow.":"本日は多数ご送信いただきました。明日もう一度お試しください。","Sending…":"送信中…","That didn’t send. Please try again, or post it on Discord.":"送信できませんでした。もう一度お試しいただくか、Discord に投稿してください。","Couldn’t reach the feedback service. Check your connection and try again.":"フィードバックサービスに接続できませんでした。接続を確認して、もう一度お試しください。"}</script>
+    <script type="application/json" id="cedar-strings">{"Download for Android TV":"Android TV 版をダウンロード","Coming soon":"近日公開","Public beta":"公開ベータ","Available now":"公開中","Early beta":"早期ベータ","Version {version} · Build {build}":"バージョン {version} · ビルド {build}","Updated {date}":"{date} 更新","Join the {device} beta":"{device} のベータに参加"}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#000000">
     <meta name="description" content="Cedar の不具合の報告や機能のリクエストはこちら。">
@@ -46,6 +46,7 @@
             <a href="/cedar-tv-updates/ja/features/">機能</a>
             <a href="/cedar-tv-updates/creator/">Creator</a>
             <a href="/cedar-tv-updates/releases/">新着情報</a>
+            <a href="/cedar-tv-updates/ja/feedback/">フィードバック</a>
             <a href="/cedar-tv-updates/ja/support/">サポート</a>
             <a class="cedar-download" href="/cedar-tv-updates/ja/#download">Cedar を入手</a>
           </nav>
@@ -57,6 +58,11 @@
           <p class="eyebrow">フィードバックを送信</p>
           <h1>壊れたこと、ほしい機能を教えてください。</h1>
           <p>すべてのレポートに目を通し、お名前なしで <a class="inline-document-link" href="https://discord.gg/FDjx57bjdE">Cedar Discord</a> の不具合フォーラムまたは機能リクエストフォーラムに投稿します。他の方が補足したり、ご自身で経過を追ったりできます。</p>
+          <nav class="feedback-subnav" aria-label="フィードバックページ">
+            <a href="/cedar-tv-updates/ja/feedback/" aria-current="page">フィードバックを送信</a>
+            <a href="/cedar-tv-updates/feedback/status/">レポートを確認</a>
+            <a href="/cedar-tv-updates/roadmap/">ロードマップ</a>
+          </nav>
         </header>
 
         <form class="feedback-form" data-feedback-form novalidate hidden>
@@ -75,6 +81,7 @@
               <option value="apple-tv">Apple TV</option>
               <option value="mac">Mac</option>
               <option value="android-tv">Android TV</option>
+              <option value="cedar-server">Cedar Server</option>
               <option value="radio">Cedar Radio</option>
               <option value="website">このウェブサイト</option>
               <option value="other">その他</option>
@@ -93,15 +100,35 @@
           </label>
 
           <label class="feedback-field">
+            <span>アプリのバージョン <em>（任意）</em></span>
+            <input name="appVersion" type="text" maxlength="32" autocomplete="off" placeholder="1.0.0 (98)">
+            <small>「設定」›「このアプリについて」にあります。公開投稿に表示されることがあります。</small>
+          </label>
+
+          <div class="feedback-private-group" data-bug-only>
+            <p class="feedback-private-title">Cedar スタッフのみ閲覧可能</p>
+            <div class="feedback-device-grid">
+              <label class="feedback-field">
+                <span>デバイスのモデル <em>（任意）</em></span>
+                <input name="deviceModel" type="text" maxlength="64" autocomplete="off" placeholder="Apple TV 4K（第3世代）、TCL Google TV">
+              </label>
+              <label class="feedback-field">
+                <span>OS のバージョン <em>（任意）</em></span>
+                <input name="osVersion" type="text" maxlength="64" autocomplete="off" placeholder="tvOS 26.1, Android TV 14">
+              </label>
+            </div>
+            <label class="feedback-field">
+              <span>スクリーンショットまたは短い動画クリップ <em>（任意、最大3件・各 25 MB まで）</em></span>
+              <input name="attachments" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm" multiple data-feedback-files>
+              <small>公開投稿されることはありません。Cedar スタッフ向けに非公開で保存され、30日後に自動削除されます。</small>
+            </label>
+            <ul class="feedback-file-list" data-feedback-file-list hidden></ul>
+          </div>
+
+          <label class="feedback-field">
             <span>スタッフ専用の詳細 <em>(任意)</em></span>
             <textarea name="staffOnly" rows="3" maxlength="1000"></textarea>
             <small>Cedar のスタッフだけが見られます。公開の投稿には表示されません。パスワードは入力しないでください。</small>
-          </label>
-
-          <label class="feedback-field">
-            <span>アプリのバージョン <em>（任意）</em></span>
-            <input name="appVersion" type="text" maxlength="32" autocomplete="off" placeholder="1.0.0 (81)">
-            <small>「設定」›「情報」で確認できます。</small>
           </label>
 
           <label class="feedback-trap" aria-hidden="true">この欄は空のままにしてください <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
@@ -115,8 +142,12 @@
 
         <section class="feedback-done" data-feedback-done hidden tabindex="-1">
           <h2>ありがとうございます。送信中です。</h2>
-          <p>参照番号は <strong data-feedback-reference></strong> です。Discord で続報をお寄せの際にお伝えください。</p>
-          <p data-feedback-post hidden><a class="inline-action" data-feedback-post-link href="https://discord.gg/FDjx57bjdE">Discord で投稿を見る</a></p>
+          <p>参照番号は <strong data-feedback-reference></strong> です。下のステータスリンクを保存してください — Cedar はメールアドレスを収集しないため、このリンクからいつでも進捗を確認できます。</p>
+          <div class="feedback-done-actions">
+            <a class="inline-action" data-feedback-status-link href="/cedar-tv-updates/feedback/status/">レポートのステータスを確認</a>
+            <button class="secondary-action" type="button" data-feedback-copy>参照番号をコピー</button>
+          </div>
+          <p data-feedback-post hidden><a class="inline-document-link" data-feedback-post-link href="https://discord.gg/FDjx57bjdE">Discord で投稿を見る</a></p>
           <p><button class="secondary-action" type="button" data-feedback-again>別の内容を送信</button></p>
         </section>
 
@@ -160,6 +191,7 @@
               <li><a href="https://discord.gg/FDjx57bjdE">Discord</a></li>
               <li><a href="https://www.reddit.com/r/CedarApp/">Reddit</a></li>
               <li><a href="/cedar-tv-updates/ja/feedback/">フィードバックを送信</a></li>
+              <li><a href="/cedar-tv-updates/roadmap/">ロードマップ</a></li>
               <li><a href="https://github.com/CedarTV/cedar-tv-updates/releases">GitHub releases</a></li>
             </ul>
           </section>

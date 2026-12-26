@@ -1,0 +1,16 @@
+# Cedar
+
+> Cedar is a focused, account-free media player and organizer for iPhone, iPad, Apple TV, Mac, and Android TV / Google TV. Cedar does not provide, host, or sell media content.
+
+## Core Pages
+- [Home](https://cedartv.github.io/cedar-tv-updates/): Overview, platform downloads (Apple TestFlight & Android TV APK), and quick links.
+- [Features](https://cedartv.github.io/cedar-tv-updates/features/): Capabilities and platform comparison matrix across iPhone, iPad, Apple TV, Mac, Android TV, and Cedar Server.
+- [Release Notes](https://cedartv.github.io/cedar-tv-updates/releases/): Latest cross-platform builds, visual release notes with PDFs, and searchable history.
+- [Full Changelog (Markdown)](https://cedartv.github.io/cedar-tv-updates/releases/changelog-history.md): Plain-text release history across builds.
+- [Roadmap & Known Issues](https://cedartv.github.io/cedar-tv-updates/roadmap/): Planned work, in-progress features, known issues, and recently shipped fixes.
+- [Send Feedback](https://cedartv.github.io/cedar-tv-updates/feedback/): Report bugs or request features without an account.
+- [Check Report Status](https://cedartv.github.io/cedar-tv-updates/feedback/status/): Look up any report by its 8-character reference ID.
+- [Support](https://cedartv.github.io/cedar-tv-updates/support/): Troubleshooting, diagnostics export, Cedar Sync, and contact options.
+- [Cedar Server](https://cedartv.github.io/cedar-tv-updates/server/): Docker Compose, Synology, and Unraid self-hosted companion setup.
+- [Cedar Creator](https://cedartv.github.io/cedar-tv-updates/creator/): Browser Home layout builder with `cedar://` deep links.
+- [Privacy Policy](https://cedartv.github.io/cedar-tv-updates/privacy/): Data handling, local storage, optional sync, VPN, and feedback retention.

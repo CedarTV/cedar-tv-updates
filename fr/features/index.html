@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <base href="/cedar-tv-updates/features/">
-    <script type="application/json" id="cedar-strings">{"Download for Android TV":"Télécharger pour Android TV","Coming soon":"Bientôt disponible","Public beta":"Bêta publique","Available now":"Disponible maintenant","Early beta":"Bêta précoce","Updated {date}":"Mis à jour le {date}","Join the {device} beta":"Rejoindre la bêta {device}","Add a short summary (at least 3 characters).":"Ajoutez un bref résumé (au moins 3 caractères).","Add a few more details (at least 10 characters).":"Ajoutez quelques détails de plus (au moins 10 caractères).","Choose which app this is about.":"Choisissez l’app concernée.","The app version should look like 1.0.0 (81).":"La version de l’app doit ressembler à 1.0.0 (81).","Shorten the staff-only details to 1,000 characters.":"Raccourcissez les détails réservés à l’équipe à 1 000 caractères.","That was quick. Wait a minute, then try again.":"C’était rapide. Attendez une minute, puis réessayez.","You’ve sent a lot today. Please try again tomorrow.":"Vous en avez beaucoup envoyé aujourd’hui. Réessayez demain.","Sending…":"Envoi en cours…","That didn’t send. Please try again, or post it on Discord.":"L’envoi a échoué. Réessayez, ou publiez-le sur Discord.","Couldn’t reach the feedback service. Check your connection and try again.":"Impossible de joindre le service de commentaires. Vérifiez votre connexion et réessayez."}</script>
+    <script type="application/json" id="cedar-strings">{"Download for Android TV":"Télécharger pour Android TV","Coming soon":"Bientôt disponible","Public beta":"Bêta publique","Available now":"Disponible maintenant","Early beta":"Bêta précoce","Updated {date}":"Mis à jour le {date}","Join the {device} beta":"Rejoindre la bêta {device}"}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#000000">
     <meta name="description" content="Ce que fait Cedar sur Android TV, Google TV, Fire TV, iPhone, iPad, Apple TV et Mac : accueil, TV en direct, lecture, découverte, sources et confidentialité.">
@@ -33,6 +33,7 @@
     <link rel="icon" type="image/png" href="../assets/cedar-app-icon.png">
     <link rel="apple-touch-icon" href="../assets/cedar-app-icon.png">
     <link rel="stylesheet" href="../home.css">
+    <link rel="stylesheet" href="matrix.css">
     <link rel="stylesheet" href="/cedar-tv-updates/footer.css">
     <script src="/cedar-tv-updates/theme.js"></script>
     <link rel="stylesheet" href="/cedar-tv-updates/site-shell.css">
@@ -51,6 +52,7 @@
             <a href="/cedar-tv-updates/fr/features/">Fonctionnalités</a>
             <a href="/cedar-tv-updates/creator/">Creator</a>
             <a href="/cedar-tv-updates/releases/">Nouveautés</a>
+            <a href="/cedar-tv-updates/fr/feedback/">Commentaires</a>
             <a href="/cedar-tv-updates/fr/support/">Assistance</a>
             <a class="cedar-download" href="/cedar-tv-updates/fr/#download">Obtenir Cedar</a>
           </nav>
@@ -180,6 +182,150 @@
         </div>
       </section>
 
+      <section class="band" id="matrix" aria-labelledby="matrix-title">
+        <div class="row-head">
+          <h2 class="row-title" id="matrix-title">Comparatif des plateformes</h2>
+          <p class="row-sub">Découvrez ce qui est disponible aujourd’hui sur iPhone et iPad, Apple TV, Mac, Android TV et Cedar Server.</p>
+        </div>
+        <div class="matrix-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th scope="col">Fonctionnalité</th>
+                <th scope="col">iPhone &amp; iPad</th>
+                <th scope="col">Apple TV</th>
+                <th scope="col">Mac</th>
+                <th scope="col">Android TV</th>
+                <th scope="col">Cedar Server</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="matrix-group-row"><th scope="colgroup" colspan="6">Accueil et bibliothèque</th></tr>
+              <tr>
+                <th scope="row">Accueil personnalisable et Cedar Creator</th>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Plex, Emby, Jellyfin et WebDAV</th>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Téléchargements hors ligne et Centre de téléchargements</th>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-na">—</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-na">—</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr class="matrix-group-row"><th scope="colgroup" colspan="6">TV en direct et DVR</th></tr>
+              <tr>
+                <th scope="row">Guide M3U / Xtream / XMLTV et rattrapage</th>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Compagnon</td>
+              </tr>
+              <tr>
+                <th scope="row">Multivue (lecture multichaîne)</th>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-beta">◐ Bêta précoce</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Enregistrements Cedar DVR</th>
+                <td class="matrix-yes">● Inclus<span class="matrix-note">Via Cedar Server ou Mac</span></td>
+                <td class="matrix-yes">● Inclus<span class="matrix-note">Via Cedar Server ou Mac</span></td>
+                <td class="matrix-yes">● Inclus<span class="matrix-note">Local ou serveur</span></td>
+                <td class="matrix-na">Prévu</td>
+                <td class="matrix-yes">● Hôte</td>
+              </tr>
+              <tr class="matrix-group-row"><th scope="colgroup" colspan="6">Lecture et expérience</th></tr>
+              <tr>
+                <th scope="row">Passer le générique / résumé et À suivre</th>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Conversion Dolby Vision Profil 7 → 8.1</th>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-beta">◐ Selon l’appareil</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Picture in Picture et AirPlay</th>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● PiP</td>
+                <td class="matrix-yes">● PiP</td>
+                <td class="matrix-na">—</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Cedar Radio et CarPlay</th>
+                <td class="matrix-yes">● Inclus<span class="matrix-note">CarPlay sur iPhone</span></td>
+                <td class="matrix-yes">● Radio</td>
+                <td class="matrix-yes">● Radio</td>
+                <td class="matrix-na">—</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr class="matrix-group-row"><th scope="colgroup" colspan="6">Synchronisation, profils et confidentialité</th></tr>
+              <tr>
+                <th scope="row">Profils et classification des contenus Enfants</th>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Synchronisation iCloud / Foyer Cedar</th>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-na">—</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Cedar Sync multiplateforme chiffré</th>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-na">—</td>
+              </tr>
+              <tr>
+                <th scope="row">VPN WireGuard intégré</th>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-yes">● Inclus</td>
+                <td class="matrix-na">—</td>
+                <td class="matrix-na">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="matrix-legend">
+          <span><strong class="matrix-yes">● Inclus</strong> — disponible dans les builds actuels</span>
+          <span><strong class="matrix-beta">◐ Bêta précoce / selon l’appareil</strong> — aperçu actif ou dépendant du matériel</span>
+          <span><strong class="matrix-na">—</strong> — non applicable sur cette plateforme</span>
+        </p>
+      </section>
+
       <section class="band" id="more" aria-labelledby="more-title">
         <div class="row-head">
           <h2 class="row-title" id="more-title">Aussi par Cedar</h2>
@@ -271,6 +417,7 @@
               <li><a href="https://discord.gg/FDjx57bjdE">Discord</a></li>
               <li><a href="https://www.reddit.com/r/CedarApp/">Reddit</a></li>
               <li><a href="/cedar-tv-updates/fr/feedback/">Envoyer des commentaires</a></li>
+              <li><a href="/cedar-tv-updates/roadmap/">Feuille de route</a></li>
               <li><a href="https://github.com/CedarTV/cedar-tv-updates/releases">GitHub releases</a></li>
             </ul>
           </section>

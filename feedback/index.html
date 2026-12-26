@@ -44,6 +44,7 @@
             <a href="/cedar-tv-updates/features/">Features</a>
             <a href="/cedar-tv-updates/creator/">Creator</a>
             <a href="/cedar-tv-updates/releases/">What’s new</a>
+            <a href="/cedar-tv-updates/feedback/">Feedback</a>
             <a href="/cedar-tv-updates/support/">Support</a>
             <a class="cedar-download" href="/cedar-tv-updates/#download">Get Cedar</a>
           </nav>
@@ -55,6 +56,11 @@
           <p class="eyebrow">Send feedback</p>
           <h1>Tell us what broke, or what you’d like.</h1>
           <p>Every report is read, and posted without your name in the bugs or feature-requests forum of the <a class="inline-document-link" href="https://discord.gg/FDjx57bjdE">Cedar Discord</a>, so others can add to it and you can follow it.</p>
+          <nav class="feedback-subnav" aria-label="Feedback pages">
+            <a href="/cedar-tv-updates/feedback/" aria-current="page">Send feedback</a>
+            <a href="/cedar-tv-updates/feedback/status/">Check a report</a>
+            <a href="/cedar-tv-updates/roadmap/">Roadmap</a>
+          </nav>
         </header>
 
         <form class="feedback-form" data-feedback-form novalidate hidden>
@@ -73,6 +79,7 @@
               <option value="apple-tv">Apple TV</option>
               <option value="mac">Mac</option>
               <option value="android-tv">Android TV</option>
+              <option value="cedar-server">Cedar Server</option>
               <option value="radio">Cedar Radio</option>
               <option value="website">This website</option>
               <option value="other">Something else</option>
@@ -91,15 +98,35 @@
           </label>
 
           <label class="feedback-field">
+            <span>App version <em>(optional)</em></span>
+            <input name="appVersion" type="text" maxlength="32" autocomplete="off" placeholder="1.0.0 (98)">
+            <small>In Settings › About. May appear on the public post.</small>
+          </label>
+
+          <div class="feedback-private-group" data-bug-only>
+            <p class="feedback-private-title">Private to Cedar staff</p>
+            <div class="feedback-device-grid">
+              <label class="feedback-field">
+                <span>Device model <em>(optional)</em></span>
+                <input name="deviceModel" type="text" maxlength="64" autocomplete="off" placeholder="Apple TV 4K (3rd gen), TCL Google TV">
+              </label>
+              <label class="feedback-field">
+                <span>OS version <em>(optional)</em></span>
+                <input name="osVersion" type="text" maxlength="64" autocomplete="off" placeholder="tvOS 26.1, Android TV 14">
+              </label>
+            </div>
+            <label class="feedback-field">
+              <span>Screenshots or short clips <em>(optional, up to 3 · 25 MB each)</em></span>
+              <input name="attachments" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm" multiple data-feedback-files>
+              <small>Never posted publicly. Stored privately for Cedar staff and auto-deleted after 30 days.</small>
+            </label>
+            <ul class="feedback-file-list" data-feedback-file-list hidden></ul>
+          </div>
+
+          <label class="feedback-field">
             <span>Staff-only details <em>(optional)</em></span>
             <textarea name="staffOnly" rows="3" maxlength="1000"></textarea>
             <small>Only Cedar staff see this, never the public post. No passwords, please.</small>
-          </label>
-
-          <label class="feedback-field">
-            <span>App version <em>(optional)</em></span>
-            <input name="appVersion" type="text" maxlength="32" autocomplete="off" placeholder="1.0.0 (81)">
-            <small>In Settings › About.</small>
           </label>
 
           <label class="feedback-trap" aria-hidden="true">Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
@@ -113,8 +140,12 @@
 
         <section class="feedback-done" data-feedback-done hidden tabindex="-1">
           <h2>Thanks, it’s on its way.</h2>
-          <p>Your reference is <strong data-feedback-reference></strong>. Mention it if you follow up on Discord.</p>
-          <p data-feedback-post hidden><a class="inline-action" data-feedback-post-link href="https://discord.gg/FDjx57bjdE">See your post in Discord</a></p>
+          <p>Your reference is <strong data-feedback-reference></strong>. Save the status link below — Cedar doesn’t collect your email, so this link is how you can check progress anytime.</p>
+          <div class="feedback-done-actions">
+            <a class="inline-action" data-feedback-status-link href="/cedar-tv-updates/feedback/status/">Check report status</a>
+            <button class="secondary-action" type="button" data-feedback-copy>Copy reference</button>
+          </div>
+          <p data-feedback-post hidden><a class="inline-document-link" data-feedback-post-link href="https://discord.gg/FDjx57bjdE">See your post in Discord</a></p>
           <p><button class="secondary-action" type="button" data-feedback-again>Send something else</button></p>
         </section>
 
@@ -158,6 +189,7 @@
               <li><a href="https://discord.gg/FDjx57bjdE">Discord</a></li>
               <li><a href="https://www.reddit.com/r/CedarApp/">Reddit</a></li>
               <li><a href="/cedar-tv-updates/feedback/">Send feedback</a></li>
+              <li><a href="/cedar-tv-updates/roadmap/">Roadmap</a></li>
               <li><a href="https://github.com/CedarTV/cedar-tv-updates/releases">GitHub releases</a></li>
             </ul>
           </section>

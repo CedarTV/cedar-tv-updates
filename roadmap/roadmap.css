@@ -1,0 +1,134 @@
+.roadmap-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 24px 0 18px;
+}
+
+.roadmap-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.roadmap-chips button {
+  padding: 8px 14px;
+  border: 1px solid var(--control-border);
+  border-radius: 999px;
+  background: var(--control-bg);
+  color: var(--muted);
+  font: 500 0.88rem/1.2 inherit;
+  cursor: pointer;
+}
+
+.roadmap-chips button[aria-pressed="true"] {
+  border-color: var(--cta);
+  background: var(--cta);
+  color: var(--cta-ink);
+  font-weight: 600;
+}
+
+.roadmap-search input {
+  min-width: 240px;
+  padding: 9px 14px;
+  border: 1px solid var(--control-border);
+  border-radius: 10px;
+  background: var(--control-bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.roadmap-sections {
+  display: grid;
+  gap: 32px;
+  margin-top: 16px;
+}
+
+.roadmap-group h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.roadmap-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.roadmap-row {
+  display: grid;
+  gap: 10px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.roadmap-row:target {
+  padding-inline: 14px;
+  border-radius: 12px;
+  background: var(--surface-raised);
+}
+
+.roadmap-row-main h3 {
+  margin: 4px 0 6px;
+  font-size: 1.02rem;
+}
+
+.roadmap-row-main p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.roadmap-id {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.roadmap-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  font-size: 0.84rem;
+}
+
+.roadmap-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--pill);
+  color: var(--text);
+}
+
+.roadmap-votes {
+  color: var(--muted);
+}
+
+.roadmap-shipped-link {
+  color: var(--cta);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.roadmap-discord-link {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.roadmap-discord-link:hover,
+.roadmap-shipped-link:hover {
+  text-decoration: underline;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <base href="/cedar-tv-updates/feedback/">
-    <script type="application/json" id="cedar-strings">{"Download for Android TV":"Android TV için indir","Coming soon":"Yakında","Public beta":"Herkese açık beta","Available now":"Şimdi mevcut","Early beta":"Erken beta","Version {version} · Build {build}":"Sürüm {version} · Derleme {build}","Updated {date}":"Güncellendi: {date}","Join the {device} beta":"{device} betasına katıl","Add a short summary (at least 3 characters).":"Kısa bir özet ekleyin (en az 3 karakter).","Add a few more details (at least 10 characters).":"Biraz daha ayrıntı ekleyin (en az 10 karakter).","Choose which app this is about.":"Bunun hangi uygulamayla ilgili olduğunu seçin.","The app version should look like 1.0.0 (81).":"Uygulama sürümü 1.0.0 (81) gibi görünmelidir.","Shorten the staff-only details to 1,000 characters.":"Yalnızca ekibe özel ayrıntıları 1.000 karaktere kısaltın.","That was quick. Wait a minute, then try again.":"Bu çok hızlıydı. Bir dakika bekleyin, sonra tekrar deneyin.","You’ve sent a lot today. Please try again tomorrow.":"Bugün çok fazla gönderdiniz. Lütfen yarın tekrar deneyin.","Sending…":"Gönderiliyor…","That didn’t send. Please try again, or post it on Discord.":"Gönderilemedi. Lütfen tekrar deneyin veya Discord’da paylaşın.","Couldn’t reach the feedback service. Check your connection and try again.":"Geri bildirim hizmetine ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin."}</script>
+    <script type="application/json" id="cedar-strings">{"Download for Android TV":"Android TV için indir","Coming soon":"Yakında","Public beta":"Herkese açık beta","Available now":"Şimdi mevcut","Early beta":"Erken beta","Version {version} · Build {build}":"Sürüm {version} · Derleme {build}","Updated {date}":"Güncellendi: {date}","Join the {device} beta":"{device} betasına katıl"}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#000000">
     <meta name="description" content="Cedar için bir hata bildirin veya özellik isteyin.">
@@ -46,6 +46,7 @@
             <a href="/cedar-tv-updates/tr/features/">Özellikler</a>
             <a href="/cedar-tv-updates/creator/">Creator</a>
             <a href="/cedar-tv-updates/releases/">Yenilikler</a>
+            <a href="/cedar-tv-updates/tr/feedback/">Geri bildirim</a>
             <a href="/cedar-tv-updates/tr/support/">Destek</a>
             <a class="cedar-download" href="/cedar-tv-updates/tr/#download">Cedar’ı edinin</a>
           </nav>
@@ -57,6 +58,11 @@
           <p class="eyebrow">Geri bildirim gönder</p>
           <h1>Neyin bozulduğunu ya da ne istediğinizi bize söyleyin.</h1>
           <p>Her rapor okunur ve adınız olmadan <a class="inline-document-link" href="https://discord.gg/FDjx57bjdE">Cedar Discord</a>’unun hata veya özellik istekleri forumunda paylaşılır; böylece başkaları da katkıda bulunabilir ve siz takip edebilirsiniz.</p>
+          <nav class="feedback-subnav" aria-label="Geri bildirim sayfaları">
+            <a href="/cedar-tv-updates/tr/feedback/" aria-current="page">Geri bildirim gönder</a>
+            <a href="/cedar-tv-updates/feedback/status/">Bir raporu kontrol et</a>
+            <a href="/cedar-tv-updates/roadmap/">Yol haritası</a>
+          </nav>
         </header>
 
         <form class="feedback-form" data-feedback-form novalidate hidden>
@@ -75,6 +81,7 @@
               <option value="apple-tv">Apple TV</option>
               <option value="mac">Mac</option>
               <option value="android-tv">Android TV</option>
+              <option value="cedar-server">Cedar Server</option>
               <option value="radio">Cedar Radio</option>
               <option value="website">Bu web sitesi</option>
               <option value="other">Başka bir şey</option>
@@ -93,15 +100,35 @@
           </label>
 
           <label class="feedback-field">
+            <span>Uygulama sürümü <em>(isteğe bağlı)</em></span>
+            <input name="appVersion" type="text" maxlength="32" autocomplete="off" placeholder="1.0.0 (98)">
+            <small>Ayarlar › Hakkında bölümünde. Herkese açık gönderide görünebilir.</small>
+          </label>
+
+          <div class="feedback-private-group" data-bug-only>
+            <p class="feedback-private-title">Cedar ekibine özel</p>
+            <div class="feedback-device-grid">
+              <label class="feedback-field">
+                <span>Cihaz modeli <em>(isteğe bağlı)</em></span>
+                <input name="deviceModel" type="text" maxlength="64" autocomplete="off" placeholder="Apple TV 4K (3rd gen), TCL Google TV">
+              </label>
+              <label class="feedback-field">
+                <span>İşletim sistemi sürümü <em>(isteğe bağlı)</em></span>
+                <input name="osVersion" type="text" maxlength="64" autocomplete="off" placeholder="tvOS 26.1, Android TV 14">
+              </label>
+            </div>
+            <label class="feedback-field">
+              <span>Ekran görüntüleri veya kısa klipler <em>(isteğe bağlı, en fazla 3 · her biri 25 MB)</em></span>
+              <input name="attachments" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm" multiple data-feedback-files>
+              <small>Asla herkese açık paylaşılmaz. Cedar ekibi için gizli olarak saklanır ve 30 gün sonra otomatik olarak silinir.</small>
+            </label>
+            <ul class="feedback-file-list" data-feedback-file-list hidden></ul>
+          </div>
+
+          <label class="feedback-field">
             <span>Yalnızca ekibe özel ayrıntılar <em>(isteğe bağlı)</em></span>
             <textarea name="staffOnly" rows="3" maxlength="1000"></textarea>
             <small>Bunu yalnızca Cedar ekibi görür, herkese açık gönderide yer almaz. Lütfen parola yazmayın.</small>
-          </label>
-
-          <label class="feedback-field">
-            <span>Uygulama sürümü <em>(isteğe bağlı)</em></span>
-            <input name="appVersion" type="text" maxlength="32" autocomplete="off" placeholder="1.0.0 (81)">
-            <small>Ayarlar › Hakkında bölümünde.</small>
           </label>
 
           <label class="feedback-trap" aria-hidden="true">Bunu boş bırakın <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
@@ -115,8 +142,12 @@
 
         <section class="feedback-done" data-feedback-done hidden tabindex="-1">
           <h2>Teşekkürler, yolda.</h2>
-          <p>Referansınız: <strong data-feedback-reference></strong>. Discord’da takip ederseniz bunu belirtin.</p>
-          <p data-feedback-post hidden><a class="inline-action" data-feedback-post-link href="https://discord.gg/FDjx57bjdE">Gönderinizi Discord’da görün</a></p>
+          <p>Referansınız <strong data-feedback-reference></strong>. Aşağıdaki durum bağlantısını kaydedin — Cedar e-postanızı toplamaz, bu nedenle ilerlemeyi istediğiniz zaman bu bağlantıdan kontrol edebilirsiniz.</p>
+          <div class="feedback-done-actions">
+            <a class="inline-action" data-feedback-status-link href="/cedar-tv-updates/feedback/status/">Rapor durumunu kontrol et</a>
+            <button class="secondary-action" type="button" data-feedback-copy>Referansı kopyala</button>
+          </div>
+          <p data-feedback-post hidden><a class="inline-document-link" data-feedback-post-link href="https://discord.gg/FDjx57bjdE">Gönderinizi Discord’da görün</a></p>
           <p><button class="secondary-action" type="button" data-feedback-again>Başka bir şey gönder</button></p>
         </section>
 
@@ -160,6 +191,7 @@
               <li><a href="https://discord.gg/FDjx57bjdE">Discord</a></li>
               <li><a href="https://www.reddit.com/r/CedarApp/">Reddit</a></li>
               <li><a href="/cedar-tv-updates/tr/feedback/">Geri bildirim gönder</a></li>
+              <li><a href="/cedar-tv-updates/roadmap/">Yol haritası</a></li>
               <li><a href="https://github.com/CedarTV/cedar-tv-updates/releases">GitHub releases</a></li>
             </ul>
           </section>

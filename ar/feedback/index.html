@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <base href="/cedar-tv-updates/feedback/">
-    <script type="application/json" id="cedar-strings">{"Download for Android TV":"نزّل لـ Android TV","Coming soon":"قريبًا","Public beta":"بيتا عامة","Available now":"متاح الآن","Early beta":"نسخة بيتا مبكرة","Version {version} · Build {build}":"الإصدار {version} · البناء {build}","Updated {date}":"حُدّث في {date}","Join the {device} beta":"انضم إلى بيتا {device}","Add a short summary (at least 3 characters).":"أضف ملخصًا قصيرًا (3 أحرف على الأقل).","Add a few more details (at least 10 characters).":"أضف بعض التفاصيل (10 أحرف على الأقل).","Choose which app this is about.":"اختر التطبيق الذي يتعلق به هذا.","The app version should look like 1.0.0 (81).":"ينبغي أن يبدو إصدار التطبيق هكذا: 1.0.0 (81).","Shorten the staff-only details to 1,000 characters.":"اختصر تفاصيل الموظفين فقط إلى 1,000 حرف.","That was quick. Wait a minute, then try again.":"كان ذلك سريعًا. انتظر دقيقة ثم أعد المحاولة.","You’ve sent a lot today. Please try again tomorrow.":"أرسلت الكثير اليوم. أعد المحاولة غدًا من فضلك.","Sending…":"جارٍ الإرسال…","That didn’t send. Please try again, or post it on Discord.":"لم يُرسَل ذلك. أعد المحاولة، أو انشره على Discord.","Couldn’t reach the feedback service. Check your connection and try again.":"تعذّر الوصول إلى خدمة الملاحظات. تحقق من اتصالك وأعد المحاولة."}</script>
+    <script type="application/json" id="cedar-strings">{"Download for Android TV":"نزّل لـ Android TV","Coming soon":"قريبًا","Public beta":"بيتا عامة","Available now":"متاح الآن","Early beta":"نسخة بيتا مبكرة","Version {version} · Build {build}":"الإصدار {version} · البناء {build}","Updated {date}":"حُدّث في {date}","Join the {device} beta":"انضم إلى بيتا {device}"}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#000000">
     <meta name="description" content="أبلغ عن خطأ أو اطلب ميزة لـ Cedar.">
@@ -46,6 +46,7 @@
             <a href="/cedar-tv-updates/ar/features/">الميزات</a>
             <a href="/cedar-tv-updates/creator/">Creator</a>
             <a href="/cedar-tv-updates/releases/">الجديد</a>
+            <a href="/cedar-tv-updates/ar/feedback/">الملاحظات</a>
             <a href="/cedar-tv-updates/ar/support/">الدعم</a>
             <a class="cedar-download" href="/cedar-tv-updates/ar/#download">احصل على Cedar</a>
           </nav>
@@ -57,6 +58,11 @@
           <p class="eyebrow">أرسل ملاحظات</p>
           <h1>أخبرنا بما تعطّل، أو بما تتمنى.</h1>
           <p>يُقرأ كل تقرير، ويُنشر دون اسمك في منتدى الأخطاء أو طلبات الميزات في <a class="inline-document-link" href="https://discord.gg/FDjx57bjdE">Discord الخاص بـ Cedar</a>، ليضيف إليه الآخرون وتتمكن من متابعته.</p>
+          <nav class="feedback-subnav" aria-label="صفحات الملاحظات">
+            <a href="/cedar-tv-updates/ar/feedback/" aria-current="page">أرسل ملاحظات</a>
+            <a href="/cedar-tv-updates/feedback/status/">التحقق من تقرير</a>
+            <a href="/cedar-tv-updates/roadmap/">خارطة الطريق</a>
+          </nav>
         </header>
 
         <form class="feedback-form" data-feedback-form novalidate hidden>
@@ -75,6 +81,7 @@
               <option value="apple-tv">Apple TV</option>
               <option value="mac">Mac</option>
               <option value="android-tv">Android TV</option>
+              <option value="cedar-server">Cedar Server</option>
               <option value="radio">Cedar Radio</option>
               <option value="website">هذا الموقع</option>
               <option value="other">شيء آخر</option>
@@ -93,15 +100,35 @@
           </label>
 
           <label class="feedback-field">
+            <span>إصدار التطبيق <em>(اختياري)</em></span>
+            <input name="appVersion" type="text" maxlength="32" autocomplete="off" placeholder="1.0.0 (98)">
+            <small>في الإعدادات › حول. قد يظهر في المنشور العلني.</small>
+          </label>
+
+          <div class="feedback-private-group" data-bug-only>
+            <p class="feedback-private-title">خاص بموظفي Cedar</p>
+            <div class="feedback-device-grid">
+              <label class="feedback-field">
+                <span>طراز الجهاز <em>(اختياري)</em></span>
+                <input name="deviceModel" type="text" maxlength="64" autocomplete="off" placeholder="Apple TV 4K (الجيل الثالث)، TCL Google TV">
+              </label>
+              <label class="feedback-field">
+                <span>إصدار نظام التشغيل <em>(اختياري)</em></span>
+                <input name="osVersion" type="text" maxlength="64" autocomplete="off" placeholder="tvOS 26.1, Android TV 14">
+              </label>
+            </div>
+            <label class="feedback-field">
+              <span>لقطات شاشة أو مقاطع قصيرة <em>(اختياري، حتى 3 · 25 ميغابايت لكل ملف)</em></span>
+              <input name="attachments" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm" multiple data-feedback-files>
+              <small>لا يُنشر علنًا أبدًا. يُحفَظ بشكل خاص لموظفي Cedar ويُحذف تلقائيًا بعد 30 يومًا.</small>
+            </label>
+            <ul class="feedback-file-list" data-feedback-file-list hidden></ul>
+          </div>
+
+          <label class="feedback-field">
             <span>تفاصيل للموظفين فقط <em>(اختياري)</em></span>
             <textarea name="staffOnly" rows="3" maxlength="1000"></textarea>
             <small>لا يراها إلا موظفو Cedar، ولا تظهر أبدًا في المنشور العام. بلا كلمات مرور، من فضلك.</small>
-          </label>
-
-          <label class="feedback-field">
-            <span>إصدار التطبيق <em>(اختياري)</em></span>
-            <input name="appVersion" type="text" maxlength="32" autocomplete="off" placeholder="1.0.0 (81)">
-            <small>في الإعدادات › حول.</small>
           </label>
 
           <label class="feedback-trap" aria-hidden="true">اترك هذا فارغًا <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
@@ -115,8 +142,12 @@
 
         <section class="feedback-done" data-feedback-done hidden tabindex="-1">
           <h2>شكرًا، إنها في الطريق.</h2>
-          <p>مرجعك هو <strong data-feedback-reference></strong>. اذكره إذا تابعت على Discord.</p>
-          <p data-feedback-post hidden><a class="inline-action" data-feedback-post-link href="https://discord.gg/FDjx57bjdE">شاهد منشورك في Discord</a></p>
+          <p>مرجع تقريرك هو <strong data-feedback-reference></strong>. احفظ رابط الحالة أدناه — لا يجمع Cedar بريدك الإلكتروني، لذا يمكنك عبر هذا الرابط متابعة التقدّم في أي وقت.</p>
+          <div class="feedback-done-actions">
+            <a class="inline-action" data-feedback-status-link href="/cedar-tv-updates/feedback/status/">التحقق من حالة التقرير</a>
+            <button class="secondary-action" type="button" data-feedback-copy>نسخ المرجع</button>
+          </div>
+          <p data-feedback-post hidden><a class="inline-document-link" data-feedback-post-link href="https://discord.gg/FDjx57bjdE">شاهد منشورك في Discord</a></p>
           <p><button class="secondary-action" type="button" data-feedback-again>أرسل شيئًا آخر</button></p>
         </section>
 
@@ -160,6 +191,7 @@
               <li><a href="https://discord.gg/FDjx57bjdE">Discord</a></li>
               <li><a href="https://www.reddit.com/r/CedarApp/">Reddit</a></li>
               <li><a href="/cedar-tv-updates/ar/feedback/">أرسل ملاحظات</a></li>
+              <li><a href="/cedar-tv-updates/roadmap/">خارطة الطريق</a></li>
               <li><a href="https://github.com/CedarTV/cedar-tv-updates/releases">GitHub releases</a></li>
             </ul>
           </section>

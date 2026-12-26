@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <base href="/cedar-tv-updates/feedback/">
-    <script type="application/json" id="cedar-strings">{"Download for Android TV":"Скачать для Android TV","Coming soon":"Скоро","Public beta":"Публичная бета","Available now":"Доступно сейчас","Early beta":"Ранняя бета","Version {version} · Build {build}":"Версия {version} · Сборка {build}","Updated {date}":"Обновлено: {date}","Join the {device} beta":"Присоединиться к бете {device}","Add a short summary (at least 3 characters).":"Добавьте краткое описание (не менее 3 символов).","Add a few more details (at least 10 characters).":"Добавьте ещё немного подробностей (не менее 10 символов).","Choose which app this is about.":"Выберите, к какому приложению это относится.","The app version should look like 1.0.0 (81).":"Версия приложения должна выглядеть так: 1.0.0 (81).","Shorten the staff-only details to 1,000 characters.":"Сократите подробности для сотрудников до 1000 символов.","That was quick. Wait a minute, then try again.":"Слишком быстро. Подождите минуту и повторите попытку.","You’ve sent a lot today. Please try again tomorrow.":"Вы сегодня отправили слишком много. Повторите попытку завтра.","Sending…":"Отправка…","That didn’t send. Please try again, or post it on Discord.":"Не удалось отправить. Повторите попытку или опубликуйте это в Discord.","Couldn’t reach the feedback service. Check your connection and try again.":"Не удалось связаться с сервисом обратной связи. Проверьте подключение и повторите попытку."}</script>
+    <script type="application/json" id="cedar-strings">{"Download for Android TV":"Скачать для Android TV","Coming soon":"Скоро","Public beta":"Публичная бета","Available now":"Доступно сейчас","Early beta":"Ранняя бета","Version {version} · Build {build}":"Версия {version} · Сборка {build}","Updated {date}":"Обновлено: {date}","Join the {device} beta":"Присоединиться к бете {device}"}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#000000">
     <meta name="description" content="Сообщите об ошибке или запросите функцию для Cedar.">
@@ -46,6 +46,7 @@
             <a href="/cedar-tv-updates/ru/features/">Возможности</a>
             <a href="/cedar-tv-updates/creator/">Creator</a>
             <a href="/cedar-tv-updates/releases/">Что нового</a>
+            <a href="/cedar-tv-updates/ru/feedback/">Обратная связь</a>
             <a href="/cedar-tv-updates/ru/support/">Поддержка</a>
             <a class="cedar-download" href="/cedar-tv-updates/ru/#download">Получить Cedar</a>
           </nav>
@@ -57,6 +58,11 @@
           <p class="eyebrow">Отправить отзыв</p>
           <h1>Расскажите, что сломалось или чего вам не хватает.</h1>
           <p>Каждый отчёт читают и публикуют без вашего имени на форуме ошибок или запросов функций <a class="inline-document-link" href="https://discord.gg/FDjx57bjdE">Discord Cedar</a>, чтобы другие могли дополнить его, а вы — следить за ним.</p>
+          <nav class="feedback-subnav" aria-label="Страницы обратной связи">
+            <a href="/cedar-tv-updates/ru/feedback/" aria-current="page">Отправить отзыв</a>
+            <a href="/cedar-tv-updates/feedback/status/">Проверить отчёт</a>
+            <a href="/cedar-tv-updates/roadmap/">Дорожная карта</a>
+          </nav>
         </header>
 
         <form class="feedback-form" data-feedback-form novalidate hidden>
@@ -75,6 +81,7 @@
               <option value="apple-tv">Apple TV</option>
               <option value="mac">Mac</option>
               <option value="android-tv">Android TV</option>
+              <option value="cedar-server">Cedar Server</option>
               <option value="radio">Cedar Radio</option>
               <option value="website">Этот сайт</option>
               <option value="other">Другое</option>
@@ -93,15 +100,35 @@
           </label>
 
           <label class="feedback-field">
+            <span>Версия приложения <em>(необязательно)</em></span>
+            <input name="appVersion" type="text" maxlength="32" autocomplete="off" placeholder="1.0.0 (98)">
+            <small>В разделе «Настройки» › «О приложении». Может появиться в публичной публикации.</small>
+          </label>
+
+          <div class="feedback-private-group" data-bug-only>
+            <p class="feedback-private-title">Видно только сотрудникам Cedar</p>
+            <div class="feedback-device-grid">
+              <label class="feedback-field">
+                <span>Модель устройства <em>(необязательно)</em></span>
+                <input name="deviceModel" type="text" maxlength="64" autocomplete="off" placeholder="Apple TV 4K (3-го поколения), TCL Google TV">
+              </label>
+              <label class="feedback-field">
+                <span>Версия ОС <em>(необязательно)</em></span>
+                <input name="osVersion" type="text" maxlength="64" autocomplete="off" placeholder="tvOS 26.1, Android TV 14">
+              </label>
+            </div>
+            <label class="feedback-field">
+              <span>Скриншоты или короткие клипы <em>(необязательно, до 3 · по 25 МБ)</em></span>
+              <input name="attachments" type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm" multiple data-feedback-files>
+              <small>Никогда не публикуется открыто. Хранится приватно для сотрудников Cedar и автоматически удаляется через 30 дней.</small>
+            </label>
+            <ul class="feedback-file-list" data-feedback-file-list hidden></ul>
+          </div>
+
+          <label class="feedback-field">
             <span>Подробности только для сотрудников <em>(необязательно)</em></span>
             <textarea name="staffOnly" rows="3" maxlength="1000"></textarea>
             <small>Это видят только сотрудники Cedar, а в публичной публикации — никогда. Без паролей, пожалуйста.</small>
-          </label>
-
-          <label class="feedback-field">
-            <span>Версия приложения <em>(необязательно)</em></span>
-            <input name="appVersion" type="text" maxlength="32" autocomplete="off" placeholder="1.0.0 (81)">
-            <small>В «Настройках» › «О программе».</small>
           </label>
 
           <label class="feedback-trap" aria-hidden="true">Оставьте это поле пустым <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
@@ -115,8 +142,12 @@
 
         <section class="feedback-done" data-feedback-done hidden tabindex="-1">
           <h2>Спасибо, отправляем.</h2>
-          <p>Ваш номер обращения — <strong data-feedback-reference></strong>. Укажите его, если будете писать в Discord.</p>
-          <p data-feedback-post hidden><a class="inline-action" data-feedback-post-link href="https://discord.gg/FDjx57bjdE">Посмотреть публикацию в Discord</a></p>
+          <p>Номер вашего отчёта: <strong data-feedback-reference></strong>. Сохраните ссылку на статус ниже — Cedar не собирает ваш email, поэтому по этой ссылке вы сможете в любой момент проверить ход работы.</p>
+          <div class="feedback-done-actions">
+            <a class="inline-action" data-feedback-status-link href="/cedar-tv-updates/feedback/status/">Проверить статус отчёта</a>
+            <button class="secondary-action" type="button" data-feedback-copy>Скопировать номер</button>
+          </div>
+          <p data-feedback-post hidden><a class="inline-document-link" data-feedback-post-link href="https://discord.gg/FDjx57bjdE">Посмотреть публикацию в Discord</a></p>
           <p><button class="secondary-action" type="button" data-feedback-again>Отправить что-то ещё</button></p>
         </section>
 
@@ -160,6 +191,7 @@
               <li><a href="https://discord.gg/FDjx57bjdE">Discord</a></li>
               <li><a href="https://www.reddit.com/r/CedarApp/">Reddit</a></li>
               <li><a href="/cedar-tv-updates/ru/feedback/">Отправить отзыв</a></li>
+              <li><a href="/cedar-tv-updates/roadmap/">Дорожная карта</a></li>
               <li><a href="https://github.com/CedarTV/cedar-tv-updates/releases">GitHub releases</a></li>
             </ul>
           </section>
