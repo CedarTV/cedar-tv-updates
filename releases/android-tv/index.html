@@ -53,49 +53,45 @@
             <p>Cedar for Android TV is an early beta. Some features from the Apple apps are still missing, and you may run into bugs. Please <a href="/cedar-tv-updates/feedback/?kind=bug">report them</a> so they can be fixed.</p>
           </aside>
           <p>The new Cedar app installs alongside the original Cedar app. Existing users of the new app, including Cedar Preview installs, can update from Settings → Software Update. The original Cedar stable release remains available below.</p>
-          <article class="release-entry" id="version-1-0-0-build-99">
+          <article class="release-entry" id="version-1-0-0-build-100">
     <header>
       <p class="eyebrow">Current build</p>
-      <h2>Cedar Android TV 1.0.0 · build 99</h2>
-      <p class="release-summary">Early beta. Much faster Live TV guide and EPG loading, hardened Cedar Sync with QR pairing links and clean group leave, Set Up with Your Phone and focused guide synopses.</p>
+      <h2>Cedar Android TV 1.0.0 · build 100</h2>
+      <p class="release-summary">Early beta. Night Mode and per-output audio delay, automatic outro and credit skipping, advanced source filtering and regex rules, SDH subtitle stripping, custom subtitle fonts, debanding, and MDBList list management.</p>
       <div class="release-metadata">
               <span class="release-status release-status-preview">Early beta</span>
               <span>Version 1.0.0</span>
-              <span>Build 99</span>
-              <time datetime="2026-12-26">December 26, 2026</time>
+              <span>Build 100</span>
+              <time datetime="2026-12-27">December 27, 2026</time>
             </div>
       <div class="apple-actions">
-        <a class="inline-action" href="https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-99/Cedar-TV-1.0.0-build-99.apk">Download Cedar 1.0.0 (build 99)</a>
-        <a class="secondary-action" href="https://github.com/CedarTV/cedar-tv-updates/releases/tag/android-tv-1.0.0-build-99">GitHub release notes</a>
-        <a class="secondary-action" href="/cedar-tv-updates/apple/releases/1.0.0-build-99/">Visual release notes</a>
+        <a class="inline-action" href="https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-100/Cedar-TV-1.0.0-build-100.apk">Download Cedar 1.0.0 (build 100)</a>
+        <a class="secondary-action" href="https://github.com/CedarTV/cedar-tv-updates/releases/tag/android-tv-1.0.0-build-100">GitHub release notes</a>
         <a class="secondary-action" href="/cedar-tv-updates/setup/">Browser setup</a>
       </div>
     </header>
-    <div class="release-notes-body"><p>December 26, 2026 · Early beta for Android TV and Google TV.</p>
+    <div class="release-notes-body"><p>December 27, 2026 · Early beta for Android TV and Google TV.</p>
 <h3>Highlights</h3>
 <ul>
-<li>More reliable Cedar Sync — Cross-device sync now compresses larger profiles automatically, avoids rate-limit interruptions across multi-device households, pulls before pushing so an oversized record never blocks updates, and cleanly leaves a group from Settings.</li>
-<li>Faster Live TV guide and EPG — Switching Live TV categories reuses cached channel indexes instead of rebuilding them from SQLite, slim grid queries load much faster, and unchanged XMLTV guides skip re-importing completely.</li>
-<li>Set Up with Your Phone — Scan a code to add a Live TV provider, Tobacco Tie, Jellyfin, Emby or WebDAV share by typing on your phone instead of the remote while on the same network.</li>
-<li>Guide synopsis — The top of the Live TV guide now describes the programme you’re focused on, not just what’s airing now, so you can read about later shows without opening them.</li>
+<li>Night Mode &amp; audio delay — Soften loud scenes with Light, Medium or Strong Night Mode, and keep per-output audio sync adjustments.</li>
+<li>Auto-skip outros &amp; credits — Automatically skip episode outros and movie end credits while keeping post-credits scenes intact.</li>
+<li>Advanced source filtering — Exclude CAM and telesync releases, restrict allowed video codecs, and configure preferred or blocked release groups and regex rules.</li>
+<li>Subtitle &amp; picture tuning — Hide hearing-impaired (SDH) sound descriptions, use custom subtitle fonts, and enable video debanding.</li>
+<li>MDBList management &amp; release alerts — Create and manage MDBList lists directly in Cedar, and get notified when followed episodes air.</li>
 </ul>
-<h3>Cedar Sync</h3>
+<h3>Playback &amp; Audio</h3>
 <ul>
-<li>Smarter polling and backoff — Background sync now polls on a gentler schedule with jitter, coalesces playback progress checkpoints, and honors server cooldowns so households with several devices stay well within limits.</li>
-<li>Clean Leave Group and clear status — Leaving a sync group removes the device on the relay before clearing local credentials, and sync errors or cooldowns now surface directly in Sync settings.</li>
-<li>Pair with a QR link — Opening a Cedar Sync pairing link jumps straight to the Join screen with your 10-character code filled in.</li>
-</ul>
-<h3>Fixes</h3>
-<ul>
-<li>Tracking account sign-in stability — Excluded personal Trakt, Simkl and MDBList OAuth tokens from profile transfers and sync so refresh-token rotation cannot sign other devices out, while keeping explicit shared tracking intact.</li>
-<li>Cleaner sync conflict options — Removed the inactive Settings Priority picker from Cedar Sync setup.</li>
+<li>Night Mode presets — Choose Off, Light, Medium or Strong dynamic-range compression for late-night viewing.</li>
+<li>Per-output audio delay — Cedar remembers audio sync offsets per output route.</li>
+<li>Episode and movie credit skipping — Configure automatic outro skipping, movie end-credit skipping, and Keep Post-Credits Scenes in Playback settings.</li>
+<li>Continue Watching controls — Choose whether selecting a Continue Watching item opens details or resumes immediately, and choose how the shelf sorts.</li>
 </ul>
 <h3>Known issues</h3>
 <ul>
 <li>Google Drive on Android TV — Google Drive is not available on Android TV in this build. You can still connect a Dropbox folder.</li>
 <li>DTS:X and DTS Express on Android TV — Cedar’s audio decoder doesn’t support DTS:X or DTS Express. Try another audio track if you hear no sound.</li>
 </ul>
-<p><a href="https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-99/">Full release notes</a> · <a href="https://github.com/CedarTV/cedar-tv-updates/releases/latest/download/Cedar-TV.apk">Install on Android TV</a></p></div>
+<p><a href="https://github.com/CedarTV/cedar-tv-updates/releases/latest/download/Cedar-TV.apk">Install on Android TV</a></p></div>
   </article>
           <div class="release-history-heading">
           <h2>Earlier builds</h2>
@@ -104,7 +100,55 @@
             <button type="button" data-release-expand="close">Collapse all</button>
           </div>
         </div>
-          <article class="release-entry release-entry-collapsed" id="version-1-0-0-build-98">
+          <article class="release-entry release-entry-collapsed" id="version-1-0-0-build-99">
+          <details>
+            <summary>
+              <p class="eyebrow">Earlier build</p>
+              <h2>Cedar Android TV 1.0.0 · build 99</h2>
+              <p class="release-summary">Early beta. Much faster Live TV guide and EPG loading, hardened Cedar Sync with QR pairing links and clean group leave, Set Up with Your Phone and focused guide synopses.</p>
+              <div class="release-metadata">
+              <span class="release-status release-status-preview">Early beta</span>
+              <span>Version 1.0.0</span>
+              <span>Build 99</span>
+              <time datetime="2026-12-26">December 26, 2026</time>
+            </div>
+            </summary>
+            <div class="release-entry-actions"><div class="apple-actions">
+        <a class="inline-action" href="https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-99/Cedar-TV-1.0.0-build-99.apk">Download Cedar 1.0.0 (build 99)</a>
+        <a class="secondary-action" href="https://github.com/CedarTV/cedar-tv-updates/releases/tag/android-tv-1.0.0-build-99">GitHub release notes</a>
+        <a class="secondary-action" href="/cedar-tv-updates/apple/releases/1.0.0-build-99/">Visual release notes</a>
+        <a class="secondary-action" href="/cedar-tv-updates/setup/">Browser setup</a>
+      </div></div>
+            <div class="release-notes-body">
+              <p>December 26, 2026 · Early beta for Android TV and Google TV.</p>
+              <h3>Highlights</h3>
+              <ul>
+              <li>More reliable Cedar Sync — Cross-device sync now compresses larger profiles automatically, avoids rate-limit interruptions across multi-device households, pulls before pushing so an oversized record never blocks updates, and cleanly leaves a group from Settings.</li>
+              <li>Faster Live TV guide and EPG — Switching Live TV categories reuses cached channel indexes instead of rebuilding them from SQLite, slim grid queries load much faster, and unchanged XMLTV guides skip re-importing completely.</li>
+              <li>Set Up with Your Phone — Scan a code to add a Live TV provider, Tobacco Tie, Jellyfin, Emby or WebDAV share by typing on your phone instead of the remote while on the same network.</li>
+              <li>Guide synopsis — The top of the Live TV guide now describes the programme you’re focused on, not just what’s airing now, so you can read about later shows without opening them.</li>
+              </ul>
+              <h3>Cedar Sync</h3>
+              <ul>
+              <li>Smarter polling and backoff — Background sync now polls on a gentler schedule with jitter, coalesces playback progress checkpoints, and honors server cooldowns so households with several devices stay well within limits.</li>
+              <li>Clean Leave Group and clear status — Leaving a sync group removes the device on the relay before clearing local credentials, and sync errors or cooldowns now surface directly in Sync settings.</li>
+              <li>Pair with a QR link — Opening a Cedar Sync pairing link jumps straight to the Join screen with your 10-character code filled in.</li>
+              </ul>
+              <h3>Fixes</h3>
+              <ul>
+              <li>Tracking account sign-in stability — Excluded personal Trakt, Simkl and MDBList OAuth tokens from profile transfers and sync so refresh-token rotation cannot sign other devices out, while keeping explicit shared tracking intact.</li>
+              <li>Cleaner sync conflict options — Removed the inactive Settings Priority picker from Cedar Sync setup.</li>
+              </ul>
+              <h3>Known issues</h3>
+              <ul>
+              <li>Google Drive on Android TV — Google Drive is not available on Android TV in this build. You can still connect a Dropbox folder.</li>
+              <li>DTS:X and DTS Express on Android TV — Cedar’s audio decoder doesn’t support DTS:X or DTS Express. Try another audio track if you hear no sound.</li>
+              </ul>
+              <p><a href="https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-99/">Full release notes</a> · <a href="https://github.com/CedarTV/cedar-tv-updates/releases/latest/download/Cedar-TV.apk">Install on Android TV</a></p>
+            </div>
+          </details>
+        </article>
+<article class="release-entry release-entry-collapsed" id="version-1-0-0-build-98">
           <details>
             <summary>
               <p class="eyebrow">Earlier build</p>

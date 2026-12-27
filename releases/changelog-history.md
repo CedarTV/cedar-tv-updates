@@ -6870,6 +6870,18 @@ This is the version 1.0.0 build 1 release candidate. It is not yet an App Store 
 
 ## Android TV, Google TV and Fire TV
 
+### 1.0.0 · build 100 · 2026-12-27
+
+December 27, 2026 · Early beta for Android TV and Google TV.
+
+#### Highlights
+
+- Night Mode & audio delay — Soften loud scenes with Light, Medium or Strong Night Mode, and keep per-output audio sync adjustments.
+- Auto-skip outros & credits — Automatically skip episode outros and movie end credits while keeping post-credits scenes intact.
+- Advanced source filtering — Exclude CAM and telesync releases, restrict allowed video codecs, and configure preferred or blocked release groups and regex rules.
+- Subtitle & picture tuning — Hide hearing-impaired (SDH) sound descriptions, use custom subtitle fonts, and enable video debanding.
+- MDBList management & release alerts — Create and manage MDBList lists directly in Cedar, and get notified when followed episodes air.
+
 ### 1.0.0 · build 99 · 2026-12-26
 
 December 26, 2026 · Early beta for Android TV and Google TV.
