@@ -47,36 +47,40 @@
         </header>
 
         <div class="release-stack">
-        <article class="release-entry" id="version-1-0-0-build-99">
+        <article class="release-entry" id="version-1-0-0-build-100">
           <header>
             <p class="eyebrow">Latest iPhone build</p>
-            <h2>Cedar iPhone 1.0.0 · build 99</h2>
-            <p class="release-summary">External TestFlight. Hardened Cedar Sync with large-profile compression, smart polling, error status and clean group leave, plus safer tracking token handling.</p>
+            <h2>Cedar iPhone 1.0.0 · build 100</h2>
+            <p class="release-summary">External TestFlight. Night Mode and per-output audio delay, automatic outro and credit skipping, Remember Player Brightness, advanced source filtering and regex rules, SDH subtitle stripping, custom subtitle fonts, debanding and MDBList management.</p>
             <div class="release-metadata">
               <span class="release-status release-status-testflight">TestFlight</span>
               <span>Version 1.0.0</span>
-              <span>Build 99</span>
-              <time datetime="2026-12-26">December 26, 2026</time>
+              <span>Build 100</span>
+              <time datetime="2026-12-27">December 27, 2026</time>
             </div>
-            <p class="release-visual-link"><a class="inline-document-link" href="/cedar-tv-updates/apple/releases/1.0.0-build-99/">Visual release notes</a></p>
+            <p class="release-visual-link"><a class="inline-document-link" href="/cedar-tv-updates/apple/releases/1.0.0-build-100/">Visual release notes</a></p>
           </header>
           <div class="release-notes-body">
-            <p>December 26, 2026 · Released to External TestFlight for iPhone.</p>
+            <p>December 27, 2026 · Released to External TestFlight for iPhone.</p>
             <h3>Highlights</h3>
             <ul>
-            <li>More reliable Cedar Sync — Cross-device sync now compresses larger profiles automatically, avoids rate-limit interruptions across multi-device households, pulls before pushing so an oversized record never blocks updates, and cleanly leaves a group from Settings.</li>
+            <li>Night Mode &amp; per-output audio delay — Soften loud scenes with Light, Medium or Strong Night Mode, and keep per-output audio sync adjustments across routes.</li>
+            <li>Auto-skip outros &amp; movie end credits — Automatically skip episode outros and movie end credits while keeping post-credits scenes intact with Keep Post-Credits Scenes.</li>
+            <li>Advanced source filtering &amp; regex rules — Exclude CAM and telesync releases, restrict allowed video codecs, and configure preferred or blocked release groups and custom regex rules for the picker and Auto-Play.</li>
+            <li>Subtitle &amp; picture tuning — Hide hearing-impaired (SDH) sound descriptions, install and use custom subtitle fonts, normalize subtitle text, and enable video debanding.</li>
+            <li>MDBList management &amp; Continue Watching controls — Create and manage MDBList lists directly in Cedar, and choose whether Continue Watching items open details or resume immediately and how the shelf sorts.</li>
             </ul>
-            <h3>Cedar Sync</h3>
+            <h3>Playback &amp; Audio</h3>
             <ul>
-            <li>Smarter polling and backoff — Background sync now polls on a gentler schedule with jitter, coalesces playback progress checkpoints, and honors server cooldowns so households with several devices stay well within limits.</li>
-            <li>Clean Leave Group and clear status — Leaving a sync group removes the device on the relay before clearing local credentials, and sync errors or cooldowns now surface directly in Sync settings.</li>
+            <li>Still Watching checks — Avoid runaway overnight binge playback with configurable Still Watching prompts.</li>
+            <li>Remember Player Brightness — Remember your preferred in-player screen brightness across sessions.</li>
+            <li>External player skip timestamps — Forward known intro and credits timestamps when launching external players.</li>
             </ul>
-            <h3>Fixes</h3>
+            <h3>Home &amp; Notifications</h3>
             <ul>
-            <li>Tracking account sign-in stability — Excluded personal Trakt, Simkl and MDBList OAuth tokens from profile transfers and sync so refresh-token rotation cannot sign other devices out, while keeping explicit shared tracking intact.</li>
-            <li>Cleaner sync conflict options — Removed the inactive Settings Priority picker from Cedar Sync setup.</li>
+            <li>Hero ratings preservation — Partial TMDB hero refreshes keep cached IMDb, Trakt and Rotten Tomatoes scores intact while updating the direct TMDB score.</li>
             </ul>
-            <p><a href="https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-99/">Full release notes</a> · <a href="https://testflight.apple.com/join/4A7sZ4q2">Join TestFlight</a></p>
+            <p><a href="https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-100/">Full release notes</a> · <a href="https://testflight.apple.com/join/4A7sZ4q2">Join TestFlight</a></p>
           </div>
         </article>
         <div class="release-history-heading">
@@ -86,6 +90,39 @@
             <button type="button" data-release-expand="close">Collapse all</button>
           </div>
         </div>
+        <article class="release-entry release-entry-collapsed" id="version-1-0-0-build-99">
+          <details>
+            <summary>
+              <h2>Cedar iPhone 1.0.0 · build 99</h2>
+              <p class="release-summary">External TestFlight. Hardened Cedar Sync with large-profile compression, smart polling, error status and clean group leave, plus safer tracking token handling.</p>
+              <div class="release-metadata">
+              <span class="release-status release-status-testflight">TestFlight</span>
+              <span>Version 1.0.0</span>
+              <span>Build 99</span>
+              <time datetime="2026-12-26">December 26, 2026</time>
+            </div>
+            </summary>
+            <div class="release-entry-actions"><a class="inline-document-link" href="/cedar-tv-updates/apple/releases/1.0.0-build-99/">Visual release notes</a></div>
+            <div class="release-notes-body">
+              <p>December 26, 2026 · Released to External TestFlight for iPhone.</p>
+              <h3>Highlights</h3>
+              <ul>
+              <li>More reliable Cedar Sync — Cross-device sync now compresses larger profiles automatically, avoids rate-limit interruptions across multi-device households, pulls before pushing so an oversized record never blocks updates, and cleanly leaves a group from Settings.</li>
+              </ul>
+              <h3>Cedar Sync</h3>
+              <ul>
+              <li>Smarter polling and backoff — Background sync now polls on a gentler schedule with jitter, coalesces playback progress checkpoints, and honors server cooldowns so households with several devices stay well within limits.</li>
+              <li>Clean Leave Group and clear status — Leaving a sync group removes the device on the relay before clearing local credentials, and sync errors or cooldowns now surface directly in Sync settings.</li>
+              </ul>
+              <h3>Fixes</h3>
+              <ul>
+              <li>Tracking account sign-in stability — Excluded personal Trakt, Simkl and MDBList OAuth tokens from profile transfers and sync so refresh-token rotation cannot sign other devices out, while keeping explicit shared tracking intact.</li>
+              <li>Cleaner sync conflict options — Removed the inactive Settings Priority picker from Cedar Sync setup.</li>
+              </ul>
+              <p><a href="https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-99/">Full release notes</a> · <a href="https://testflight.apple.com/join/4A7sZ4q2">Join TestFlight</a></p>
+            </div>
+          </details>
+        </article>
         <article class="release-entry release-entry-collapsed" id="version-1-0-0-build-98">
           <details>
             <summary>

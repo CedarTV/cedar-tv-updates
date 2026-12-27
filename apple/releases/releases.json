@@ -26,6 +26,50 @@
     {
       "platform": "apple-tv",
       "version": "1.0.0",
+      "build": "100",
+      "date": "2026-12-27",
+      "status": "testflight",
+      "summary": "External TestFlight. Night Mode and per-output audio delay, automatic outro and credit skipping, advanced source filtering and regex rules, SDH subtitle stripping, custom subtitle fonts, debanding, MDBList management and Continue Watching controls.",
+      "notesMarkdown": "# Cedar Apple TV 1.0.0 · build 100\n\nDecember 27, 2026 · Released to External TestFlight for Apple TV.\n\n## Highlights\n\n- Night Mode & per-output audio delay — Soften loud scenes with Light, Medium or Strong Night Mode, and keep per-output audio sync adjustments across routes.\n- Auto-skip outros & movie end credits — Automatically skip episode outros and movie end credits while keeping post-credits scenes intact with Keep Post-Credits Scenes.\n- Advanced source filtering & regex rules — Exclude CAM and telesync releases, restrict allowed video codecs, and configure preferred or blocked release groups and custom regex rules for the picker and Auto-Play.\n- Subtitle & picture tuning — Hide hearing-impaired (SDH) sound descriptions, install and use custom subtitle fonts, normalize subtitle text, and enable video debanding.\n- MDBList management & Continue Watching controls — Create and manage MDBList lists directly in Cedar, and choose whether Continue Watching items open details or resume immediately and how the shelf sorts.\n\n## Playback & Audio\n\n- Still Watching checks — Avoid runaway overnight binge playback with configurable Still Watching prompts.\n- External player skip timestamps — Forward known intro and credits timestamps when launching external players.\n\n## Home & Notifications\n\n- Hero ratings preservation — Partial TMDB hero refreshes keep cached IMDb, Trakt and Rotten Tomatoes scores intact while updating the direct TMDB score.\n\n[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-100/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2)\n",
+      "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/apple-tv/#version-1-0-0-build-100",
+      "visualNotesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-100/"
+    },
+    {
+      "platform": "iphone",
+      "version": "1.0.0",
+      "build": "100",
+      "date": "2026-12-27",
+      "status": "testflight",
+      "summary": "External TestFlight. Night Mode and per-output audio delay, automatic outro and credit skipping, Remember Player Brightness, advanced source filtering and regex rules, SDH subtitle stripping, custom subtitle fonts, debanding and MDBList management.",
+      "notesMarkdown": "# Cedar iPhone 1.0.0 · build 100\n\nDecember 27, 2026 · Released to External TestFlight for iPhone.\n\n## Highlights\n\n- Night Mode & per-output audio delay — Soften loud scenes with Light, Medium or Strong Night Mode, and keep per-output audio sync adjustments across routes.\n- Auto-skip outros & movie end credits — Automatically skip episode outros and movie end credits while keeping post-credits scenes intact with Keep Post-Credits Scenes.\n- Advanced source filtering & regex rules — Exclude CAM and telesync releases, restrict allowed video codecs, and configure preferred or blocked release groups and custom regex rules for the picker and Auto-Play.\n- Subtitle & picture tuning — Hide hearing-impaired (SDH) sound descriptions, install and use custom subtitle fonts, normalize subtitle text, and enable video debanding.\n- MDBList management & Continue Watching controls — Create and manage MDBList lists directly in Cedar, and choose whether Continue Watching items open details or resume immediately and how the shelf sorts.\n\n## Playback & Audio\n\n- Still Watching checks — Avoid runaway overnight binge playback with configurable Still Watching prompts.\n- Remember Player Brightness — Remember your preferred in-player screen brightness across sessions.\n- External player skip timestamps — Forward known intro and credits timestamps when launching external players.\n\n## Home & Notifications\n\n- Hero ratings preservation — Partial TMDB hero refreshes keep cached IMDb, Trakt and Rotten Tomatoes scores intact while updating the direct TMDB score.\n\n[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-100/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2)\n",
+      "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/iphone/#version-1-0-0-build-100",
+      "visualNotesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-100/"
+    },
+    {
+      "platform": "ipad",
+      "version": "1.0.0",
+      "build": "100",
+      "date": "2026-12-27",
+      "status": "testflight",
+      "summary": "External TestFlight. Night Mode and per-output audio delay, automatic outro and credit skipping, Remember Player Brightness, advanced source filtering and regex rules, SDH subtitle stripping, custom subtitle fonts, debanding and MDBList management.",
+      "notesMarkdown": "# Cedar iPad 1.0.0 · build 100\n\nDecember 27, 2026 · Released to External TestFlight for iPad.\n\n## Highlights\n\n- Night Mode & per-output audio delay — Soften loud scenes with Light, Medium or Strong Night Mode, and keep per-output audio sync adjustments across routes.\n- Auto-skip outros & movie end credits — Automatically skip episode outros and movie end credits while keeping post-credits scenes intact with Keep Post-Credits Scenes.\n- Advanced source filtering & regex rules — Exclude CAM and telesync releases, restrict allowed video codecs, and configure preferred or blocked release groups and custom regex rules for the picker and Auto-Play.\n- Subtitle & picture tuning — Hide hearing-impaired (SDH) sound descriptions, install and use custom subtitle fonts, normalize subtitle text, and enable video debanding.\n- MDBList management & Continue Watching controls — Create and manage MDBList lists directly in Cedar, and choose whether Continue Watching items open details or resume immediately and how the shelf sorts.\n\n## Playback & Audio\n\n- Still Watching checks — Avoid runaway overnight binge playback with configurable Still Watching prompts.\n- Remember Player Brightness — Remember your preferred in-player screen brightness across sessions.\n- External player skip timestamps — Forward known intro and credits timestamps when launching external players.\n\n## Home & Notifications\n\n- Hero ratings preservation — Partial TMDB hero refreshes keep cached IMDb, Trakt and Rotten Tomatoes scores intact while updating the direct TMDB score.\n\n[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-100/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2)\n",
+      "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/ipad/#version-1-0-0-build-100",
+      "visualNotesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-100/"
+    },
+    {
+      "platform": "mac",
+      "version": "1.0.0",
+      "build": "100",
+      "date": "2026-12-27",
+      "status": "testflight",
+      "summary": "External TestFlight. Night Mode and per-output audio delay, automatic outro and credit skipping, advanced source filtering and regex rules, SDH subtitle stripping, custom subtitle fonts, debanding, MDBList management and Continue Watching controls.",
+      "notesMarkdown": "# Cedar Mac 1.0.0 · build 100\n\nDecember 27, 2026 · Released to External TestFlight for native Apple silicon Mac.\n\n## Highlights\n\n- Night Mode & per-output audio delay — Soften loud scenes with Light, Medium or Strong Night Mode, and keep per-output audio sync adjustments across routes.\n- Auto-skip outros & movie end credits — Automatically skip episode outros and movie end credits while keeping post-credits scenes intact with Keep Post-Credits Scenes.\n- Advanced source filtering & regex rules — Exclude CAM and telesync releases, restrict allowed video codecs, and configure preferred or blocked release groups and custom regex rules for the picker and Auto-Play.\n- Subtitle & picture tuning — Hide hearing-impaired (SDH) sound descriptions, install and use custom subtitle fonts, normalize subtitle text, and enable video debanding.\n- MDBList management & Continue Watching controls — Create and manage MDBList lists directly in Cedar, and choose whether Continue Watching items open details or resume immediately and how the shelf sorts.\n\n## Playback & Audio\n\n- Still Watching checks — Avoid runaway overnight binge playback with configurable Still Watching prompts.\n- External player skip timestamps — Forward known intro and credits timestamps when launching external players.\n\n## Home & Notifications\n\n- Hero ratings preservation — Partial TMDB hero refreshes keep cached IMDb, Trakt and Rotten Tomatoes scores intact while updating the direct TMDB score.\n\n[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-100/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2)\n",
+      "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/mac/#version-1-0-0-build-100",
+      "visualNotesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-100/"
+    },
+    {
+      "platform": "apple-tv",
+      "version": "1.0.0",
       "build": "99",
       "date": "2026-12-26",
       "status": "testflight",

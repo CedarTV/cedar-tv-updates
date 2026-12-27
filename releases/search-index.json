@@ -3,6 +3,194 @@
   "entries": [
     {
       "version": "1.0.0",
+      "build": "100",
+      "date": "2026-12-27",
+      "section": "Highlights",
+      "kind": "new",
+      "name": "Night Mode & per-output audio delay",
+      "text": "Soften loud scenes with Light, Medium or Strong Night Mode, and keep per-output audio sync adjustments across routes.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-100/#highlights"
+    },
+    {
+      "version": "1.0.0",
+      "build": "100",
+      "date": "2026-12-27",
+      "section": "Highlights",
+      "kind": "new",
+      "name": "Auto-skip outros & movie end credits",
+      "text": "Automatically skip episode outros and movie end credits while keeping post-credits scenes intact with Keep Post-Credits Scenes.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-100/#highlights"
+    },
+    {
+      "version": "1.0.0",
+      "build": "100",
+      "date": "2026-12-27",
+      "section": "Highlights",
+      "kind": "new",
+      "name": "Advanced source filtering & regex rules",
+      "text": "Exclude CAM and telesync releases, restrict allowed video codecs, and configure preferred or blocked release groups and custom regex rules for the picker and Auto-Play.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-100/#highlights"
+    },
+    {
+      "version": "1.0.0",
+      "build": "100",
+      "date": "2026-12-27",
+      "section": "Highlights",
+      "kind": "new",
+      "name": "Subtitle & picture tuning",
+      "text": "Hide hearing-impaired (SDH) sound descriptions, install and use custom subtitle fonts, normalize subtitle text, and enable video debanding.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-100/#highlights"
+    },
+    {
+      "version": "1.0.0",
+      "build": "100",
+      "date": "2026-12-27",
+      "section": "Highlights",
+      "kind": "new",
+      "name": "MDBList management & Continue Watching controls",
+      "text": "Create and manage MDBList lists directly in Cedar, and choose whether Continue Watching items open details or resume immediately and how the shelf sorts.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-100/#highlights"
+    },
+    {
+      "version": "1.0.0",
+      "build": "100",
+      "date": "2026-12-27",
+      "section": "Playback & Audio",
+      "kind": "new",
+      "name": "Still Watching checks",
+      "text": "Avoid runaway overnight binge playback with configurable Still Watching prompts.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-100/#playback-audio"
+    },
+    {
+      "version": "1.0.0",
+      "build": "100",
+      "date": "2026-12-27",
+      "section": "Playback & Audio",
+      "kind": "new",
+      "name": "Remember Player Brightness",
+      "text": "Remember your preferred in-player screen brightness across sessions.",
+      "devices": [
+        "iphone",
+        "ipad"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-100/#playback-audio"
+    },
+    {
+      "version": "1.0.0",
+      "build": "100",
+      "date": "2026-12-27",
+      "section": "Playback & Audio",
+      "kind": "new",
+      "name": "External player skip timestamps",
+      "text": "Forward known intro and credits timestamps when launching external players.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-100/#playback-audio"
+    },
+    {
+      "version": "1.0.0",
+      "build": "100",
+      "date": "2026-12-27",
+      "section": "Home & Notifications",
+      "kind": "new",
+      "name": "Episode release alerts",
+      "text": "Receive notifications when followed episodes air.",
+      "devices": [
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-100/#home-notifications"
+    },
+    {
+      "version": "1.0.0",
+      "build": "100",
+      "date": "2026-12-27",
+      "section": "Home & Notifications",
+      "kind": "improved",
+      "name": "Hero ratings preservation",
+      "text": "Partial TMDB hero refreshes keep cached IMDb, Trakt and Rotten Tomatoes scores intact while updating the direct TMDB score.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-100/#home-notifications"
+    },
+    {
+      "version": "1.0.0",
+      "build": "100",
+      "date": "2026-12-27",
+      "section": "Known issues",
+      "kind": "known",
+      "name": "Google Drive on Android TV",
+      "text": "Google Drive is not available on Android TV in this build. You can still connect a Dropbox folder.",
+      "devices": [
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-100/#known-issues"
+    },
+    {
+      "version": "1.0.0",
+      "build": "100",
+      "date": "2026-12-27",
+      "section": "Known issues",
+      "kind": "known",
+      "name": "DTS:X and DTS Express on Android TV",
+      "text": "Cedar’s audio decoder doesn’t support DTS:X or DTS Express. Try another audio track if you hear no sound.",
+      "devices": [
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-100/#known-issues"
+    },
+    {
+      "version": "1.0.0",
       "build": "99",
       "date": "2026-12-26",
       "section": "Highlights",
