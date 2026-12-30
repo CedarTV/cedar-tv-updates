@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="My Channels is easier to build and harder to interrupt. Start a channel from a suggestion, a rule or your own picks, manage it from its own page, and let…">
+    <meta name="robots" content="index,follow">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; base-uri 'self'; form-action 'none'">
+    <title>Cedar 1.0.0 build 101 release notes</title>
+    <link rel="canonical" href="https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-101/">
+    <link rel="icon" type="image/png" href="/cedar-tv-updates/assets/cedar-app-icon.png">
+    <link rel="apple-touch-icon" href="/cedar-tv-updates/assets/cedar-app-icon.png">
+    <link rel="stylesheet" href="/cedar-tv-updates/policy.css">
+    <link rel="stylesheet" href="/cedar-tv-updates/build-notes.css">
+    <link rel="stylesheet" href="/cedar-tv-updates/footer.css">
+    <script src="/cedar-tv-updates/theme.js"></script>
+    <link rel="stylesheet" href="/cedar-tv-updates/site-shell.css">
+  </head>
+  <body>
+    <div class="site-frame">
+      <header class="cedar-header">
+        <a class="skip-link" href="#main">Skip to content</a>
+        <a class="cedar-brand" href="/cedar-tv-updates/" aria-label="Cedar home">
+          <img src="/cedar-tv-updates/assets/cedar-app-icon.png" alt="" width="36" height="36">
+          <span>Cedar</span>
+        </a>
+        <a class="cedar-download cedar-download-compact" href="/cedar-tv-updates/#download">Get Cedar</a>
+        <button class="cedar-menu-toggle" type="button" aria-expanded="false" aria-controls="cedar-menu">Menu</button>
+        <div class="cedar-menu" id="cedar-menu">
+          <nav class="cedar-nav" aria-label="Primary navigation">
+            <a href="/cedar-tv-updates/features/">Features</a>
+            <a href="/cedar-tv-updates/creator/">Creator</a>
+            <a href="/cedar-tv-updates/releases/">What’s new</a>
+            <a href="/cedar-tv-updates/feedback/">Feedback</a>
+            <a href="/cedar-tv-updates/support/">Support</a>
+            <a class="cedar-download" href="/cedar-tv-updates/#download">Get Cedar</a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="main" class="build-notes">
+        <a class="release-back" href="/cedar-tv-updates/releases/">All release notes</a>
+        <header class="note-cover">
+          <div class="note-wall" aria-hidden="true"><div class="note-wall-row"><img src="/cedar-tv-updates/apple/releases/assets/posters/aster-vale.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/the-glass-harbor.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/the-paper-atlas.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/night-shift-at-the-nova.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/last-light-motel.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/pip-and-the-moon-engine.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/the-last-signal.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/one-more-sunday.webp" width="240" height="360" alt="" decoding="async"></div><div class="note-wall-row"><img src="/cedar-tv-updates/apple/releases/assets/posters/night-shift-at-the-nova.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/last-light-motel.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/pip-and-the-moon-engine.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/the-last-signal.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/one-more-sunday.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/the-velvet-exit.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/after-the-orchard.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/aster-vale.webp" width="240" height="360" alt="" decoding="async"></div><div class="note-wall-row"><img src="/cedar-tv-updates/apple/releases/assets/posters/the-last-signal.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/one-more-sunday.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/the-velvet-exit.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/after-the-orchard.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/aster-vale.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/the-glass-harbor.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/the-paper-atlas.webp" width="240" height="360" alt="" decoding="async"><img src="/cedar-tv-updates/apple/releases/assets/posters/night-shift-at-the-nova.webp" width="240" height="360" alt="" decoding="async"></div></div>
+          <div class="note-cover-content">
+            <p class="note-brand"><img src="/cedar-tv-updates/assets/cedar-app-icon.png" width="40" height="40" alt=""><span>Cedar</span><span class="note-brand-label">Release notes</span></p>
+            <p class="note-cover-badges">
+              <span class="note-audience note-audience-external">External TestFlight · Apple devices</span>
+              <span class="note-audience note-audience-beta">Early beta · Android TV</span>
+              <time datetime="2026-12-29">December 29, 2026</time>
+            </p>
+            <h1><span class="note-version">Version 1.0.0</span> Build 101</h1>
+            <p class="note-intro">My Channels is easier to build and harder to interrupt. Start a channel from a suggestion, a rule or your own picks, manage it from its own page, and let Cedar try another source when one fails. Library now gathers your Cedar, MDBList, Trakt and SIMKL lists in one place, and Branch artwork can rotate on a schedule you choose. Apple TV gets a Tonight Top Shelf with today’s games and new episodes, while Android TV gets a dependable Next Episode and a Back button that keeps your place.</p>
+            <ul class="note-glance" aria-label="At a glance"><li class="note-glance-new"><strong>3</strong><span>New</span></li><li class="note-glance-improved"><strong>10</strong><span>Improved</span></li><li class="note-glance-fixed"><strong>7</strong><span>Fixed</span></li><li class="note-glance-devices"><strong>5</strong><span>Devices</span></li></ul>
+            <ul class="note-cover-devices" aria-label="Devices in this build"><li class="note-device"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="1.5" width="7" height="13" rx="1.8"/><path d="M7 3.4h2"/></svg>iPhone</li><li class="note-device"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="1.5" width="11" height="13" rx="1.6"/><path d="M7.3 12.6h1.4"/></svg>iPad</li><li class="note-device"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1.2"/><path d="M5.5 13.8h5M8 11v2.8"/></svg>Apple TV</li><li class="note-device"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="10" height="7.2" rx="1"/><path d="M1.5 12.8h13"/></svg>Mac</li><li class="note-device note-device-android"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="8.5" rx="1.2"/><path d="M5.8 1.2 8 3.4l2.2-2.2M5 14.3h6"/></svg>Android TV</li></ul>
+            <nav class="note-contents" aria-label="Sections">
+              <ol>
+              <li><a href="#highlights"><span class="note-contents-number">1</span><span class="note-contents-title">Highlights</span><span class="note-contents-count">3 new, 2 improved</span></a></li>
+              <li><a href="#my-channels"><span class="note-contents-number">2</span><span class="note-contents-title">My Channels</span><span class="note-contents-count">3 improved</span></a></li>
+              <li><a href="#search-and-now-playing"><span class="note-contents-number">3</span><span class="note-contents-title">Search and Now Playing</span><span class="note-contents-count">2 improved</span></a></li>
+              <li><a href="#apple-tv-home-screen"><span class="note-contents-number">4</span><span class="note-contents-title">Apple TV Home Screen</span><span class="note-contents-count">1 improved</span></a></li>
+              <li><a href="#android-tv-navigation"><span class="note-contents-number">5</span><span class="note-contents-title">Android TV navigation</span><span class="note-contents-count">1 improved</span></a></li>
+              <li><a href="#performance"><span class="note-contents-number">6</span><span class="note-contents-title">Performance</span><span class="note-contents-count">1 improved</span></a></li>
+              <li><a href="#fixes"><span class="note-contents-number">7</span><span class="note-contents-title">Fixes</span><span class="note-contents-count">7 fixed</span></a></li>
+              <li><a href="#known-issues"><span class="note-contents-number">8</span><span class="note-contents-title">Known issues</span><span class="note-contents-count">2 known issues</span></a></li>
+              </ol>
+            </nav>
+            <div class="note-actions"><a class="note-action note-action-primary" href="/cedar-tv-updates/apple/releases/1.0.0-build-101/Cedar-1.0.0-build-101.pdf" download>Download PDF</a><a class="note-action" href="/cedar-tv-updates/apple/releases/iphone/#version-1-0-0-build-101">iPhone notes</a><a class="note-action" href="/cedar-tv-updates/apple/releases/ipad/#version-1-0-0-build-101">iPad notes</a><a class="note-action" href="/cedar-tv-updates/apple/releases/apple-tv/#version-1-0-0-build-101">Apple TV notes</a><a class="note-action" href="/cedar-tv-updates/apple/releases/mac/#version-1-0-0-build-101">Mac notes</a><a class="note-action" href="/cedar-tv-updates/releases/android-tv/#version-1-0-0-build-101">Android TV notes</a></div>
+            <p class="note-print-url">cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-101/</p>
+          </div>
+        </header>
+
+        <section class="note-section note-section-highlights" id="highlights" aria-labelledby="highlights-title">
+          <header class="note-section-header">
+            <span class="note-section-number" aria-hidden="true">1</span>
+            <h2 id="highlights-title">Highlights</h2>
+            <p>3 new, 2 improved</p>
+          </header>
+          <div class="note-cards">
+          <article class="note-card note-improved">
+            <div class="note-card-copy">
+              <span class="note-tag"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11.5 6.5 7.5l2.5 2.5 4.5-5"/><path d="M10 5h3.5v3.5"/></svg>Improved</span>
+              <h3>Easier My Channels</h3>
+              <p>Start from a suggestion, a rule or your own picks. The editor opens on a preview, and each channel has its own page to watch, edit or duplicate it.</p>
+            </div>
+          </article>
+          <article class="note-card note-improved">
+            <div class="note-card-copy">
+              <span class="note-tag"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11.5 6.5 7.5l2.5 2.5 4.5-5"/><path d="M10 5h3.5v3.5"/></svg>Improved</span>
+              <h3>Channels keep playing</h3>
+              <p>When a source fails or sends a placeholder video, My Channels tries another source before moving on to the next program.</p>
+            </div>
+          </article>
+          <article class="note-card note-new">
+            <div class="note-card-copy">
+              <span class="note-tag"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2v11.6M2.2 8h11.6"/></svg>New</span>
+              <h3>Your lists in Library</h3>
+              <p>A new Lists button gathers your Cedar, MDBList, Trakt and SIMKL lists. Hold a list to show it in Library, or show them all as My Lists.</p>
+            </div>
+          </article>
+          <article class="note-card note-new">
+            <div class="note-card-copy">
+              <span class="note-tag"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2v11.6M2.2 8h11.6"/></svg>New</span>
+              <h3>Rotating Branch artwork</h3>
+              <p>Premade services, sagas, genres, studios and networks can change backgrounds using their own titles, from every six hours to monthly. Your custom images stay.</p>
+            </div>
+          </article>
+          <article class="note-card note-new">
+            <div class="note-card-copy">
+              <span class="note-tag"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2v11.6M2.2 8h11.6"/></svg>New</span>
+              <h3>Tonight on the Top Shelf</h3>
+              <p>Set Top Shelf to Tonight to see where you left off beside today’s games from teams you follow and new episodes. Scores are never shown.</p>
+              <div class="note-meta"><ul class="note-devices" aria-label="Devices"><li class="note-device"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1.2"/><path d="M5.5 13.8h5M8 11v2.8"/></svg>Apple TV</li></ul></div>
+            </div>
+          </article>
+          </div>
+        </section>
+
+        <section class="note-section note-section-rows" id="my-channels" aria-labelledby="my-channels-title">
+          <header class="note-section-header">
+            <span class="note-section-number" aria-hidden="true">2</span>
+            <h2 id="my-channels-title">My Channels</h2>
+            <p>3 improved</p>
+          </header>
+          <article class="note-row note-improved">
+            <div class="note-row-copy">
+              <div class="note-row-head"><h3>Smarter descriptions</h3><span class="note-tag"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11.5 6.5 7.5l2.5 2.5 4.5-5"/><path d="M10 5h3.5v3.5"/></svg>Improved</span></div>
+              <p>Asking for game, quiz, dating, talent, panel, variety or court shows, or sitcoms, now finds real ones. Recreate existing game show and sitcom channels to update them.</p>
+            </div>
+          </article>
+          <article class="note-row note-improved">
+            <div class="note-row-copy">
+              <div class="note-row-head"><h3>Better schedules</h3><span class="note-tag"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11.5 6.5 7.5l2.5 2.5 4.5-5"/><path d="M10 5h3.5v3.5"/></svg>Improved</span></div>
+              <p>Daily shuffle changes every day without splitting multi-part stories, and Movie Night plays movies only from 7 PM to midnight.</p>
+            </div>
+          </article>
+          <article class="note-row note-improved">
+            <div class="note-row-copy">
+              <div class="note-row-head"><h3>Fewer surprises</h3><span class="note-tag"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11.5 6.5 7.5l2.5 2.5 4.5-5"/><path d="M10 5h3.5v3.5"/></svg>Improved</span></div>
+              <p>Cedar rebuilds the lineup when you change a filter, warns about empty time blocks and asks before discarding your edits.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="note-section note-section-rows" id="search-and-now-playing" aria-labelledby="search-and-now-playing-title">
+          <header class="note-section-header">
+            <span class="note-section-number" aria-hidden="true">3</span>
+            <h2 id="search-and-now-playing-title">Search and Now Playing</h2>
+            <p>2 improved</p>
+          </header>
+          <article class="note-row note-improved">
+            <div class="note-row-copy">
+              <div class="note-row-head"><h3>Clearer search</h3><span class="note-tag"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11.5 6.5 7.5l2.5 2.5 4.5-5"/><path d="M10 5h3.5v3.5"/></svg>Improved</span></div>
+              <p>Search tells you when a provider is unavailable and lets you retry it without losing other results. Empty music categories offer Show All Results.</p>
+            </div>
+          </article>
+          <article class="note-row note-improved">
+            <div class="note-row-copy">
+              <div class="note-row-head"><h3>Episode numbers in Now Playing</h3><span class="note-tag"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11.5 6.5 7.5l2.5 2.5 4.5-5"/><path d="M10 5h3.5v3.5"/></svg>Improved</span></div>
+              <p>The system’s Now Playing card includes the season and episode number with the episode title.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="note-section note-section-rows" id="apple-tv-home-screen" aria-labelledby="apple-tv-home-screen-title">
+          <header class="note-section-header">
+            <span class="note-section-number" aria-hidden="true">4</span>
+            <h2 id="apple-tv-home-screen-title">Apple TV Home Screen</h2>
+            <p>1 improved</p>
+          </header>
+          <article class="note-row note-improved">
+            <div class="note-row-copy">
+              <div class="note-row-head"><h3>Clearer Top Shelf</h3><span class="note-tag"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11.5 6.5 7.5l2.5 2.5 4.5-5"/><path d="M10 5h3.5v3.5"/></svg>Improved</span></div>
+              <p>Focused cards show their title, full-screen Continue Watching shows the episode and time left, and Cinematic Home gets wide cards.</p>
+              <div class="note-meta"><ul class="note-devices" aria-label="Devices"><li class="note-device"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1.2"/><path d="M5.5 13.8h5M8 11v2.8"/></svg>Apple TV</li></ul></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="note-section note-section-rows" id="android-tv-navigation" aria-labelledby="android-tv-navigation-title">
+          <header class="note-section-header">
+            <span class="note-section-number" aria-hidden="true">5</span>
+            <h2 id="android-tv-navigation-title">Android TV navigation</h2>
+            <p>1 improved</p>
+          </header>
+          <article class="note-row note-improved">
+            <div class="note-row-copy">
+              <div class="note-row-head"><h3>Back keeps your place</h3><span class="note-tag"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11.5 6.5 7.5l2.5 2.5 4.5-5"/><path d="M10 5h3.5v3.5"/></svg>Improved</span></div>
+              <p>Leaving with Back sends Cedar to the background, so reopening returns you to the same page. Audio stops, and PIN-locked profiles still ask for the PIN.</p>
+              <div class="note-meta"><ul class="note-devices" aria-label="Devices"><li class="note-device note-device-android"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="8.5" rx="1.2"/><path d="M5.8 1.2 8 3.4l2.2-2.2M5 14.3h6"/></svg>Android TV</li></ul></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="note-section note-section-rows" id="performance" aria-labelledby="performance-title">
+          <header class="note-section-header">
+            <span class="note-section-number" aria-hidden="true">6</span>
+            <h2 id="performance-title">Performance</h2>
+            <p>1 improved</p>
+          </header>
+          <article class="note-row note-improved">
+            <div class="note-row-copy">
+              <div class="note-row-head"><h3>Faster behind the scenes</h3><span class="note-tag"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 11.5 6.5 7.5l2.5 2.5 4.5-5"/><path d="M10 5h3.5v3.5"/></svg>Improved</span></div>
+              <p>Matching games to channels, ranking subtitles, looking up watch status and cleaning up artwork all take less work.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="note-section note-section-fixes" id="fixes" aria-labelledby="fixes-title">
+          <header class="note-section-header">
+            <span class="note-section-number" aria-hidden="true">7</span>
+            <h2 id="fixes-title">Fixes</h2>
+            <p>7 fixed</p>
+          </header>
+          <ul class="note-checklist note-checklist-fixes">
+            <li class="note-check note-fixed"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.3 11.6 13 4.6"/></svg><span><strong>Next Episode on Android TV</strong> — Next Episode now appears for IPTV, media server and Tobacco Tie episodes, including when you start from Home or finish a season. <span class="note-check-devices">Android TV</span></span></li>
+            <li class="note-check note-fixed"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.3 11.6 13 4.6"/></svg><span><strong>Copying profiles to Android TV</strong> — Profiles with MDBList branches no longer fail with “Invalid list identifier”, and one unreadable channel no longer stops the whole copy. <span class="note-check-devices">Android TV</span></span></li>
+            <li class="note-check note-fixed"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.3 11.6 13 4.6"/></svg><span><strong>Search filters on Android TV</strong> — Pressing Down now works from every filter, not just the first one. <span class="note-check-devices">Android TV</span></span></li>
+            <li class="note-check note-fixed"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.3 11.6 13 4.6"/></svg><span><strong>Profile copy results</strong> — A saved profile is no longer reported as failed, and Cedar tells you to check the other device when delivery can’t be confirmed. <span class="note-check-devices">Apple devices</span></span></li>
+            <li class="note-check note-fixed"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.3 11.6 13 4.6"/></svg><span><strong>Music volume and seeking</strong> — The volume slider keeps working after you leave Cedar and return, and a cancelled drag no longer changes your place in the song. <span class="note-check-devices">iPhone, iPad</span></span></li>
+            <li class="note-check note-fixed"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.3 11.6 13 4.6"/></svg><span><strong>Gapless albums</strong> — A tiny slice of audio is no longer lost between tracks. <span class="note-check-devices">Apple devices</span></span></li>
+            <li class="note-check note-fixed"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.4 6.3 11.6 13 4.6"/></svg><span><strong>Live TV tour crash</strong> — Cedar no longer closes unexpectedly on the Live TV page of the introduction. <span class="note-check-devices">iPhone, iPad</span></span></li>
+          </ul>
+        </section>
+
+        <section class="note-section note-section-known" id="known-issues" aria-labelledby="known-issues-title">
+          <header class="note-section-header">
+            <span class="note-section-number" aria-hidden="true">8</span>
+            <h2 id="known-issues-title">Known issues</h2>
+            <p>2 known issues</p>
+          </header>
+          <ul class="note-checklist note-checklist-known">
+            <li class="note-check note-known"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 7.2v4M8 4.9v.1"/></svg><span><strong>Google Drive on Android TV</strong> — Google Drive is not available on Android TV in this build. You can still connect a Dropbox folder. <span class="note-check-devices">Android TV</span></span></li>
+            <li class="note-check note-known"><svg class="note-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 7.2v4M8 4.9v.1"/></svg><span><strong>DTS:X and DTS Express on Android TV</strong> — Cedar’s audio decoder doesn’t support DTS:X or DTS Express. Try another audio track if you hear no sound. <span class="note-check-devices">Android TV</span></span></li>
+          </ul>
+        </section>
+
+        <div class="note-links">
+          <p><a href="https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-101/">Full release notes</a> · <a href="https://testflight.apple.com/join/4A7sZ4q2">Join TestFlight</a> · <a href="https://github.com/CedarTV/cedar-tv-updates/releases/latest/download/Cedar-TV.apk">Install on Android TV</a></p>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="site-footer-intro">
+          <a class="site-footer-brand" href="/cedar-tv-updates/" aria-label="Cedar home">
+            <img src="/cedar-tv-updates/assets/cedar-app-icon.png" alt="" width="36" height="36" aria-hidden="true">
+            <span>Cedar</span>
+          </a>
+          <p>A focused media player and organizer for the screens you already own. Connect only sources and services you are authorized to use.</p>
+        </div>
+
+        <nav class="site-footer-nav" aria-label="Footer navigation">
+          <section class="site-footer-group">
+            <h2>Products</h2>
+            <ul>
+              <li><a href="/cedar-tv-updates/features/">Features</a></li>
+              <li><a href="/cedar-tv-updates/releases/android-tv/">Android TV</a></li>
+              <li><a href="/cedar-tv-updates/apple/releases/">Apple apps</a></li>
+              <li><a href="/cedar-tv-updates/radio/">Cedar Radio</a></li>
+              <li><a href="/cedar-tv-updates/server/">Cedar Server</a></li>
+              <li><a href="/cedar-tv-updates/releases/">Release notes</a></li>
+            </ul>
+          </section>
+          <section class="site-footer-group">
+            <h2>Resources</h2>
+            <ul>
+              <li><a href="/cedar-tv-updates/create-tobacco-tie/">Cedar Library</a></li>
+              <li><a href="/cedar-tv-updates/support/">Support</a></li>
+              <li><a href="/cedar-tv-updates/privacy/">Privacy</a></li>
+              <li><a href="/cedar-tv-updates/accessibility/">Accessibility</a></li>
+              <li><a href="/cedar-tv-updates/content-policy/">Content policy</a></li>
+            </ul>
+          </section>
+          <section class="site-footer-group">
+            <h2>Community</h2>
+            <ul>
+              <li><a href="https://discord.gg/FDjx57bjdE">Discord</a></li>
+              <li><a href="https://www.reddit.com/r/CedarApp/">Reddit</a></li>
+              <li><a href="/cedar-tv-updates/feedback/">Send feedback</a></li>
+              <li><a href="/cedar-tv-updates/roadmap/">Roadmap</a></li>
+              <li><a href="https://github.com/CedarTV/cedar-tv-updates/releases">GitHub releases</a></li>
+            </ul>
+          </section>
+        </nav>
+
+        <div class="site-footer-end">
+          <p class="site-footer-meta">
+            <span>© 2026 Cedar</span>
+            <span>Cedar does not provide, host, or sell media content.</span>
+          </p>
+          <div class="site-footer-tools">
+            <details class="cedar-language" data-i18n-skip>
+              <summary aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.6 9h16.8M3.6 15h16.8M12 3c-2.4 2.5-3.6 5.5-3.6 9s1.2 6.5 3.6 9c2.4-2.5 3.6-5.5 3.6-9S14.4 5.5 12 3z"/></svg><span lang="en" dir="ltr">English</span></summary>
+              <ul class="cedar-language-menu" translate="no">
+                <li><a href="/cedar-tv-updates/" hreflang="en" lang="en" dir="ltr" aria-current="true">English</a></li>
+                <li><a href="/cedar-tv-updates/de/" hreflang="de" lang="de" dir="ltr" data-offer="Diese Seite auf Deutsch lesen" data-dismiss="Schließen">Deutsch</a></li>
+                <li><a href="/cedar-tv-updates/es/" hreflang="es" lang="es" dir="ltr" data-offer="Leer esta página en español" data-dismiss="Cerrar">Español (España)</a></li>
+                <li><a href="/cedar-tv-updates/es-419/" hreflang="es-419" lang="es-419" dir="ltr" data-offer="Leer esta página en español" data-dismiss="Cerrar">Español (Latinoamérica)</a></li>
+                <li><a href="/cedar-tv-updates/fr/" hreflang="fr" lang="fr" dir="ltr" data-offer="Lire cette page en français" data-dismiss="Fermer">Français</a></li>
+                <li><a href="/cedar-tv-updates/it/" hreflang="it" lang="it" dir="ltr" data-offer="Leggi questa pagina in italiano" data-dismiss="Chiudi">Italiano</a></li>
+                <li><a href="/cedar-tv-updates/pt-br/" hreflang="pt-BR" lang="pt-BR" dir="ltr" data-offer="Ler esta página em português" data-dismiss="Fechar">Português (Brasil)</a></li>
+                <li><a href="/cedar-tv-updates/pl/" hreflang="pl" lang="pl" dir="ltr" data-offer="Przeczytaj tę stronę po polsku" data-dismiss="Zamknij">Polski</a></li>
+                <li><a href="/cedar-tv-updates/tr/" hreflang="tr" lang="tr" dir="ltr" data-offer="Bu sayfayı Türkçe okuyun" data-dismiss="Kapat">Türkçe</a></li>
+                <li><a href="/cedar-tv-updates/ru/" hreflang="ru" lang="ru" dir="ltr" data-offer="Читать эту страницу на русском" data-dismiss="Закрыть">Русский</a></li>
+                <li><a href="/cedar-tv-updates/ar/" hreflang="ar" lang="ar" dir="rtl" data-offer="اقرأ هذه الصفحة بالعربية" data-dismiss="إغلاق">العربية</a></li>
+                <li><a href="/cedar-tv-updates/ja/" hreflang="ja" lang="ja" dir="ltr" data-offer="このページを日本語で読む" data-dismiss="閉じる">日本語</a></li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -3,6 +3,340 @@
   "entries": [
     {
       "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "Highlights",
+      "kind": "improved",
+      "name": "Easier My Channels",
+      "text": "Start from a suggestion, a rule or your own picks. The editor opens on a preview, and each channel has its own page to watch, edit or duplicate it.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#highlights"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "Highlights",
+      "kind": "improved",
+      "name": "Channels keep playing",
+      "text": "When a source fails or sends a placeholder video, My Channels tries another source before moving on to the next program.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#highlights"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "Highlights",
+      "kind": "new",
+      "name": "Your lists in Library",
+      "text": "A new Lists button gathers your Cedar, MDBList, Trakt and SIMKL lists. Hold a list to show it in Library, or show them all as My Lists.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#highlights"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "Highlights",
+      "kind": "new",
+      "name": "Rotating Branch artwork",
+      "text": "Premade services, sagas, genres, studios and networks can change backgrounds using their own titles, from every six hours to monthly. Your custom images stay.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#highlights"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "Highlights",
+      "kind": "new",
+      "name": "Tonight on the Top Shelf",
+      "text": "Set Top Shelf to Tonight to see where you left off beside today’s games from teams you follow and new episodes. Scores are never shown.",
+      "devices": [
+        "apple-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#highlights"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "My Channels",
+      "kind": "improved",
+      "name": "Smarter descriptions",
+      "text": "Asking for game, quiz, dating, talent, panel, variety or court shows, or sitcoms, now finds real ones. Recreate existing game show and sitcom channels to update them.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#my-channels"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "My Channels",
+      "kind": "improved",
+      "name": "Better schedules",
+      "text": "Daily shuffle changes every day without splitting multi-part stories, and Movie Night plays movies only from 7 PM to midnight.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#my-channels"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "My Channels",
+      "kind": "improved",
+      "name": "Fewer surprises",
+      "text": "Cedar rebuilds the lineup when you change a filter, warns about empty time blocks and asks before discarding your edits.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#my-channels"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "Search and Now Playing",
+      "kind": "improved",
+      "name": "Clearer search",
+      "text": "Search tells you when a provider is unavailable and lets you retry it without losing other results. Empty music categories offer Show All Results.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#search-and-now-playing"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "Search and Now Playing",
+      "kind": "improved",
+      "name": "Episode numbers in Now Playing",
+      "text": "The system’s Now Playing card includes the season and episode number with the episode title.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#search-and-now-playing"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "Apple TV Home Screen",
+      "kind": "improved",
+      "name": "Clearer Top Shelf",
+      "text": "Focused cards show their title, full-screen Continue Watching shows the episode and time left, and Cinematic Home gets wide cards.",
+      "devices": [
+        "apple-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#apple-tv-home-screen"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "Android TV navigation",
+      "kind": "improved",
+      "name": "Back keeps your place",
+      "text": "Leaving with Back sends Cedar to the background, so reopening returns you to the same page. Audio stops, and PIN-locked profiles still ask for the PIN.",
+      "devices": [
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#android-tv-navigation"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "Performance",
+      "kind": "improved",
+      "name": "Faster behind the scenes",
+      "text": "Matching games to channels, ranking subtitles, looking up watch status and cleaning up artwork all take less work.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#performance"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "Fixes",
+      "kind": "fixed",
+      "name": "Next Episode on Android TV",
+      "text": "Next Episode now appears for IPTV, media server and Tobacco Tie episodes, including when you start from Home or finish a season.",
+      "devices": [
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#fixes"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "Fixes",
+      "kind": "fixed",
+      "name": "Copying profiles to Android TV",
+      "text": "Profiles with MDBList branches no longer fail with “Invalid list identifier”, and one unreadable channel no longer stops the whole copy.",
+      "devices": [
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#fixes"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "Fixes",
+      "kind": "fixed",
+      "name": "Search filters on Android TV",
+      "text": "Pressing Down now works from every filter, not just the first one.",
+      "devices": [
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#fixes"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "Fixes",
+      "kind": "fixed",
+      "name": "Profile copy results",
+      "text": "A saved profile is no longer reported as failed, and Cedar tells you to check the other device when delivery can’t be confirmed.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#fixes"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "Fixes",
+      "kind": "fixed",
+      "name": "Music volume and seeking",
+      "text": "The volume slider keeps working after you leave Cedar and return, and a cancelled drag no longer changes your place in the song.",
+      "devices": [
+        "iphone",
+        "ipad"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#fixes"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "Fixes",
+      "kind": "fixed",
+      "name": "Gapless albums",
+      "text": "A tiny slice of audio is no longer lost between tracks.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#fixes"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "Fixes",
+      "kind": "fixed",
+      "name": "Live TV tour crash",
+      "text": "Cedar no longer closes unexpectedly on the Live TV page of the introduction.",
+      "devices": [
+        "iphone",
+        "ipad"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#fixes"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "Known issues",
+      "kind": "known",
+      "name": "Google Drive on Android TV",
+      "text": "Google Drive is not available on Android TV in this build. You can still connect a Dropbox folder.",
+      "devices": [
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#known-issues"
+    },
+    {
+      "version": "1.0.0",
+      "build": "101",
+      "date": "2026-12-29",
+      "section": "Known issues",
+      "kind": "known",
+      "name": "DTS:X and DTS Express on Android TV",
+      "text": "Cedar’s audio decoder doesn’t support DTS:X or DTS Express. Try another audio track if you hear no sound.",
+      "devices": [
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-101/#known-issues"
+    },
+    {
+      "version": "1.0.0",
       "build": "100",
       "date": "2026-12-27",
       "section": "Highlights",
