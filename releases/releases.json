@@ -6,12 +6,12 @@
       "platform": "android-tv",
       "name": "New Cedar app for Android TV",
       "version": "1.0.0",
-      "build": "100",
-      "date": "2026-12-27",
+      "build": "101",
+      "date": "2026-12-29",
       "status": "preview",
-      "summary": "Early beta. Night Mode and per-output audio delay, automatic outro and credit skipping, advanced source filtering and regex rules, SDH subtitle stripping, custom subtitle fonts, debanding, and MDBList list management.",
-      "notesURL": "https://cedartv.github.io/cedar-tv-updates/releases/android-tv/#version-1-0-0-build-100",
-      "downloadURL": "https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-100/Cedar-TV-1.0.0-build-100.apk"
+      "summary": "Early beta. Easier My Channels that switch sources when one fails, your lists in Library, rotating Branch artwork, a dependable Next Episode and a Back button that keeps your place.",
+      "notesURL": "https://cedartv.github.io/cedar-tv-updates/releases/android-tv/#version-1-0-0-build-101",
+      "downloadURL": "https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-101/Cedar-TV-1.0.0-build-101.apk"
     }
   ],
   "platforms": [

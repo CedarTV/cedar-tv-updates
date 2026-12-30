@@ -6870,6 +6870,47 @@ This is the version 1.0.0 build 1 release candidate. It is not yet an App Store 
 
 ## Android TV, Google TV and Fire TV
 
+### 1.0.0 · build 101 · 2026-12-29
+
+December 29, 2026 · Early beta for Android TV and Google TV.
+
+#### Highlights
+
+- Easier My Channels — Start from a suggestion, a rule or your own picks. The editor opens on a preview, and each channel has its own page to watch, edit or duplicate it.
+- Channels keep playing — When a source fails or sends a placeholder video, My Channels tries another source before moving on to the next program.
+- Your lists in Library — A new Lists button gathers your Cedar, MDBList, Trakt and SIMKL lists. Hold a list to show it in Library, or show them all as My Lists.
+- Rotating Branch artwork — Premade services, sagas, genres, studios and networks can change backgrounds using their own titles, from every six hours to monthly. Your custom images stay.
+
+#### My Channels
+
+- Smarter descriptions — Asking for game, quiz, dating, talent, panel, variety or court shows, or sitcoms, now finds real ones. Recreate existing game show and sitcom channels to update them.
+- Better schedules — Daily shuffle changes every day without splitting multi-part stories, and Movie Night plays movies only from 7 PM to midnight.
+- Fewer surprises — Cedar rebuilds the lineup when you change a filter, warns about empty time blocks and asks before discarding your edits.
+
+#### Search and Now Playing
+
+- Clearer search — Search tells you when a provider is unavailable and lets you retry it without losing other results. Empty music categories offer Show All Results.
+- Episode numbers in Now Playing — The system’s Now Playing card includes the season and episode number with the episode title.
+
+#### Android TV navigation
+
+- Back keeps your place — Leaving with Back sends Cedar to the background, so reopening returns you to the same page. Audio stops, and PIN-locked profiles still ask for the PIN.
+
+#### Performance
+
+- Faster behind the scenes — Matching games to channels, ranking subtitles, looking up watch status and cleaning up artwork all take less work.
+
+#### Fixes
+
+- Next Episode on Android TV — Next Episode now appears for IPTV, media server and Tobacco Tie episodes, including when you start from Home or finish a season.
+- Copying profiles to Android TV — Profiles with MDBList branches no longer fail with “Invalid list identifier”, and one unreadable channel no longer stops the whole copy.
+- Search filters on Android TV — Pressing Down now works from every filter, not just the first one.
+
+#### Known issues
+
+- Google Drive on Android TV — Google Drive is not available on Android TV in this build. You can still connect a Dropbox folder.
+- DTS:X and DTS Express on Android TV — Cedar’s audio decoder doesn’t support DTS:X or DTS Express. Try another audio track if you hear no sound.
+
 ### 1.0.0 · build 100 · 2026-12-27
 
 December 27, 2026 · Early beta for Android TV and Google TV.

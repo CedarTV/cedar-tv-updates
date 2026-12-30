@@ -53,48 +53,62 @@
             <p>Cedar for Android TV is an early beta. Some features from the Apple apps are still missing, and you may run into bugs. Please <a href="/cedar-tv-updates/feedback/?kind=bug">report them</a> so they can be fixed.</p>
           </aside>
           <p>The new Cedar app installs alongside the original Cedar app. Existing users of the new app, including Cedar Preview installs, can update from Settings → Software Update. The original Cedar stable release remains available below.</p>
-          <article class="release-entry" id="version-1-0-0-build-100">
+          <article class="release-entry" id="version-1-0-0-build-101">
     <header>
       <p class="eyebrow">Current build</p>
-      <h2>Cedar Android TV 1.0.0 · build 100</h2>
-      <p class="release-summary">Early beta. Night Mode and per-output audio delay, automatic outro and credit skipping, advanced source filtering and regex rules, SDH subtitle stripping, custom subtitle fonts, debanding, and MDBList list management.</p>
+      <h2>Cedar Android TV 1.0.0 · build 101</h2>
+      <p class="release-summary">Early beta. Easier My Channels that switch sources when one fails, your lists in Library, rotating Branch artwork, a dependable Next Episode and a Back button that keeps your place.</p>
       <div class="release-metadata">
               <span class="release-status release-status-preview">Early beta</span>
               <span>Version 1.0.0</span>
-              <span>Build 100</span>
-              <time datetime="2026-12-27">December 27, 2026</time>
+              <span>Build 101</span>
+              <time datetime="2026-12-29">December 29, 2026</time>
             </div>
       <div class="apple-actions">
-        <a class="inline-action" href="https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-100/Cedar-TV-1.0.0-build-100.apk">Download Cedar 1.0.0 (build 100)</a>
-        <a class="secondary-action" href="https://github.com/CedarTV/cedar-tv-updates/releases/tag/android-tv-1.0.0-build-100">GitHub release notes</a>
-        <a class="secondary-action" href="/cedar-tv-updates/apple/releases/1.0.0-build-100/">Visual release notes</a>
+        <a class="inline-action" href="https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-101/Cedar-TV-1.0.0-build-101.apk">Download Cedar 1.0.0 (build 101)</a>
+        <a class="secondary-action" href="https://github.com/CedarTV/cedar-tv-updates/releases/tag/android-tv-1.0.0-build-101">GitHub release notes</a>
         <a class="secondary-action" href="/cedar-tv-updates/setup/">Browser setup</a>
       </div>
     </header>
-    <div class="release-notes-body"><p>December 27, 2026 · Early beta for Android TV and Google TV.</p>
+    <div class="release-notes-body"><p>December 29, 2026 · Early beta for Android TV and Google TV.</p>
 <h3>Highlights</h3>
 <ul>
-<li>Night Mode &amp; per-output audio delay — Soften loud scenes with Light, Medium or Strong Night Mode, and keep per-output audio sync adjustments across routes.</li>
-<li>Auto-skip outros &amp; movie end credits — Automatically skip episode outros and movie end credits while keeping post-credits scenes intact with Keep Post-Credits Scenes.</li>
-<li>Advanced source filtering &amp; regex rules — Exclude CAM and telesync releases, restrict allowed video codecs, and configure preferred or blocked release groups and custom regex rules for the picker and Auto-Play.</li>
-<li>Subtitle &amp; picture tuning — Hide hearing-impaired (SDH) sound descriptions, install and use custom subtitle fonts, normalize subtitle text, and enable video debanding.</li>
-<li>MDBList management &amp; Continue Watching controls — Create and manage MDBList lists directly in Cedar, and choose whether Continue Watching items open details or resume immediately and how the shelf sorts.</li>
+<li>Easier My Channels — Start from a suggestion, a rule or your own picks. The editor opens on a preview, and each channel has its own page to watch, edit or duplicate it.</li>
+<li>Channels keep playing — When a source fails or sends a placeholder video, My Channels tries another source before moving on to the next program.</li>
+<li>Your lists in Library — A new Lists button gathers your Cedar, MDBList, Trakt and SIMKL lists. Hold a list to show it in Library, or show them all as My Lists.</li>
+<li>Rotating Branch artwork — Premade services, sagas, genres, studios and networks can change backgrounds using their own titles, from every six hours to monthly. Your custom images stay.</li>
 </ul>
-<h3>Playback &amp; Audio</h3>
+<h3>My Channels</h3>
 <ul>
-<li>Still Watching checks — Avoid runaway overnight binge playback with configurable Still Watching prompts.</li>
+<li>Smarter descriptions — Asking for game, quiz, dating, talent, panel, variety or court shows, or sitcoms, now finds real ones. Recreate existing game show and sitcom channels to update them.</li>
+<li>Better schedules — Daily shuffle changes every day without splitting multi-part stories, and Movie Night plays movies only from 7 PM to midnight.</li>
+<li>Fewer surprises — Cedar rebuilds the lineup when you change a filter, warns about empty time blocks and asks before discarding your edits.</li>
 </ul>
-<h3>Home &amp; Notifications</h3>
+<h3>Search and Now Playing</h3>
 <ul>
-<li>Episode release alerts — Receive notifications when followed episodes air.</li>
-<li>Hero ratings preservation — Partial TMDB hero refreshes keep cached IMDb, Trakt and Rotten Tomatoes scores intact while updating the direct TMDB score.</li>
+<li>Clearer search — Search tells you when a provider is unavailable and lets you retry it without losing other results. Empty music categories offer Show All Results.</li>
+<li>Episode numbers in Now Playing — The system’s Now Playing card includes the season and episode number with the episode title.</li>
+</ul>
+<h3>Android TV navigation</h3>
+<ul>
+<li>Back keeps your place — Leaving with Back sends Cedar to the background, so reopening returns you to the same page. Audio stops, and PIN-locked profiles still ask for the PIN.</li>
+</ul>
+<h3>Performance</h3>
+<ul>
+<li>Faster behind the scenes — Matching games to channels, ranking subtitles, looking up watch status and cleaning up artwork all take less work.</li>
+</ul>
+<h3>Fixes</h3>
+<ul>
+<li>Next Episode on Android TV — Next Episode now appears for IPTV, media server and Tobacco Tie episodes, including when you start from Home or finish a season.</li>
+<li>Copying profiles to Android TV — Profiles with MDBList branches no longer fail with “Invalid list identifier”, and one unreadable channel no longer stops the whole copy.</li>
+<li>Search filters on Android TV — Pressing Down now works from every filter, not just the first one.</li>
 </ul>
 <h3>Known issues</h3>
 <ul>
 <li>Google Drive on Android TV — Google Drive is not available on Android TV in this build. You can still connect a Dropbox folder.</li>
 <li>DTS:X and DTS Express on Android TV — Cedar’s audio decoder doesn’t support DTS:X or DTS Express. Try another audio track if you hear no sound.</li>
 </ul>
-<p><a href="https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-100/">Full release notes</a> · <a href="https://github.com/CedarTV/cedar-tv-updates/releases/latest/download/Cedar-TV.apk">Install on Android TV</a></p></div>
+<p><a href="https://github.com/CedarTV/cedar-tv-updates/releases/latest/download/Cedar-TV.apk">Install on Android TV</a></p></div>
   </article>
           <div class="release-history-heading">
           <h2>Earlier builds</h2>
@@ -103,7 +117,54 @@
             <button type="button" data-release-expand="close">Collapse all</button>
           </div>
         </div>
-          <article class="release-entry release-entry-collapsed" id="version-1-0-0-build-99">
+          <article class="release-entry release-entry-collapsed" id="version-1-0-0-build-100">
+          <details>
+            <summary>
+              <p class="eyebrow">Earlier build</p>
+              <h2>Cedar Android TV 1.0.0 · build 100</h2>
+              <p class="release-summary">Early beta. Night Mode and per-output audio delay, automatic outro and credit skipping, advanced source filtering and regex rules, SDH subtitle stripping, custom subtitle fonts, debanding, and MDBList list management.</p>
+              <div class="release-metadata">
+              <span class="release-status release-status-preview">Early beta</span>
+              <span>Version 1.0.0</span>
+              <span>Build 100</span>
+              <time datetime="2026-12-27">December 27, 2026</time>
+            </div>
+            </summary>
+            <div class="release-entry-actions"><div class="apple-actions">
+        <a class="inline-action" href="https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-100/Cedar-TV-1.0.0-build-100.apk">Download Cedar 1.0.0 (build 100)</a>
+        <a class="secondary-action" href="https://github.com/CedarTV/cedar-tv-updates/releases/tag/android-tv-1.0.0-build-100">GitHub release notes</a>
+        <a class="secondary-action" href="/cedar-tv-updates/apple/releases/1.0.0-build-100/">Visual release notes</a>
+        <a class="secondary-action" href="/cedar-tv-updates/setup/">Browser setup</a>
+      </div></div>
+            <div class="release-notes-body">
+              <p>December 27, 2026 · Early beta for Android TV and Google TV.</p>
+              <h3>Highlights</h3>
+              <ul>
+              <li>Night Mode &amp; per-output audio delay — Soften loud scenes with Light, Medium or Strong Night Mode, and keep per-output audio sync adjustments across routes.</li>
+              <li>Auto-skip outros &amp; movie end credits — Automatically skip episode outros and movie end credits while keeping post-credits scenes intact with Keep Post-Credits Scenes.</li>
+              <li>Advanced source filtering &amp; regex rules — Exclude CAM and telesync releases, restrict allowed video codecs, and configure preferred or blocked release groups and custom regex rules for the picker and Auto-Play.</li>
+              <li>Subtitle &amp; picture tuning — Hide hearing-impaired (SDH) sound descriptions, install and use custom subtitle fonts, normalize subtitle text, and enable video debanding.</li>
+              <li>MDBList management &amp; Continue Watching controls — Create and manage MDBList lists directly in Cedar, and choose whether Continue Watching items open details or resume immediately and how the shelf sorts.</li>
+              </ul>
+              <h3>Playback &amp; Audio</h3>
+              <ul>
+              <li>Still Watching checks — Avoid runaway overnight binge playback with configurable Still Watching prompts.</li>
+              </ul>
+              <h3>Home &amp; Notifications</h3>
+              <ul>
+              <li>Episode release alerts — Receive notifications when followed episodes air.</li>
+              <li>Hero ratings preservation — Partial TMDB hero refreshes keep cached IMDb, Trakt and Rotten Tomatoes scores intact while updating the direct TMDB score.</li>
+              </ul>
+              <h3>Known issues</h3>
+              <ul>
+              <li>Google Drive on Android TV — Google Drive is not available on Android TV in this build. You can still connect a Dropbox folder.</li>
+              <li>DTS:X and DTS Express on Android TV — Cedar’s audio decoder doesn’t support DTS:X or DTS Express. Try another audio track if you hear no sound.</li>
+              </ul>
+              <p><a href="https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-100/">Full release notes</a> · <a href="https://github.com/CedarTV/cedar-tv-updates/releases/latest/download/Cedar-TV.apk">Install on Android TV</a></p>
+            </div>
+          </details>
+        </article>
+<article class="release-entry release-entry-collapsed" id="version-1-0-0-build-99">
           <details>
             <summary>
               <p class="eyebrow">Earlier build</p>
