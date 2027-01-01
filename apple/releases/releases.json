@@ -26,6 +26,50 @@
     {
       "platform": "apple-tv",
       "version": "1.0.0",
+      "build": "102",
+      "date": "2027-01-01",
+      "status": "testflight",
+      "summary": "External TestFlight. Live TV Setup sorts your playlist into the channels you watch, plus hidden genres, a Winter theme and support for live channels that need session cookies.",
+      "notesMarkdown": "# Cedar Apple TV 1.0.0 · build 102\n\nJanuary 1, 2027 · Released to External TestFlight for Apple TV.\n\n## Highlights\n\n- Live TV Setup — Choose the countries, languages and channels you watch. Cedar sorts your playlist into those categories and keeps copies as backups.\n- Hidden Genres — Hide Anime, or any other genre, from Home, Search and Explore.\n- Winter theme — A dark blue theme with snow, plus a preview of every theme in Settings.\n- More live channels play — Channels whose providers rely on session cookies should now play instead of failing.\n\n## Live TV\n\n- Simpler Live options — Browse by Genre is gone from Live’s options menu. Most guides don’t say what kind of programme is on, so it was usually empty.\n\n## Playback\n\n- Updated playback engine — Cedar’s player now uses AetherEngine 8.0.0.\n\n## Privacy\n\n- Profile transfer error reports — If a profile transfer fails, Cedar automatically sends its staff a private, redacted error log. The privacy text in Cedar now says so.\n\n## Fixes\n\n- Apple Music playback — Pausing a song while it loads, and repeat, now behave as expected.\n- Artists in Music search — Artists appear again after you start a new search.\n- Preloaded video — Pressing Play no longer throws away video Cedar had already preloaded.\n\n[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-102/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2)\n",
+      "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/apple-tv/#version-1-0-0-build-102",
+      "visualNotesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-102/"
+    },
+    {
+      "platform": "iphone",
+      "version": "1.0.0",
+      "build": "102",
+      "date": "2027-01-01",
+      "status": "testflight",
+      "summary": "External TestFlight. Live TV Setup sorts your playlist into the channels you watch, plus hidden genres, a Winter theme and support for live channels that need session cookies.",
+      "notesMarkdown": "# Cedar iPhone 1.0.0 · build 102\n\nJanuary 1, 2027 · Released to External TestFlight for iPhone.\n\n## Highlights\n\n- Live TV Setup — Choose the countries, languages and channels you watch. Cedar sorts your playlist into those categories and keeps copies as backups.\n- Hidden Genres — Hide Anime, or any other genre, from Home, Search and Explore.\n- Winter theme — A dark blue theme with snow, plus a preview of every theme in Settings.\n- More live channels play — Channels whose providers rely on session cookies should now play instead of failing.\n\n## Live TV\n\n- Simpler Live options — Browse by Genre is gone from Live’s options menu. Most guides don’t say what kind of programme is on, so it was usually empty.\n\n## Playback\n\n- Updated playback engine — Cedar’s player now uses AetherEngine 8.0.0.\n\n## Privacy\n\n- Profile transfer error reports — If a profile transfer fails, Cedar automatically sends its staff a private, redacted error log. The privacy text in Cedar now says so.\n\n## Fixes\n\n- Apple Music playback — Pausing a song while it loads, and repeat, now behave as expected.\n- Artists in Music search — Artists appear again after you start a new search.\n- Preloaded video — Pressing Play no longer throws away video Cedar had already preloaded.\n\n[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-102/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2)\n",
+      "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/iphone/#version-1-0-0-build-102",
+      "visualNotesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-102/"
+    },
+    {
+      "platform": "ipad",
+      "version": "1.0.0",
+      "build": "102",
+      "date": "2027-01-01",
+      "status": "testflight",
+      "summary": "External TestFlight. Live TV Setup sorts your playlist into the channels you watch, plus hidden genres, a Winter theme and support for live channels that need session cookies.",
+      "notesMarkdown": "# Cedar iPad 1.0.0 · build 102\n\nJanuary 1, 2027 · Released to External TestFlight for iPad.\n\n## Highlights\n\n- Live TV Setup — Choose the countries, languages and channels you watch. Cedar sorts your playlist into those categories and keeps copies as backups.\n- Hidden Genres — Hide Anime, or any other genre, from Home, Search and Explore.\n- Winter theme — A dark blue theme with snow, plus a preview of every theme in Settings.\n- More live channels play — Channels whose providers rely on session cookies should now play instead of failing.\n\n## Live TV\n\n- Simpler Live options — Browse by Genre is gone from Live’s options menu. Most guides don’t say what kind of programme is on, so it was usually empty.\n\n## Playback\n\n- Updated playback engine — Cedar’s player now uses AetherEngine 8.0.0.\n\n## Privacy\n\n- Profile transfer error reports — If a profile transfer fails, Cedar automatically sends its staff a private, redacted error log. The privacy text in Cedar now says so.\n\n## Fixes\n\n- Apple Music playback — Pausing a song while it loads, and repeat, now behave as expected.\n- Artists in Music search — Artists appear again after you start a new search.\n- Preloaded video — Pressing Play no longer throws away video Cedar had already preloaded.\n\n[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-102/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2)\n",
+      "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/ipad/#version-1-0-0-build-102",
+      "visualNotesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-102/"
+    },
+    {
+      "platform": "mac",
+      "version": "1.0.0",
+      "build": "102",
+      "date": "2027-01-01",
+      "status": "testflight",
+      "summary": "External TestFlight. Live TV Setup sorts your playlist into the channels you watch, plus hidden genres, a Winter theme and support for live channels that need session cookies.",
+      "notesMarkdown": "# Cedar Mac 1.0.0 · build 102\n\nJanuary 1, 2027 · Released to External TestFlight for native Apple silicon Mac.\n\n## Highlights\n\n- Live TV Setup — Choose the countries, languages and channels you watch. Cedar sorts your playlist into those categories and keeps copies as backups.\n- Hidden Genres — Hide Anime, or any other genre, from Home, Search and Explore.\n- Winter theme — A dark blue theme with snow, plus a preview of every theme in Settings.\n- More live channels play — Channels whose providers rely on session cookies should now play instead of failing.\n\n## Live TV\n\n- Simpler Live options — Browse by Genre is gone from Live’s options menu. Most guides don’t say what kind of programme is on, so it was usually empty.\n- Tidier Mac layout — The Live guide, channel details and profile picker have been tidied.\n\n## Playback\n\n- Updated playback engine — Cedar’s player now uses AetherEngine 8.0.0.\n\n## Privacy\n\n- Profile transfer error reports — If a profile transfer fails, Cedar automatically sends its staff a private, redacted error log. The privacy text in Cedar now says so.\n\n## Fixes\n\n- Apple Music playback — Pausing a song while it loads, and repeat, now behave as expected.\n- Artists in Music search — Artists appear again after you start a new search.\n- Preloaded video — Pressing Play no longer throws away video Cedar had already preloaded.\n\n[Full release notes](https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-102/) · [Join TestFlight](https://testflight.apple.com/join/4A7sZ4q2)\n",
+      "notesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/mac/#version-1-0-0-build-102",
+      "visualNotesURL": "https://cedartv.github.io/cedar-tv-updates/apple/releases/1.0.0-build-102/"
+    },
+    {
+      "platform": "apple-tv",
+      "version": "1.0.0",
       "build": "101",
       "date": "2026-12-29",
       "status": "testflight",

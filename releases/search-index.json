@@ -3,6 +3,236 @@
   "entries": [
     {
       "version": "1.0.0",
+      "build": "102",
+      "date": "2027-01-01",
+      "section": "Highlights",
+      "kind": "new",
+      "name": "Live TV Setup",
+      "text": "Choose the countries, languages and channels you watch. Cedar sorts your playlist into those categories and keeps copies as backups.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-102/#highlights"
+    },
+    {
+      "version": "1.0.0",
+      "build": "102",
+      "date": "2027-01-01",
+      "section": "Highlights",
+      "kind": "new",
+      "name": "Hidden Genres",
+      "text": "Hide Anime, or any other genre, from Home, Search and Explore.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-102/#highlights"
+    },
+    {
+      "version": "1.0.0",
+      "build": "102",
+      "date": "2027-01-01",
+      "section": "Highlights",
+      "kind": "new",
+      "name": "Winter theme",
+      "text": "A dark blue theme with snow, plus a preview of every theme in Settings.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-102/#highlights"
+    },
+    {
+      "version": "1.0.0",
+      "build": "102",
+      "date": "2027-01-01",
+      "section": "Highlights",
+      "kind": "improved",
+      "name": "More live channels play",
+      "text": "Channels whose providers rely on session cookies should now play instead of failing.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-102/#highlights"
+    },
+    {
+      "version": "1.0.0",
+      "build": "102",
+      "date": "2027-01-01",
+      "section": "Live TV",
+      "kind": "improved",
+      "name": "Simpler Live options",
+      "text": "Browse by Genre is gone from Live’s options menu. Most guides don’t say what kind of programme is on, so it was usually empty.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-102/#live-tv"
+    },
+    {
+      "version": "1.0.0",
+      "build": "102",
+      "date": "2027-01-01",
+      "section": "Live TV",
+      "kind": "improved",
+      "name": "Tidier Mac layout",
+      "text": "The Live guide, channel details and profile picker have been tidied.",
+      "devices": [
+        "mac"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-102/#live-tv"
+    },
+    {
+      "version": "1.0.0",
+      "build": "102",
+      "date": "2027-01-01",
+      "section": "Playback",
+      "kind": "improved",
+      "name": "Updated playback engine",
+      "text": "Cedar’s player now uses AetherEngine 8.0.0.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-102/#playback"
+    },
+    {
+      "version": "1.0.0",
+      "build": "102",
+      "date": "2027-01-01",
+      "section": "Appearance",
+      "kind": "improved",
+      "name": "Theme per profile",
+      "text": "Each profile keeps its own theme, and Custom colours now apply.",
+      "devices": [
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-102/#appearance"
+    },
+    {
+      "version": "1.0.0",
+      "build": "102",
+      "date": "2027-01-01",
+      "section": "Privacy",
+      "kind": "improved",
+      "name": "Profile transfer error reports",
+      "text": "If a profile transfer fails, Cedar automatically sends its staff a private, redacted error log. The privacy text in Cedar now says so.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac",
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-102/#privacy"
+    },
+    {
+      "version": "1.0.0",
+      "build": "102",
+      "date": "2027-01-01",
+      "section": "Fixes",
+      "kind": "fixed",
+      "name": "Copying profiles to Android TV",
+      "text": "Profiles with duplicate playlists no longer fail with “Failed requirement”, and your hidden genres come across too.",
+      "devices": [
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-102/#fixes"
+    },
+    {
+      "version": "1.0.0",
+      "build": "102",
+      "date": "2027-01-01",
+      "section": "Fixes",
+      "kind": "fixed",
+      "name": "Apple Music playback",
+      "text": "Pausing a song while it loads, and repeat, now behave as expected.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-102/#fixes"
+    },
+    {
+      "version": "1.0.0",
+      "build": "102",
+      "date": "2027-01-01",
+      "section": "Fixes",
+      "kind": "fixed",
+      "name": "Artists in Music search",
+      "text": "Artists appear again after you start a new search.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-102/#fixes"
+    },
+    {
+      "version": "1.0.0",
+      "build": "102",
+      "date": "2027-01-01",
+      "section": "Fixes",
+      "kind": "fixed",
+      "name": "Preloaded video",
+      "text": "Pressing Play no longer throws away video Cedar had already preloaded.",
+      "devices": [
+        "iphone",
+        "ipad",
+        "apple-tv",
+        "mac"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-102/#fixes"
+    },
+    {
+      "version": "1.0.0",
+      "build": "102",
+      "date": "2027-01-01",
+      "section": "Known issues",
+      "kind": "known",
+      "name": "Google Drive on Android TV",
+      "text": "Google Drive is not available on Android TV in this build. You can still connect a Dropbox folder.",
+      "devices": [
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-102/#known-issues"
+    },
+    {
+      "version": "1.0.0",
+      "build": "102",
+      "date": "2027-01-01",
+      "section": "Known issues",
+      "kind": "known",
+      "name": "DTS:X and DTS Express on Android TV",
+      "text": "Cedar’s audio decoder doesn’t support DTS:X or DTS Express. Try another audio track if you hear no sound.",
+      "devices": [
+        "android-tv"
+      ],
+      "url": "/cedar-tv-updates/apple/releases/1.0.0-build-102/#known-issues"
+    },
+    {
+      "version": "1.0.0",
       "build": "101",
       "date": "2026-12-29",
       "section": "Highlights",
