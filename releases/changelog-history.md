@@ -6870,6 +6870,36 @@ This is the version 1.0.0 build 1 release candidate. It is not yet an App Store 
 
 ## Android TV, Google TV and Fire TV
 
+### 1.0.0 · build 102 · 2027-01-01
+
+January 1, 2027 · Early beta for Android TV and Google TV.
+
+#### Highlights
+
+- Live TV Setup — Choose the countries, languages and channels you watch. Cedar sorts your playlist into those categories and keeps copies as backups.
+- Hidden Genres — Hide Anime, or any other genre, from Home, Search and Explore.
+- Winter theme — A dark blue theme with snow, plus a preview of every theme in Settings.
+- More live channels play — Channels whose providers rely on session cookies should now play instead of failing.
+
+#### Appearance
+
+- Theme per profile — Each profile keeps its own theme, and Custom colours now apply.
+
+#### Privacy
+
+- Profile transfer error reports — If a profile transfer fails, Cedar automatically sends its staff a private, redacted error log. The privacy text in Cedar now says so.
+
+#### Fixes
+
+- Copying profiles to Android TV — Profiles with duplicate playlists no longer fail with “Failed requirement”, and your hidden genres come across too.
+
+#### Known issues
+
+- Google Drive on Android TV — Google Drive is not available on Android TV in this build. You can still connect a Dropbox folder.
+- DTS:X and DTS Express on Android TV — Cedar’s audio decoder doesn’t support DTS:X or DTS Express. Try another audio track if you hear no sound.
+
+[Full release notes](https://cedartv.github.io/cedar-tv-updates/releases/android-tv/) · [Install on Android TV](https://github.com/CedarTV/cedar-tv-updates/releases/latest/download/Cedar-TV.apk)
+
 ### 1.0.0 · build 101 · 2026-12-29
 
 December 29, 2026 · Early beta for Android TV and Google TV.

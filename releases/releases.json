@@ -6,12 +6,12 @@
       "platform": "android-tv",
       "name": "New Cedar app for Android TV",
       "version": "1.0.0",
-      "build": "101",
-      "date": "2026-12-29",
+      "build": "102",
+      "date": "2027-01-01",
       "status": "preview",
-      "summary": "Early beta. Easier My Channels that switch sources when one fails, your lists in Library, rotating Branch artwork, a dependable Next Episode and a Back button that keeps your place.",
-      "notesURL": "https://cedartv.github.io/cedar-tv-updates/releases/android-tv/#version-1-0-0-build-101",
-      "downloadURL": "https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-101/Cedar-TV-1.0.0-build-101.apk"
+      "summary": "Early beta. Live TV Setup sorts your playlist into the channels you watch, plus hidden genres, a Winter theme, support for live channels that need session cookies and a fix for copying profiles.",
+      "notesURL": "https://cedartv.github.io/cedar-tv-updates/releases/android-tv/#version-1-0-0-build-102",
+      "downloadURL": "https://github.com/CedarTV/cedar-tv-updates/releases/download/android-tv-1.0.0-build-102/Cedar-TV-1.0.0-build-102.apk"
     }
   ],
   "platforms": [
